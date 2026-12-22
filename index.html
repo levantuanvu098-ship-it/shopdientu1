@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="TechMart – siêu thị công nghệ chính hãng: điện thoại, laptop, linh kiện PC, âm thanh, thiết bị thông minh. Giá tốt, trả góp 0%, giao nhanh, đổi trả 30 ngày.">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="TechMart – Siêu thị công nghệ chính hãng"><meta property="og:description" content="Hàng ngàn sản phẩm công nghệ chính hãng, giá sốc mỗi ngày."><meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"TechMart","description":"Hệ thống bán lẻ công nghệ chính hãng","telephone":"1900 1234","email":"cskh@techmart.vn","address":{"@type":"PostalAddress","streetAddress":"123 Nguyễn Văn Linh","addressLocality":"TP.HCM","addressCountry":"VN"}}</script>
+
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:locale" content="vi_VN"><meta property="og:site_name" content="TechMart">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="TechMart – Siêu thị công nghệ chính hãng"><meta name="twitter:description" content="Hàng ngàn sản phẩm công nghệ chính hãng, giá sốc mỗi ngày.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%23f43f5e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M36 8 18 36h11l-3 20 20-30H34z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%23f43f5e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M36 8 18 36h11l-3 20 20-30H34z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="bai.css">
+<title>TechMart – Siêu thị công nghệ chính hãng | Giá tốt mỗi ngày</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Lora:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<noscript><div class="nojs">Trang cần bật JavaScript để hiển thị sản phẩm và giỏ hàng. Vui lòng bật JavaScript hoặc gọi 1900 1234 để được hỗ trợ.</div></noscript>
+<div id="splash"><div class="sl">⚡</div><b>TechMart</b><div class="sb"><i></i></div></div>
+<div id="bgfx"><i></i><i></i><i></i></div>
+<button id="aiChatBtn" type="button" aria-label="Mở trợ lý TechMart AI" aria-controls="aiChatBox">🤖</button>
+<div id="aiChatBox" role="dialog" aria-label="Trợ lý TechMart AI">
+  <div class="ai-header">
+    <span>🤖 TechMart AI</span>
+    <button id="closeAi" type="button" aria-label="Đóng trợ lý AI" style="color:white;font-size:1.2rem;background:none;border:none;cursor:pointer;">✕</button>
+  </div>
+  <div class="ai-messages" id="aiMessages">
+    <div class="ai-msg bot">Xin Chào bạn cần tôi giúp điều gì?</div>
+  </div>
+  <div class="ai-input-area">
+    <input type="text" id="aiInput" aria-label="Nhập câu hỏi cho trợ lý" placeholder="Nhập câu hỏi..." onkeypress="if(event.key==='Enter') sendAiMessage()">
+    <button onclick="sendAiMessage()">➤</button>
+  </div>
+</div>
+
+<!-- MODAL ĐĂNG NHẬP -->
+<div class="overlay" id="ov"><div class="modal auth" role="dialog" aria-modal="true">
+<button class="close-modal" id="closeM" aria-label="Đóng">✕</button>
+<div class="au-l"><div class="au-bg"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="au-fx" id="auFx"></div>
+<div class="au-brand"><span class="logo-icon">⚡</span>TechMart</div>
+<div class="au-trust"><span>Ưu đãi thành viên</span><b>Miễn phí giao hàng</b></div>
+<div class="au-hero"><h3 id="auH"></h3><p id="auP"></p></div>
+<div class="au-perks-title">Quyền lợi dành cho bạn</div>
+<ul class="au-perks">
+  <li><span class="perk-icon">🎁</span><span><b>Voucher 100K</b><small>Cho đơn hàng đầu tiên</small></span></li>
+  <li><span class="perk-icon">📦</span><span><b>Theo dõi đơn hàng</b><small>Cập nhật trạng thái theo thời gian thực</small></span></li>
+  <li><span class="perk-icon">⭐</span><span><b>Tích điểm mỗi lần mua</b><small>Đổi quà ưu đãi hàng tháng</small></span></li>
+  <li><span class="perk-icon">🛡️</span><span><b>Mua sắm an toàn</b><small>Bảo mật thông tin và thanh toán</small></span></li>
+</ul>
+<div class="au-dots" id="auDots"><i class="on"></i><i></i><i></i></div></div>
+<div class="au-r">
+<div class="au-tabs"><button class="on" data-t="login">Đăng nhập</button><button data-t="reg">Đăng ký</button><i id="auInd"></i></div>
+<div class="au-p on" id="pLogin"><h2>Đăng nhập tài khoản</h2><p class="sub">Tiếp tục mua sắm tại TechMart</p>
+<div class="soc5"><button class="g" onclick="socialLogin('Google',this)"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Google</button><button class="ap" onclick="socialLogin('Apple',this)"><img src="https://cdn.simpleicons.org/apple/ffffff" alt="" onerror="this.outerHTML='🍎'">Apple</button><button class="fb" onclick="socialLogin('Facebook',this)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></button><button class="zl" onclick="socialLogin('Zalo',this)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 4.925 0 11c0 3.14 1.5 5.966 3.906 7.947L2.283 23.03l4.706-1.766C8.575 21.9 10.234 22 12 22c6.627 0 12-4.925 12-11S18.627 0 12 0zm.495 15.853c-3.032 0-5.491-1.914-5.491-4.275s2.459-4.275 5.491-4.275c3.033 0 5.491 1.914 5.491 4.275s-2.458 4.275-5.491 4.275z"/></svg></button><button class="tt" onclick="socialLogin('TikTok',this)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></button></div>
+<div class="divider">hoặc dùng email / số điện thoại</div>
+<form id="fLogin" novalidate><div class="fld"><label for="lId">Email hoặc số điện thoại</label><div class="inp"><i>👤</i><input id="lId" type="text" placeholder="banan@gmail.com hoặc 0901234567" autocomplete="username"></div><div class="err" id="e_lId"></div></div><div class="fld"><label for="lPw">Mật khẩu</label><div class="inp"><i>🔒</i><input id="lPw" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password"><button type="button" class="eye" data-eye="lPw" aria-label="Hiện mật khẩu">👁</button></div><div class="err" id="e_lPw"></div></div>
+<div class="row2"><label class="chk"><input type="checkbox" id="lRem" checked><span>Ghi nhớ đăng nhập</span></label><a class="lnk" data-go="pForgot">Quên mật khẩu?</a></div>
+<button class="au-btn" type="submit"><span>Đăng nhập</span><i class="spin"></i></button><button type="button" class="au-ghost" onclick="guestLogin()">Tiếp tục với tư cách khách →</button></form>
+<p class="sw">Chưa có tài khoản? <a data-t="reg">Đăng ký ngay</a></p></div>
+<div class="au-p" id="pReg"><h2>Tạo tài khoản mới ✨</h2><p class="sub">Nhận ngay voucher <b>100.000đ</b> cho đơn hàng đầu tiên</p>
+<form id="fReg" novalidate><div class="fld"><label for="rName">Họ và tên</label><div class="inp"><i>🙂</i><input id="rName" type="text" placeholder="Nguyễn Văn A" autocomplete="name"></div><div class="err" id="e_rName"></div></div><div class="fld"><label for="rId">Email hoặc số điện thoại</label><div class="inp"><i>✉️</i><input id="rId" type="text" placeholder="banan@gmail.com hoặc 0901234567" autocomplete="username"></div><div class="err" id="e_rId"></div></div><div class="fld"><label for="rPw">Mật khẩu</label><div class="inp"><i>🔒</i><input id="rPw" type="password" placeholder="Tối thiểu 8 ký tự" autocomplete="new-password"><button type="button" class="eye" data-eye="rPw" aria-label="Hiện mật khẩu">👁</button></div><div class="meter"><i></i><i></i><i></i><i></i><span id="mTx">Nhập mật khẩu</span></div><div class="err" id="e_rPw"></div></div><div class="fld"><label for="rPw2">Nhập lại mật khẩu</label><div class="inp"><i>🔁</i><input id="rPw2" type="password" placeholder="Nhập lại mật khẩu" autocomplete="new-password"><button type="button" class="eye" data-eye="rPw2" aria-label="Hiện mật khẩu">👁</button></div><div class="err" id="e_rPw2"></div></div><div class="fld"><label for="rRef">Mã giới thiệu (không bắt buộc)</label><div class="inp"><i>🤝</i><input id="rRef" type="text" placeholder="VD: TM-AB12" autocomplete="off"></div><div class="err" id="e_rRef"></div></div>
+<label class="chk"><input type="checkbox" id="rTerm"><span>Tôi đồng ý với <a class="lnk">Điều khoản</a> và <a class="lnk">Chính sách bảo mật</a></span></label><div class="err" id="e_rTerm"></div>
+<button class="au-btn" type="submit"><span>Tiếp tục xác minh</span><i class="spin"></i></button></form>
+<p class="sw">Đã có tài khoản? <a data-t="login">Đăng nhập</a></p></div>
+<div class="au-p" id="pOtp"><h2>Xác minh tài khoản 🔐</h2><p class="sub">Mã 6 số đã được gửi tới <b id="otpTo"></b></p>
+<div class="otp" id="otpBox"><input inputmode="numeric" maxlength="1" aria-label="Chữ số 1"><input inputmode="numeric" maxlength="1" aria-label="Chữ số 2"><input inputmode="numeric" maxlength="1" aria-label="Chữ số 3"><input inputmode="numeric" maxlength="1" aria-label="Chữ số 4"><input inputmode="numeric" maxlength="1" aria-label="Chữ số 5"><input inputmode="numeric" maxlength="1" aria-label="Chữ số 6"></div><div class="err" id="e_otp" style="text-align:center"></div>
+<p class="hint">Mã demo để thử nghiệm: <b>123456</b></p>
+<button class="au-btn" id="otpGo" type="button"><span>Xác nhận</span><i class="spin"></i></button>
+<p class="sw"><a id="otpRe">Gửi lại mã</a> · <a data-t="reg">Quay lại</a></p></div>
+<div class="au-p" id="pForgot"><h2>Quên mật khẩu? 🔑</h2><p class="sub">Nhập email hoặc số điện thoại, chúng tôi sẽ gửi hướng dẫn đặt lại.</p>
+<form id="fForgot" novalidate><div class="fld"><label for="fId">Email hoặc số điện thoại</label><div class="inp"><i>✉️</i><input id="fId" type="text" placeholder="banan@gmail.com" autocomplete="username"></div><div class="err" id="e_fId"></div></div><button class="au-btn" type="submit"><span>Gửi hướng dẫn</span><i class="spin"></i></button></form><p class="sw"><a data-t="login">← Quay lại đăng nhập</a></p></div>
+<div class="au-p" id="pOk"><div class="ok-c"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 27l8 8 14-16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2 id="okH" style="text-align:center"></h2><p class="sub" id="okP" style="text-align:center"></p><div id="okV"></div><button class="au-btn" id="okGo" type="button"><span>Bắt đầu mua sắm</span></button></div>
+</div></div></div>
+<div id="campBar"><span id="campTxt"></span><button id="campBtn"></button><button id="campX">✕</button></div>
+<div class="top-bar"><div class="container"><span id="tbMsg">🚚 Miễn phí vận chuyển đơn từ 500k</span>
+<div class="top-links"><select id="cityS" aria-label="Khu vực giao hàng"><option>📍 TP.HCM</option><option>📍 Hà Nội</option><option>📍 Đà Nẵng</option><option>📍 Cần Thơ</option><option>📍 Biên Hòa</option></select><a data-route="track">📦 Tra cứu đơn hàng</a><a data-route="stores">Cửa hàng</a><a data-route="support">Hỗ trợ 24/7</a></div></div></div>
+
+<header class="main-header"><div class="container header-inner">
+<div class="logo" data-route="home"><div class="logo-icon">⚡</div>TechMart</div>
+<div class="search-wrapper">
+<div class="search-bar"><span>🔍</span><input id="si" type="search" aria-label="Tìm kiếm sản phẩm" enterkeyhint="search" placeholder="Tìm kiếm sản phẩm, thương hiệu..." autocomplete="off"><button>Tìm</button></div>
+<div class="search-dropdown" id="sd">
+<div class="search-section"><div class="search-title">🔥 Danh mục hot</div><div class="search-chips">
+<div class="search-chip" data-route="phone">iPhone 15</div><div class="search-chip" data-route="laptop">MacBook M3</div><div class="search-chip" data-route="component">VGA RTX 4090</div><div class="search-chip" data-route="audio">Tai nghe Sony</div></div></div>
+<div class="search-section" id="s5" style="display:none"><div class="search-title">🕘 Tìm kiếm gần đây</div><div class="search-chips" id="hist"></div></div>
+<div class="search-section" id="s1"><div class="search-title">👑 Bán chạy nhất</div><div id="bs"></div></div>
+<div class="search-section" id="s2"><div class="search-title">🔥 Đang HOT</div><div id="hp"></div></div>
+<div class="search-section" id="s3" style="display:none"><div class="search-title">Kết quả tìm kiếm</div><div id="sr"></div></div>
+<div class="search-section" id="s4" style="display:none;text-align:center;color:var(--mut)">Không tìm thấy sản phẩm nào phù hợp.</div>
+</div></div>
+<div class="header-actions"><button class="cart-btn" id="openWish" title="Yêu thích">♡<em id="wishCount">0</em></button><button class="cart-btn" id="openCart" title="Giỏ hàng">🛒<em id="cartCount">0</em></button><button class="login-btn" id="openL">👤 Đăng nhập</button></div>
+</div></header>
+
+<nav class="main-nav"><div class="container"><button class="nav-all" data-route="categories">☰ Tất cả danh mục</button>
+<ul class="nav-links"><li><a data-route="phone">Điện thoại</a></li><li><a data-route="laptop">Laptop</a></li><li><a data-route="component">Linh kiện PC</a></li><li><a data-route="audio">Âm thanh</a></li><li><a data-route="monitor">Màn hình</a></li><li><a data-route="brands">Thương hiệu</a></li><li><a data-route="blog">Blog</a></li><li><a data-route="promotions">Khuyến mãi</a></li></ul></div><div id="mega"></div></nav>
+<div class="tick"><div class="tick-t" id="tickT"></div></div>
+
+<main class="container" id="main">
+<div class="page-view active" id="page-home">
+<div class="adc" id="adc"><video class="adc-bg-video" id="adcBgVideo" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"><source src="assets/banner-ad.mp4" type="video/mp4"></video><div class="adc-track" id="adcTrack"></div><button type="button" class="adc-n p" aria-label="Quảng cáo trước" onclick="adGo(-1)">‹</button><button type="button" class="adc-n n" aria-label="Quảng cáo tiếp theo" onclick="adGo(1)">›</button><div class="adc-dots" id="adcDots"></div></div>
+<div class="hero-grid">
+  <div class="hero-main"><div class="hero-deco"></div><span class="float f1">⚡</span><span class="float f2">💎</span><span class="float f3">🎧</span>
+    <span class="eyebrow">🔥 Đại tiệc công nghệ 2026</span><h1>Công nghệ đỉnh cao<br><span class="grad-text">Giá sốc đến -40%</span></h1>
+    <p>Hàng ngàn sản phẩm chính hãng từ 70+ thương hiệu hàng đầu: điện thoại, laptop, linh kiện PC, âm thanh và thiết bị thông minh.</p>
+    <button class="hero-btn" data-route="promotions">Săn deal ngay →</button><div class="tw-line">Chuyên cung cấp <b id="tw"></b><i class="caret"></i></div><div class="hero-stats"><div><b>2.000+</b><span>Sản phẩm</span></div><div><b>70+</b><span>Thương hiệu</span></div><div><b>100%</b><span>Chính hãng</span></div></div>
+  </div>
+  <div class="hero-card hero-video-card">
+    <div class="hero-video-frame">
+      <video id="heroAdVideo" controls muted loop playsinline preload="metadata"
+        aria-label="Video quảng cáo sản phẩm">
+        <source src="assets/hero-ad.mp4" type="video/mp4">
+        Trình duyệt của bạn không hỗ trợ phát video.
+      </video>
+      <span class="hero-video-label">VIDEO QUẢNG CÁO</span>
+    </div>
+  </div>
+</div>
+<div class="perks">
+  <div class="perk"><i>🚚</i><div><b>Giao hàng nhanh</b><span>Miễn phí từ 500k</span></div></div>
+  <div class="perk"><i>🛡️</i><div><b>Chính hãng 100%</b><span>Bảo hành tới 24 tháng</span></div></div>
+  <div class="perk"><i>🔄</i><div><b>Đổi trả 30 ngày</b><span>Lỗi là đổi, không lo</span></div></div>
+  <div class="perk"><i>💳</i><div><b>Trả góp 0%</b><span>Duyệt nhanh trong 5 phút</span></div></div>
+</div>
+<div class="marquee"><div class="marquee-track" id="brandMarquee"></div></div>
+<h2 class="h2">✨ Khám phá danh mục</h2><div class="cards" id="homeCats"></div>
+
+<section class="newr"><h2 class="h2">🆕 Hàng mới về</h2><div class="rail"><div class="rail-t" id="railT"></div></div></section>
+<div class="all-products-header">
+  <h2 class="h2" style="margin:0">🛍️ Sản phẩm nổi bật hôm nay</h2>
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-btn active" data-filter="all">Tất cả</button>
+    <button class="filter-btn" data-filter="price-asc">Giá thấp → cao</button>
+    <button class="filter-btn" data-filter="price-desc">Giá cao → thấp</button>
+    <button class="filter-btn" data-filter="sale">Đang giảm giá</button>
+  </div>
+</div>
+<div class="cat-chips" id="catChips"></div>
+<div class="product-grid" id="allProductsGrid"></div>
+<button id="loadMoreBtn">Xem thêm sản phẩm</button>
+<section id="recentSec" style="display:none"><h2 class="h2">🕘 Bạn vừa xem</h2><div class="flash-row rec-row" id="recentRow"></div></section>
+
+<section class="cnt-sec" style="margin-top:70px"><div class="stats">
+<div><b data-n="2000" data-s="+">0</b><span>Sản phẩm chính hãng</span></div><div><b data-n="70" data-s="+">0</b><span>Thương hiệu đối tác</span></div><div><b data-n="150000" data-s="+">0</b><span>Khách hàng tin dùng</span></div><div><b data-n="49" data-s="★" data-d="1">0</b><span>Điểm đánh giá trung bình</span></div></div></section>
+<section class="testiS"><div class="sec-h"><h2>💬 Khách hàng nói gì về TechMart</h2><p>Hơn 150.000 khách hàng đã tin tưởng mua sắm mỗi năm</p></div><div class="testi">
+<div class="tcard"><span class="st">★★★★★</span><p>Mua laptop gaming ở đây giá tốt hơn hẳn chỗ khác, giao trong ngày và còn tặng kèm chuột. Nhân viên tư vấn rất nhiệt tình.</p><div class="who"><i>M</i><div><b>Minh Quân</b><span>TP.HCM · Mua Laptop ASUS ROG</span></div></div></div>
+<div class="tcard"><span class="st">★★★★★</span><p>Đặt iPhone trả góp 0% duyệt chỉ vài phút. Máy nguyên seal, bảo hành chính hãng đầy đủ. Sẽ ủng hộ lâu dài.</p><div class="who"><i>H</i><div><b>Thu Hà</b><span>Hà Nội · Mua iPhone 15</span></div></div></div>
+<div class="tcard"><span class="st">★★★★☆</span><p>Build PC từ linh kiện ở đây rất ổn, được tư vấn cấu hình hợp túi tiền. Đổi trả dễ dàng khi có lỗi nhỏ.</p><div class="who"><i>L</i><div><b>Văn Long</b><span>Đà Nẵng · Mua VGA RTX 4070</span></div></div></div></div></section>
+<section class="blogS"><div class="sec-h"><h2>📰 Góc công nghệ</h2><p>Mẹo hay, đánh giá nhanh và tư vấn chọn mua</p></div><div class="blogp" id="blogP"></div></section>
+</div>
+<div class="page-view" id="page-categories"><button class="back-btn" data-route="home">← Quay lại</button><h1 class="page-title">Tất cả danh mục</h1><div class="cards" id="allCats"></div></div>
+<div class="page-view" id="page-promotions"><button class="back-btn" data-route="home">← Quay lại</button>
+<div class="promo-hero" style="background:linear-gradient(135deg,#dc2626,#f43f5e);border-radius:24px;padding:40px;color:#fff;margin:28px 0 32px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;box-shadow:0 20px 40px -10px rgba(244,63,94,0.4)">
+  <div><h1 style="font-size:2.5rem;font-weight:800">Flash Sale</h1><p>Giảm đến 40% sản phẩm công nghệ chính hãng.</p></div>
+  <div><div style="font-weight:700;margin-bottom:8px">KẾT THÚC SAU</div><div class="countdown" style="display:flex;gap:10px"><div class="cd" style="background:rgba(0,0,0,.3);padding:10px 16px;border-radius:10px;text-align:center"><b id="cdH" style="display:block;font-size:1.5rem">02</b><span style="font-size:.65rem;text-transform:uppercase">Giờ</span></div><div class="cd" style="background:rgba(0,0,0,.3);padding:10px 16px;border-radius:10px;text-align:center"><b id="cdM" style="display:block;font-size:1.5rem">45</b><span style="font-size:.65rem;text-transform:uppercase">Phút</span></div><div class="cd" style="background:rgba(0,0,0,.3);padding:10px 16px;border-radius:10px;text-align:center"><b id="cdS" style="display:block;font-size:1.5rem">30</b><span style="font-size:.65rem;text-transform:uppercase">Giây</span></div></div></div>
+</div>
+<div class="product-grid"></div></div>
+<div class="page-view" id="page-stores"><button class="back-btn" data-route="home">← Quay lại</button><h1 class="page-title">Hệ thống cửa hàng</h1>
+<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div class="cc"><h3>TechMart Quận 7</h3><p>123 Nguyễn Văn Linh, TP.HCM</p><p style="color:var(--ok);font-weight:700;margin-top:12px">● Đang mở cửa</p></div><div class="cc"><h3>TechMart Hà Nội</h3><p>789 Cầu Giấy, Hà Nội</p><p style="color:var(--ok);font-weight:700;margin-top:12px">● Đang mở cửa</p></div></div></div>
+<div class="page-view" id="page-support"><button class="back-btn" data-route="home">← Quay lại</button><h1 class="page-title">Trung tâm hỗ trợ 24/7</h1>
+<div class="cards"><div class="cc"><h3>📞 Hotline 1900 1234</h3><p>Tư vấn miễn phí 24/7</p></div><div class="cc"><h3>💬 Live Chat</h3><p>Chat trực tuyến với nhân viên</p></div><div class="cc"><h3>✉️ Email</h3><p>cskh@techmart.vn</p></div></div>
+<h2 class="h2">Câu hỏi thường gặp</h2>
+<div class="faq" style="background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px"><div class="faq-q" style="padding:16px;font-weight:700;cursor:pointer">Chính sách đổi trả thế nào?</div><div class="faq-a" style="display:none;padding:0 16px 16px;color:var(--mut)">Đổi trả 1-1 trong vòng 30 ngày nếu lỗi từ nhà sản xuất.</div></div>
+<div class="faq" style="background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px"><div class="faq-q" style="padding:16px;font-weight:700;cursor:pointer">Thời gian bảo hành bao lâu?</div><div class="faq-a" style="display:none;padding:0 16px 16px;color:var(--mut)">Tùy sản phẩm: Điện thoại 12 tháng, Laptop 24 tháng.</div></div></div>
+<div class="page-view" id="page-blog"><button class="back-btn" data-route="home">← Quay lại</button><h1 class="page-title">Blog công nghệ</h1>
+<div class="cards"><div class="cc" style="padding:0;overflow:hidden"><img class="blog-img" src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Điện thoại thông minh chụp trong studio" loading="lazy" decoding="async"><div class="blog-c" style="padding:20px"><h3>Đánh giá iPhone 15 Pro Max</h3><p>Có đáng nâng cấp?</p></div></div><div class="cc" style="padding:0;overflow:hidden"><img class="blog-img" src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Linh kiện máy tính trong bộ PC gaming" loading="lazy" decoding="async"><div class="blog-c" style="padding:20px"><h3>Build PC Gaming 30 triệu</h3><p>Cấu hình tối ưu 2026.</p></div></div><div class="cc" style="padding:0;overflow:hidden"><img class="blog-img" src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Laptop đặt trên bàn làm việc" loading="lazy" decoding="async"><div class="blog-c" style="padding:20px"><h3>MacBook Air M3 vs Pro M3</h3><p>Chọn cái nào?</p></div></div></div></div>
+<div class="page-view" id="page-brands"><button class="back-btn" data-route="home">← Quay lại</button><h1 class="page-title">Thương hiệu chính hãng</h1>
+<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))" id="brandList"></div></div>
+<div class="page-view" id="page-brand-detail">
+  <button class="back-btn" data-route="brands">← Quay lại thương hiệu</button>
+  <h1 class="page-title" id="brandDetailTitle">Sản phẩm</h1>
+  <div class="product-grid" id="brandProducts"></div>
+</div>
+
+<!-- TRANG THANH TOÁN (CHECKOUT) -->
+<div class="page-view" id="page-checkout">
+  <button class="back-btn" data-route="home">← Tiếp tục mua sắm</button>
+  <h1 class="page-title">Thanh toán đơn hàng</h1>
+  <div class="checkout-grid">
+    <div class="checkout-left">
+      <div class="checkout-section">
+        <h3>1. Thông tin giao hàng</h3>
+        <div class="form-group">
+          <label>Họ và tên</label>
+          <input type="text" name="name" autocomplete="name" placeholder="Nhập họ tên người nhận..." required>
+        </div>
+        <div class="form-group">
+          <label>Số điện thoại</label>
+          <input type="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="Nhập số điện thoại..." required>
+        </div>
+        <div class="form-group">
+          <label>Địa chỉ nhận hàng</label>
+          <textarea rows="2" name="address" autocomplete="street-address" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Ghi chú (Tùy chọn)</label>
+          <input type="text" placeholder="Ghi chú cho shipper (VD: Giao giờ hành chính)">
+        </div>
+      </div>
+
+      <div class="checkout-section">
+        <h3>2. Phương thức thanh toán</h3>
+        <div class="payment-method">
+          <label class="payment-option selected">
+            <input type="radio" name="payment" value="cod" checked>
+            <div>
+              <div style="font-weight:700">Thanh toán khi nhận hàng (COD)</div>
+              <div class="p-desc">Thanh toán bằng tiền mặt khi shipper giao hàng</div>
+            </div>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="bank">
+            <div>
+              <div style="font-weight:700">Chuyển khoản ngân hàng</div>
+              <div class="p-desc">Chuyển khoản qua số tài khoản TechMart</div>
+            </div>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="momo">
+            <div>
+              <div style="font-weight:700">Ví điện tử MoMo / ZaloPay</div>
+              <div class="p-desc">Thanh toán online qua cổng ví điện tử</div>
+            </div>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="checkout-right">
+      <div class="checkout-section" style="position:sticky;top:100px">
+        <h3>Đơn hàng của bạn</h3>
+        <div id="checkoutItems">
+          <!-- Render động -->
+        </div>
+        <div class="order-summary-total">
+          <span>Tổng cộng:</span>
+          <span id="checkoutTotal" style="color:var(--acc)">0đ</span>
+        </div>
+        <button class="place-order-btn" onclick="placeOrder()">Xác nhận đặt hàng</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page-view" id="page-wishlist"><button class="back-btn" data-route="home">← Quay lại</button><h1 class="page-title">♥ Sản phẩm yêu thích</h1><div class="product-grid" id="wishGrid"></div></div>
+<div class="page-view" id="page-track"><button class="back-btn" data-route="home">← Quay lại</button><h1 class="page-title">📦 Tra cứu đơn hàng</h1><div class="box"><div class="cpn"><input id="trkIn" placeholder="Nhập mã đơn hàng (VD: TM123456)"><button onclick="trackOrder()">Tra cứu</button></div><div id="trkRes"><p style="color:var(--mut);font-size:.9rem">Nhập mã đơn hàng bạn nhận được sau khi đặt để xem tiến trình giao hàng.</p></div></div></div>
+<div class="page-view" id="page-adtools"><button class="back-btn" data-route="home">← Quay lại</button><h1 class="page-title">📣 Công cụ quảng cáo</h1>
+<div class="at-grid"><div class="box"><h3 class="hd">🔗 Tạo link chiến dịch (UTM)</h3>
+<div class="form-group"><label>Nguồn (utm_source)</label><select id="uSrc"><option>facebook</option><option>tiktok</option><option>google</option><option>zalo</option><option>youtube</option><option>email</option></select></div>
+<div class="form-group"><label>Hình thức (utm_medium)</label><select id="uMed"><option>cpc</option><option>social</option><option>video</option><option>email</option><option>kol</option></select></div>
+<div class="form-group"><label>Tên chiến dịch (utm_campaign)</label><input id="uCmp" value="flash_sale_thang11"></div>
+<div class="form-group"><label>Link tạo ra</label><input id="uOut" readonly></div>
+<div class="cpn"><button onclick="copyUtm()" style="flex:1;padding:12px">Sao chép link</button><button onclick="window.open(document.getElementById('uOut').value)" style="flex:1;padding:12px">Mở thử</button></div>
+<p style="font-size:.8rem;color:var(--mut);margin-top:10px">Nguồn facebook, tiktok, zalo, google tự áp dụng mã ưu đãi riêng khi khách mở link.</p></div>
+<div class="box"><h3 class="hd">📈 Tính ROAS &amp; lợi nhuận</h3>
+<div class="form-group"><label>Ngân sách quảng cáo (đ)</label><input id="aB" type="number" value="5000000"></div>
+<div class="form-group"><label>Chi phí mỗi click – CPC (đ)</label><input id="aC" type="number" value="3000"></div>
+<div class="form-group"><label>Tỷ lệ chuyển đổi (%)</label><input id="aR" type="number" value="2" step="0.1"></div>
+<div class="form-group"><label>Giá trị đơn trung bình (đ)</label><input id="aO" type="number" value="15000000"></div>
+<div class="form-group"><label>Biên lợi nhuận gộp (%)</label><input id="aM" type="number" value="8" step="0.5"></div>
+<div class="at-out" id="aOut"></div></div></div>
+<div class="box" style="margin-top:24px"><h3 class="hd">🧾 Nhật ký sự kiện theo dõi (pixel)</h3><div id="evLog"><p style="color:var(--mut);font-size:.9rem">Chưa có sự kiện. Hãy xem sản phẩm, thêm vào giỏ hoặc đặt hàng để thấy dữ liệu gửi về Facebook / TikTok / Google.</p></div></div></div>
+<div class="page-view" id="page-account"><button class="back-btn" data-route="home">← Quay lại</button><h1 class="page-title">👤 Tài khoản của tôi</h1><div id="accBody"></div></div>
+<div class="page-view" id="page-product"></div>
+</main>
+
+<section class="container ref"><div><h3>🤝 Mời bạn bè – cùng nhận 100K</h3><p>Mỗi người bạn đặt đơn đầu tiên bằng link của bạn, cả hai cùng nhận voucher 100.000đ.</p></div><div class="ref-box"><code id="refCode">TM-0000</code><button onclick="copyRef()">Sao chép link</button><a id="refFb" target="_blank" rel="noopener">Facebook</a></div></section>
+<section class="news"><div><h3>🎁 Nhận voucher 100K</h3><p>Đăng ký email để nhận ưu đãi độc quyền mỗi tuần.</p></div><form onsubmit="event.preventDefault();toast('✅ Đăng ký thành công! Voucher đã gửi vào email của bạn.');this.reset()"><input type="email" placeholder="Email của bạn" required><button>Đăng ký</button></form></section>
+<footer class="ft"><svg class="ft-wave" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 30C240 70 480 0 720 30s480 40 720 0V0H0z" style="fill:var(--bg)"/></svg>
+<div class="container"><div class="ft-grid">
+<div><h4 class="ft-logo">⚡ TechMart</h4><p>Hệ thống bán lẻ công nghệ chính hãng. Sản phẩm tốt, giá hợp lý, hỗ trợ tận tâm 24/7.</p><div class="ft-app"><span>🍎 App Store</span><span>▶ Google Play</span></div><div class="ft-soc"><span>f</span><span>▶</span><span>Z</span><span>♪</span></div></div>
+<div><h4>Danh mục</h4><a data-route="phone">Điện thoại</a><a data-route="laptop">Laptop</a><a data-route="component">Linh kiện PC</a><a data-route="audio">Âm thanh</a></div>
+<div><h4>Hỗ trợ</h4><a data-route="support">Trung tâm trợ giúp</a><a data-route="adtools">📣 Công cụ quảng cáo</a><a data-route="stores">Hệ thống cửa hàng</a><a data-route="promotions">Khuyến mãi</a><a data-route="blog">Blog công nghệ</a></div>
+<div><h4>Liên hệ</h4><p>📞 1900 1234</p><p>✉️ cskh@techmart.vn</p><p>📍 123 Nguyễn Văn Linh, TP.HCM</p></div>
+</div><div class="ft-bottom"><div class="pay"><span>VISA</span><span>MASTERCARD</span><span>MOMO</span><span>ZALOPAY</span><span>VNPAY</span><span>COD</span></div>© 2026 TechMart. Tất cả quyền được bảo lưu.</div></div></footer>
+
+<div id="prog"></div>
+<div id="cookie"><span>🍪 TechMart dùng cookie để cải thiện trải nghiệm và hiển thị quảng cáo phù hợp. Bạn đồng ý chứ?</span><button class="no" id="ckNo">Từ chối</button><button class="ok" id="ckOk">Đồng ý</button></div>
+<div id="stk"></div>
+<div class="overlay" id="okM"><div class="modal okm" id="okBody"></div></div>
+<div class="overlay" id="exitM"><div class="modal qv-modal" style="max-width:480px;flex-direction:column;align-items:center;padding:40px 30px;text-align:center;background:linear-gradient(160deg,var(--card),rgba(244,63,94,.08))"><button class="close-modal" id="closeExit">✕</button><div style="font-size:3.4rem">🎁</div><h3 style="font-size:1.6rem;font-weight:800;margin:8px 0">Khoan đã! Đừng bỏ lỡ ưu đãi</h3><p style="color:var(--mut);margin-bottom:18px">Nhận ngay mã giảm <b style="color:var(--acc)">15%</b> cho đơn hôm nay. Chỉ dành riêng cho bạn.</p><button class="submit" id="exitGo" style="max-width:280px">Nhận mã EXIT15</button></div></div>
+<div id="cmpBar"><span id="cmpImgs" style="display:flex;gap:6px"></span><button class="go" id="cmpGo" onclick="openCmp()">So sánh</button><button class="clr" onclick="clearCmp()">Xóa</button></div>
+<div class="overlay" id="cmpM"><div class="modal cmp-modal"><button class="close-modal" id="closeCmp">✕</button><h3 style="font-size:1.4rem;font-weight:800">⚖️ So sánh sản phẩm</h3><div id="cmpBody"></div></div></div>
+<button id="wheelBtn" title="Vòng quay may mắn">🎁</button>
+<div class="overlay" id="wheelM"><div class="modal qv-modal" style="max-width:460px;flex-direction:column;align-items:center;padding:34px 28px;text-align:center"><button class="close-modal" id="closeWheel">✕</button><h3 style="font-size:1.5rem;font-weight:800">🎡 Vòng quay may mắn</h3><p style="color:var(--mut);margin:6px 0 22px;font-size:.9rem">Quay để nhận mã giảm giá cho đơn hàng của bạn!</p><div class="wh-wrap"><div class="wh-ptr">▼</div><div class="wh" id="wh"></div></div><button class="submit" id="spinBtn" style="margin-top:22px;max-width:260px">QUAY NGAY</button><div id="whRes" style="margin-top:14px;font-weight:700;min-height:1.4em"></div></div></div>
+<nav id="mbNav"><a data-route="home">🏠<small>Trang chủ</small></a><a data-route="categories">☰<small>Danh mục</small></a><a id="mbCart">🛒<small>Giỏ hàng</small></a><a id="mbWish">♡<small>Yêu thích</small></a><a id="mbAcc">👤<small>Tài khoản</small></a></nav>
+<div class="overlay" id="qv"><div class="modal qv-modal"><button class="close-modal" id="closeQv">✕</button><div id="qvBody" style="display:flex;width:100%"></div></div></div>
+<div id="sp"></div>
+<div id="cartShade"></div>
+<aside id="cartDrawer"><div class="cd-head"><span>🛍️ Giỏ hàng của bạn</span><button id="closeCart">✕</button></div>
+<div class="ship"><span id="shipTxt"></span><div class="ship-bar"><i id="shipBar" style="width:0"></i></div></div>
+<div id="cartItems"></div>
+<div class="cd-foot"><div class="cpn"><input id="cpnIn" placeholder="Mã giảm giá: TECH50, GIAM10"><button onclick="applyCoupon()">Áp dụng</button></div><div class="cd-disc" id="cdDisc"></div><div class="cd-total"><span>Tạm tính</span><span id="cartTotal" style="color:var(--acc)">0đ</span></div><button class="place-order-btn" style="margin-top:0" onclick="checkoutFromCart()">Thanh toán ngay</button></div></aside>
+<div id="toast"></div><button id="toTop" title="Lên đầu trang">↑</button>
+
+<div id="spBar"></div>
+<div id="pkM"><div class="pk-box"><button class="pk-x" aria-label="Đóng">✕</button><div id="pkB"></div></div></div>
+<div id="pkLive"><span class="pk-tag">LIVE</span><span class="pk-eye">👁 <i id="pkEy">1.2k</i></span><button class="cl" aria-label="Ẩn">✕</button><img id="pkLi" alt=""><div class="t" id="pkLt"></div><button class="b" id="pkLb">🛒 Chốt đơn live</button></div>
+
+<div id="pkLb2"><button class="c" aria-label="Đóng">✕</button><button class="n" style="left:18px" data-d="-1">‹</button><img alt=""><button class="n" style="right:18px" data-d="1">›</button><div class="d"></div></div>
+
+
+
+
+
+
+
+<div id="luxProg"></div>
+<button id="luxTop" aria-label="Lên đầu trang"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" stroke="rgba(15,122,85,.2)"/><circle id="luxRing" cx="24" cy="24" r="21" stroke="#ffcf33" stroke-dasharray="132" stroke-dashoffset="132"/></svg>↑</button>
+<div class="lux-stick" id="luxStick"><span id="luxSN"></span><button class="a" id="luxSA">Thêm giỏ</button><button class="b" id="luxSB">Mua ngay</button></div>
+<div id="aur"><i></i><i></i><i></i></div>
+<div id="bgx"></div>
+<script src="bai.js" defer></script>
+</body>
+</html>
+  
