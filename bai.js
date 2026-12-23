@@ -256,6 +256,14 @@ const BRAND_DEFS = {
 
 // --- LOGO THƯƠNG HIỆU THẬT ---
 const brandLogos = {
+  'Urbanista': 'https://logo.clearbit.com/urbanista.com',
+  'Skullcandy': 'https://logo.clearbit.com/skullcandy.com',
+  'Havit': 'https://logo.clearbit.com/havit.hk',
+  'Honor': 'https://logo.clearbit.com/honor.com',
+  'Colorful': 'https://logo.clearbit.com/colorful.cn',
+  'PNY': 'https://logo.clearbit.com/pny.com',
+  'Beats': 'https://logo.clearbit.com/beatsbydre.com',
+  'Apple': 'https://logo.clearbit.com/apple.com',
   'iPhone': 'https://logo.clearbit.com/apple.com',
   'Samsung': 'https://logo.clearbit.com/samsung.com',
   'Xiaomi': 'https://logo.clearbit.com/mi.com',
@@ -697,6 +705,27 @@ Object.keys(BRAND_DEFS).forEach(brand => {
   }
 });
 
+// ===== Thay sản phẩm bằng ảnh thật, đúng tên (dữ liệu: real-products.js) =====
+(() => {
+  const key = p => p.brand + '|' + p.cat, used = new Set();
+  REAL_PRODUCTS.forEach(r => {
+    let p = products.find(x => x.brand === r.brand && x.cat === r.cat && !used.has(x));
+    if (!p) { p = { id: productId++, cat: r.cat, brand: r.brand, brandProductIndex: 0, img: r.name, badge: 'Mới', best: 0, hot: 0 }; products.push(p); }
+    Object.assign(p, { name: r.name, localImage: r.img, priceVal: r.price, price: r.price.toLocaleString('vi-VN') + 'đ' });
+    used.add(p);
+    if (!BRAND_DEFS[r.brand]) BRAND_DEFS[r.brand] = { cats: [r.cat], base: [r.brand] };
+    else if (!BRAND_DEFS[r.brand].cats.includes(r.cat)) BRAND_DEFS[r.brand].cats.push(r.cat);
+  });
+  const covered = new Set([...used].map(key));
+  const rest = products.filter(p => !used.has(p) && !(ONLY_REAL && covered.has(key(p))));
+  // Sản phẩm ảnh thật đứng đầu, xen kẽ các danh mục
+  const groups = {}; used.forEach(p => (groups[p.cat] = groups[p.cat] || []).push(p));
+  const mixed = []; for (let i = 0; mixed.length < used.size; i++) Object.values(groups).forEach(g => g[i] && mixed.push(g[i]));
+  mixed.forEach((p, i) => { p.best = i % 3 === 0 ? 1 : 0; p.hot = i % 2 === 0 ? 1 : 0; });
+  products.splice(0, products.length, ...mixed, ...rest);
+  products.forEach((p, i) => { p.id = i; });   // code dùng products[id] nên id phải khớp vị trí
+})();
+
 // ============================================================
 // 2. CÁC HÀM TIỆN ÍCH RENDER GIAO DIỆN
 // ============================================================
@@ -756,9 +785,9 @@ let toastT; function toast(m) { const t = document.getElementById('toast'); t.te
 let cart = [], fromCart = false, coupon = null;
 const SPON = p => p.id % 29 === 3;
 const wish = new Set(), cmp = [];
-let _st = {}; try { _st = JSON.parse(localStorage.getItem('tm_state') || '{}'); } catch (e) {}
+let _st = {}; try { _st = JSON.parse(localStorage.getItem('tm_state_v2') || '{}'); } catch (e) {}
 (_st.wish || []).forEach(i => wish.add(i)); cart = _st.cart || []; coupon = _st.coupon || null;
-const saveState = () => { try { localStorage.setItem('tm_state', JSON.stringify({ wish: [...wish], cart, coupon })); } catch (e) {} };
+const saveState = () => { try { localStorage.setItem('tm_state_v2', JSON.stringify({ wish: [...wish], cart, coupon })); } catch (e) {} };
 const COUPONS = { TECH50: { t: 'f', v: 50000 }, GIAM10: { t: 'p', v: 10 }, TECHMART: { t: 'p', v: 5 } };
 const discAmt = t => !coupon ? 0 : coupon.t === 'f' ? Math.min(coupon.v, t) : Math.round(t * coupon.v / 100);
 function applyCoupon() {
