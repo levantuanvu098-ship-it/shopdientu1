@@ -365,7 +365,9 @@ const SI_SLUG = {
   'Rode':'rode','Asrock':'asrock','EVGA':'evga','Sapphire':'sapphire'
 };
 const logoFallback = {};
-const logoAvatar = k => `https://ui-avatars.com/api/?name=${encodeURIComponent(k)}&background=${brandColors[k] || '6366f1'}&color=fff&size=80&bold=true&rounded=true`;
+const AVATAR_PALETTE = ['e11d78','7c3aed','0284c7','0d9488','ea580c','4f46e5','db2777','0891b2','9333ea','c026d3','be1218','65a30d'];
+const avatarColor = k => brandColors[k] || AVATAR_PALETTE[stringToHash(k) % AVATAR_PALETTE.length];
+const logoAvatar = k => `https://ui-avatars.com/api/?name=${encodeURIComponent(k)}&background=${avatarColor(k)}&color=fff&size=80&bold=true&rounded=true`;
 const faviconOnly = new Set([
   'Gigabyte', 'Marshall', 'Anker', 'SanDisk', 'ViewSonic', 'BenQ', 'AOC',
   'Keychron', 'Beyerdynamic', 'AKG', 'Shure', 'Focusrite', 'Rode', 'Asrock',
@@ -461,7 +463,7 @@ const SH2={
 const _ic={},_z=s=>`translate(${150*(1-s)} ${130*(1-s)}) scale(${s})`;
 const svgProductImage=(p,size=300,v=0)=>{
   const key=p.brand+'|'+p.name+'|'+size+'|'+v;if(_ic[key])return _ic[key];
-  const f=FIN[(stringToHash(p.name)+v)%FIN.length],a=accentOf(brandColors[p.brand]||'6366f1'),k=productKind(p);
+  const f=FIN[(stringToHash(p.name)+v)%FIN.length],a=accentOf(avatarColor(p.brand)),k=productKind(p);
   const tf=['',`rotate(-9 150 150)`,_z(1.55),`rotate(9 150 150)`,_z(1.9)][v%5];
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 300 300"><defs>
 <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fafbff"/><stop offset="1" stop-color="#e6ebf6"/></linearGradient>
@@ -1132,9 +1134,9 @@ applyFilterAndRender(true);
 // ============================================================
 const allBrands = Object.keys(BRAND_DEFS);
 document.getElementById('brandList').innerHTML = allBrands.map(b => {
-  const logoUrl = brandLogos[b] || `https://ui-avatars.com/api/?name=${encodeURIComponent(b)}&background=${brandColors[b] || '6366f1'}&color=fff&size=80&bold=true&rounded=true`;
+  const logoUrl = brandLogos[b] || `https://ui-avatars.com/api/?name=${encodeURIComponent(b)}&background=${avatarColor(b)}&color=fff&size=80&bold=true&rounded=true`;
   return `<div class="cc" data-brand="${b}" style="text-align:center">
-    <img src="${logoUrl}" alt="${b}" style="width:60px;height:60px;border-radius:50%;margin:0 auto 16px;object-fit:contain;background:#fff;padding:4px;box-shadow:0 4px 10px rgba(0,0,0,0.1)" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(b)}&background=${brandColors[b] || '6366f1'}&color=fff&size=80&bold=true&rounded=true'">
+    <img src="${logoUrl}" alt="${b}" style="width:60px;height:60px;border-radius:50%;margin:0 auto 16px;object-fit:contain;background:#fff;padding:4px;box-shadow:0 4px 10px rgba(0,0,0,0.1)" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(b)}&background=${avatarColor(b)}&color=fff&size=80&bold=true&rounded=true'">
     <h4 style="font-weight:800">${b}</h4>
   </div>`;
 }).join('');
