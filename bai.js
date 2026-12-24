@@ -3213,3 +3213,31 @@ document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;
 var base=document.title;new MutationObserver(function(){var v=document.querySelector('.page-view.active .page-title');
  document.title=v&&v.textContent.trim()?v.textContent.trim().replace(/^[^\p{L}\p{N}]+/u,'')+' | TechMart':base}).observe(document.getElementById('main'),{attributes:true,subtree:true,attributeFilter:['class']});
 }catch(err){console.warn('v25-polish',err)}})();
+
+// ===== NEON ARENA: tilt 3D + reveal on scroll + nối nút spotlight =====
+(function () {
+  try {
+    if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      let cur = null;
+      document.addEventListener('mousemove', function (e) {
+        var el = e.target.closest ? e.target.closest('.tilt3d') : null;
+        if (cur && cur !== el) { cur.classList.remove('on'); cur.style.transform = ''; cur = null; }
+        if (!el) return;
+        var r = el.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+        el.classList.add('on'); cur = el;
+        el.style.transform = 'perspective(700px) rotateY(' + (px * 16).toFixed(2) + 'deg) rotateX(' + (-py * 14).toFixed(2) + 'deg) translateZ(8px)';
+      }, { passive: true });
+    }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
+    }, { threshold: .15 });
+    document.querySelectorAll('.reveal').forEach(function (el, i) { el.style.setProperty('--i', i % 6); io.observe(el); });
+    var np = products.find(function (p) { return p.name === 'ASUS TUF Gaming F15 FX507'; });
+    if (np) {
+      var nb = document.getElementById('neoBuy'), na = document.getElementById('neoAdd');
+      if (nb) nb.onclick = function (e) { openProduct(np.id, e); };
+      if (na) na.onclick = function (e) { addToCart(np.id, e); };
+    }
+  } catch (err) { console.warn('NEON:', err); }
+})();
