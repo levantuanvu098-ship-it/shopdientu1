@@ -542,7 +542,19 @@ const localProductImages = {
     'assets/products/nokia/Nokia Zenjutsu Ultimate 2025 (5G) Price, Release Date, Features.jpg',
     'assets/products/nokia/Nokia K70 Max 5G 2024 Release Date, Full Specs & Price!.jpg',
     'assets/products/nokia/Nokia phone.jpg',
-    'assets/products/nokia/Nokia Mobile 2025.jpg'
+    'assets/products/nokia/Nokia Mobile 2025.jpg',
+    'assets/products/nokia/nx01.jpg',
+    'assets/products/nokia/nx02.jpg',
+    'assets/products/nokia/nx03.jpg',
+    'assets/products/nokia/nx04.jpg',
+    'assets/products/nokia/nx05.jpg',
+    'assets/products/nokia/nx06.jpg',
+    'assets/products/nokia/nx07.jpg',
+    'assets/products/nokia/nx08.jpg',
+    'assets/products/nokia/nx09.jpg',
+    'assets/products/nokia/nx10.jpg',
+    'assets/products/nokia/nx11.jpg',
+    'assets/products/nokia/nx12.jpg',
   ],
   Samsung: [
     'assets/products/samsung/Samsung Galaxy S22 Ultra.jpg',
@@ -555,6 +567,178 @@ const localProductImages = {
   ]
 };
 
+// ===== Pool mo rong: anh local moi de moi thuong hieu khong bi trung anh =====
+const POOL_EXTRA = {
+  phone: [
+    'assets/pool/phone/01.jpg',
+    'assets/pool/phone/02.jpg',
+    'assets/pool/phone/03.jpg',
+    'assets/pool/phone/04.jpg',
+    'assets/pool/phone/05.jpg',
+    'assets/pool/phone/06.jpg',
+    'assets/pool/phone/07.jpg',
+    'assets/pool/phone/08.jpg',
+    'assets/pool/phone/09.jpg',
+    'assets/pool/phone/10.jpg',
+    'assets/pool/phone/11.jpg',
+    'assets/pool/phone/12.jpg'
+  ],
+  laptop: [
+    'assets/pool/laptop/01.jpg',
+    'assets/pool/laptop/02.jpg',
+    'assets/pool/laptop/03.jpg',
+    'assets/pool/laptop/04.jpg',
+    'assets/pool/laptop/05.jpg',
+    'assets/pool/laptop/06.jpg',
+    'assets/pool/laptop/07.jpg',
+    'assets/pool/laptop/08.jpg',
+    'assets/pool/laptop/09.jpg',
+    'assets/pool/laptop/10.jpg',
+    'assets/pool/laptop/11.jpg',
+    'assets/pool/laptop/12.jpg',
+    'assets/pool/laptop/13.jpg',
+    'assets/pool/laptop/14.jpg',
+    'assets/pool/laptop/15.jpg',
+    'assets/pool/laptop/16.jpg',
+    'assets/pool/laptop/17.jpg',
+    'assets/pool/laptop/18.jpg',
+    'assets/pool/laptop/19.jpg',
+    'assets/pool/laptop/20.jpg',
+    'assets/pool/laptop/21.jpg',
+    'assets/pool/laptop/22.jpg',
+    'assets/pool/laptop/23.jpg',
+    'assets/pool/laptop/24.jpg',
+    'assets/pool/laptop/25.jpg',
+    'assets/pool/laptop/26.jpg',
+    'assets/pool/laptop/27.jpg',
+    'assets/pool/laptop/28.jpg',
+    'assets/pool/laptop/29.jpg',
+    'assets/pool/laptop/30.jpg',
+    'assets/pool/laptop/31.jpg',
+    'assets/pool/laptop/32.jpg',
+    'assets/pool/laptop/33.jpg'
+  ],
+  monitor: [
+    'assets/pool/monitor/01.jpg',
+    'assets/pool/monitor/02.jpg',
+    'assets/pool/monitor/03.jpg',
+    'assets/pool/monitor/04.jpg',
+    'assets/pool/monitor/05.jpg',
+    'assets/pool/monitor/06.jpg',
+    'assets/pool/monitor/07.jpg',
+    'assets/pool/monitor/08.jpg',
+    'assets/pool/monitor/09.jpg',
+    'assets/pool/monitor/10.jpg',
+    'assets/pool/monitor/11.jpg',
+    'assets/pool/monitor/12.jpg',
+    'assets/pool/monitor/13.jpg',
+    'assets/pool/monitor/14.jpg',
+    'assets/pool/monitor/15.jpg',
+    'assets/pool/monitor/16.jpg',
+    'assets/pool/monitor/17.jpg',
+    'assets/pool/monitor/18.jpg',
+    'assets/pool/monitor/19.jpg',
+    'assets/pool/monitor/20.jpg',
+    'assets/pool/monitor/21.jpg',
+    'assets/pool/monitor/22.jpg',
+    'assets/pool/monitor/23.jpg',
+    'assets/pool/monitor/24.jpg',
+    'assets/pool/monitor/25.jpg',
+    'assets/pool/monitor/26.jpg',
+    'assets/pool/monitor/27.jpg',
+    'assets/pool/monitor/28.jpg',
+    'assets/pool/monitor/29.jpg',
+    'assets/pool/monitor/30.jpg'
+  ],
+  component: [
+    'assets/pool/component/01.jpg',
+    'assets/pool/component/02.jpg',
+    'assets/pool/component/03.jpg',
+    'assets/pool/component/04.jpg',
+    'assets/pool/component/05.jpg',
+    'assets/pool/component/06.jpg',
+    'assets/pool/component/07.jpg',
+    'assets/pool/component/08.jpg',
+    'assets/pool/component/09.jpg',
+    'assets/pool/component/10.jpg',
+    'assets/pool/component/11.jpg',
+    'assets/pool/component/12.jpg',
+    'assets/pool/component/13.jpg',
+    'assets/pool/component/14.jpg',
+    'assets/pool/component/15.jpg',
+    'assets/pool/component/16.jpg',
+    'assets/pool/component/17.jpg',
+    'assets/pool/component/18.jpg',
+    'assets/pool/component/19.jpg',
+    'assets/pool/component/20.jpg',
+    'assets/pool/component/21.jpg',
+    'assets/pool/component/22.jpg',
+    'assets/pool/component/23.jpg',
+    'assets/pool/component/24.jpg',
+    'assets/pool/component/25.jpg',
+    'assets/pool/component/26.jpg',
+    'assets/pool/component/27.jpg',
+    'assets/pool/component/28.jpg',
+    'assets/pool/component/29.jpg',
+    'assets/pool/component/30.jpg',
+    'assets/pool/component/31.jpg',
+    'assets/pool/component/32.jpg',
+    'assets/pool/component/33.jpg',
+    'assets/pool/component/34.jpg',
+    'assets/pool/component/35.jpg'
+  ],
+  audio: [
+    'assets/pool/audio/01.jpg',
+    'assets/pool/audio/02.jpg',
+    'assets/pool/audio/03.jpg',
+    'assets/pool/audio/04.jpg',
+    'assets/pool/audio/05.jpg',
+    'assets/pool/audio/06.jpg',
+    'assets/pool/audio/07.jpg',
+    'assets/pool/audio/08.jpg',
+    'assets/pool/audio/09.jpg',
+    'assets/pool/audio/10.jpg',
+    'assets/pool/audio/11.jpg',
+    'assets/pool/audio/12.jpg',
+    'assets/pool/audio/13.jpg',
+    'assets/pool/audio/14.jpg',
+    'assets/pool/audio/15.jpg',
+    'assets/pool/audio/16.jpg',
+    'assets/pool/audio/17.jpg',
+    'assets/pool/audio/18.jpg',
+    'assets/pool/audio/19.jpg',
+    'assets/pool/audio/20.jpg',
+    'assets/pool/audio/21.jpg',
+    'assets/pool/audio/22.jpg',
+    'assets/pool/audio/23.jpg',
+    'assets/pool/audio/24.jpg',
+    'assets/pool/audio/25.jpg',
+    'assets/pool/audio/26.jpg',
+    'assets/pool/audio/27.jpg',
+    'assets/pool/audio/28.jpg',
+    'assets/pool/audio/29.jpg',
+    'assets/pool/audio/30.jpg',
+    'assets/pool/audio/31.jpg'
+  ]
+};
+const EXPANDED_UNS = {};
+Object.keys(UNS).forEach(c => { EXPANDED_UNS[c] = UNS[c].concat(POOL_EXTRA[c] || []); });
+const IPHONE_POOL = UNS.phone.concat([
+    'assets/products/iphone/ipx1.jpg',
+    'assets/products/iphone/ipx2.jpg',
+    'assets/products/iphone/ipx3.jpg',
+    'assets/products/iphone/ipx4.jpg',
+    'assets/products/iphone/ipx5.jpg'
+]);
+const _brandOff = {};
+function brandOffset(b) {
+  if (_brandOff[b] === undefined) {
+    let h = 5381; const s = (b || '').toLowerCase();
+    for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+    _brandOff[b] = h % 997;
+  }
+  return _brandOff[b];
+}
 const variantImageAdjustments = {
   phone: ['', '&sat=-100&exp=-20', '&hue=210&sat=30'],
   audio: ['&sat=-80&exp=-12', '&sat=-45&exp=2', '&sat=-70&exp=22']
@@ -566,9 +750,9 @@ const getProductImage = (product, size = 300, view = 0, variant = 0) => {
   if (product.localImage) return encodeURI(product.localImage);
   if (product.brand === 'iPhone' && product.cat === 'phone') {
     const imageIndex = product.brandProductIndex - localProductImages.iPhone.length;
-    if (imageIndex >= 0 && imageIndex < UNS.phone.length) {
-      const photoIndex = (imageIndex + variantIndex * 5 + viewIndex) % UNS.phone.length;
-      const photo = UNS.phone[photoIndex];
+    if (imageIndex >= 0 && imageIndex < IPHONE_POOL.length) {
+      const photoIndex = (imageIndex + variantIndex * 5 + viewIndex) % IPHONE_POOL.length;
+      const photo = IPHONE_POOL[photoIndex];
       const src = `https://images.unsplash.com/photo-${photo}?auto=format&fit=crop&w=${size}&h=${size}&q=85`;
       imgFb[src] = [product, size, variantIndex * 5 + viewIndex];
       return src;
@@ -583,7 +767,7 @@ const getProductImage = (product, size = 300, view = 0, variant = 0) => {
   );
   if (brandSupportsCategory && localImages && localImages.length) {
     const name = product.name.toLowerCase();
-    let selected = productIndex % localImages.length;
+    let selected = (brandOffset(product.brand) + (product.brandProductIndex || 0)) % localImages.length;
     if (product.brand === 'iPhone') {
       selected = productIndex % localImages.length;
     }
@@ -620,10 +804,10 @@ const getProductImage = (product, size = 300, view = 0, variant = 0) => {
     const src = encodeURI(localImages[selected]);
     return src;
   }
-  const photos = UNS[product.cat] || UNS.phone;
-  const photo = photos[(productIndex + variantIndex * 5 + viewIndex) % photos.length];
+  const photos = EXPANDED_UNS[product.cat] || UNS[product.cat] || UNS.phone;
+  const photo = photos[(brandOffset(product.brand) + (product.brandProductIndex || 0) + variantIndex * 5 + viewIndex) % photos.length];
   const adjustment = (variantImageAdjustments[product.cat] || [])[variantIndex] || '';
-  const src = `https://images.unsplash.com/photo-${photo}?auto=format&fit=crop&w=${size}&h=${size}&q=85${adjustment}`;
+  const src = (typeof photo === 'string' && photo.indexOf('assets/') === 0) ? photo : `https://images.unsplash.com/photo-${photo}?auto=format&fit=crop&w=${size}&h=${size}&q=85${adjustment}`;
   imgFb[src] = [product, size, variantIndex * 5 + viewIndex];
   return src;
 };
