@@ -15,7 +15,7 @@ const REAL_PRODUCTS = [
   {"brand": "Samsung", "cat": "phone", "name": "Samsung Galaxy S25 Ultra Titan", "price": 27990000, "img": "assets/products/samsung/Samsung Galaxy S22 Ultra.jpg"},
   {"brand": "Samsung", "cat": "phone", "name": "Samsung Galaxy S25 Tím", "price": 19990000, "img": "assets/products/samsung/Samsung Galaxy S25.jpg"},
   {"brand": "Samsung", "cat": "phone", "name": "Samsung Galaxy S24 | S24+", "price": 17990000, "img": "assets/products/samsung/Samsung s24.jpg"},
-  {"brand": "Samsung", "cat": "phone", "name": "Samsung Galaxy S23 FE", "price": 11990000, "img": "assets/products/samsung/Vivo X300 Pro.jpg"},
+  {"brand": "Samsung", "cat": "phone", "name": "Samsung Galaxy S23 FE", "price": 11990000, "img": "assets/products/samsung/s23fe.jpg"},
   {"brand": "Samsung", "cat": "phone", "name": "Samsung Galaxy A52", "price": 6490000, "img": "assets/products/samsung/samsung s24 (1).jpg"},
   {"brand": "Samsung", "cat": "phone", "name": "Samsung Galaxy A37 5G", "price": 10490000, "img": "assets/web/dup-a37.jpg"},
   {"brand": "Samsung", "cat": "phone", "name": "Samsung Galaxy A17 5G", "price": 5490000, "img": "assets/web/dup-a17.jpg"},
