@@ -364,7 +364,7 @@ body::before { content:''; position:fixed; inset:0; z-index:-1; pointer-events:n
 .perk:hover { transform:translateY(-4px); border-color:var(--p); box-shadow:var(--sh-hover); }
 .perk i { font-style:normal; flex-shrink:0; width:46px; height:46px; border-radius:14px; display:grid; place-items:center; font-size:1.4rem; background:linear-gradient(135deg,rgba(99,102,241,.16),rgba(244,63,94,.16)); }
 .perk b { display:block; font-size:.92rem; } .perk span { font-size:.78rem; color:var(--mut); }
-.marquee { overflow:hidden; margin-top:24px; padding:16px 0; background:var(--card); border:1px solid var(--line); border-radius:20px; box-shadow:var(--sh); -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); }
+.marquee { overflow:hidden; margin-top:24px; padding:16px 0; background:var(--card); border:1px solid var(--line); border-radius:20px; box-shadow:var(--sh); -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent); mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent); }
 .marquee-track { display:flex; gap:44px; width:max-content; animation:marq 60s linear infinite; }
 .marquee:hover .marquee-track { animation-play-state:paused; }
 @keyframes marq { to { transform:translateX(-50%); } }
@@ -1379,22 +1379,22 @@ select option{background:var(--card);color:var(--ink)}
 html.theme-sw *,html.theme-sw *:before,html.theme-sw *:after{transition:none!important}
 
 /* ===== TECHMART COBALT – bản thiết kế mới ===== */
-:root{--p:#0f7a55;--pd:#0a5e41;--acc:#ff5b2e;--pl:rgba(15,122,85,.1);--ok:#12a37a;--sun:#ffcf33;--pine:#0a3d2e;
+:root{--p:#e11d78;--pd:#be1260;--acc:#e11d78;--pl:rgba(225,29,120,.1);--ok:#0d9488;--sun:#ff8ac0;--pine:#4a0e2e;
 --bg:#f1f6f2;--card:#fff;--ink:#0b1f18;--soft:#e8f1ec;--line:#d6e4db;--mut:#587064;
---r:18px;--rl:28px;--serif:'Montserrat','Be Vietnam Pro',sans-serif;--grad:linear-gradient(135deg,#0f7a55,#0a3d2e);
+--r:18px;--rl:28px;--serif:'Montserrat','Be Vietnam Pro',sans-serif;--grad:linear-gradient(135deg,#e11d78,#4a0e2e);
 --sh:0 1px 2px rgba(11,31,24,.05),0 16px 36px -22px rgba(10,61,46,.35);--sh-hover:0 28px 56px -26px rgba(10,61,46,.55)}
-:root[data-theme=dark]{--bg:#06130e;--card:#0d1f18;--ink:#eaf5ee;--soft:#12291f;--line:#1d3a2d;--mut:#8fb0a0;--p:#3ddc97;--pd:#2bbf80;--acc:#ff7a52;--pl:rgba(61,220,151,.14)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#06130e;--card:#0d1f18;--ink:#eaf5ee;--soft:#12291f;--line:#1d3a2d;--mut:#8fb0a0;--p:#3ddc97;--pd:#2bbf80;--acc:#ff7a52;--pl:rgba(61,220,151,.14)}}
-body{font-family:'Be Vietnam Pro',system-ui,sans-serif!important;background-image:radial-gradient(900px 480px at 15% -8%,rgba(15,122,85,.14),transparent 65%),radial-gradient(700px 420px at 100% 4%,rgba(255,207,51,.12),transparent 60%)!important;background-attachment:scroll!important}
-::selection{background:#0f7a55;color:#fff}
+:root[data-theme=dark]{--bg:#180512;--card:#240a1b;--ink:#fdeef6;--soft:#33102a;--line:#4a1738;--mut:#c98fae;--p:#ff5fa2;--pd:#ff8ac0;--acc:#ff7ab8;--pl:rgba(255,95,162,.14)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#180512;--card:#240a1b;--ink:#fdeef6;--soft:#33102a;--line:#4a1738;--mut:#c98fae;--p:#ff5fa2;--pd:#ff8ac0;--acc:#ff7ab8;--pl:rgba(255,95,162,.14)}}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif!important;background-image:radial-gradient(900px 480px at 15% -8%,rgba(225,29,120,.14),transparent 65%),radial-gradient(700px 420px at 100% 4%,rgba(255,138,192,.12),transparent 60%)!important;background-attachment:scroll!important}
+::selection{background:#e11d78;color:#fff}
 :focus-visible{outline:2px solid var(--p);outline-offset:3px}
 .h2,.sec-h h2,.page-title,.hero-main h1,.dod h3,.stats b,.flash-h h2,.logo{font-family:var(--serif)!important;font-weight:700!important;letter-spacing:-.03em}
 /* thanh trên + header nổi */
 .top-bar{background:var(--grad);color:#e9edff;font-size:.76rem;padding:8px 0}
-.main-header{margin:12px 16px 0;top:12px!important;border-radius:26px;border:1px solid var(--line);background:rgba(255,255,255,.72)!important;backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 18px 40px -24px rgba(15,122,85,.35)}
+.main-header{margin:12px 16px 0;top:12px!important;border-radius:26px;border:1px solid var(--line);background:rgba(255,255,255,.72)!important;backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 18px 40px -24px rgba(225,29,120,.35)}
 [data-theme=dark] .main-header{background:rgba(13,31,24,.72)!important}
 .header-inner{height:68px}
-.logo-icon{background:var(--grad)!important;border-radius:14px!important;box-shadow:0 10px 22px -8px rgba(15,122,85,.6)!important;transform:rotate(-8deg)}
+.logo-icon{background:var(--grad)!important;border-radius:14px!important;box-shadow:0 10px 22px -8px rgba(225,29,120,.6)!important;transform:rotate(-8deg)}
 .search-bar{border-radius:999px;background:var(--soft);border:1px solid var(--line)}
 .search-bar:focus-within{border-color:var(--p);box-shadow:0 0 0 4px var(--pl);background:var(--card)}
 .search-bar button{background:var(--grad)!important;border-radius:999px!important;color:#fff!important}
@@ -1407,7 +1407,7 @@ body{font-family:'Be Vietnam Pro',system-ui,sans-serif!important;background-imag
 .nav-links a:hover{background:var(--pl);color:var(--p);box-shadow:none}
 /* hero bento */
 .hero-grid{grid-template-columns:1.55fr 1fr;gap:16px;margin-top:20px}
-.hero-main{background:radial-gradient(600px 360px at 80% 0,rgba(255,255,255,.28),transparent 60%),radial-gradient(500px 400px at 0 110%,rgba(255,90,54,.45),transparent 60%),var(--grad)!important;border-radius:var(--rl)!important;padding:56px!important;min-height:440px;box-shadow:0 40px 70px -40px rgba(15,122,85,.7)}
+.hero-main{background:radial-gradient(600px 360px at 80% 0,rgba(255,255,255,.28),transparent 60%),radial-gradient(500px 400px at 0 110%,rgba(255,138,192,.45),transparent 60%),var(--grad)!important;border-radius:var(--rl)!important;padding:56px!important;min-height:440px;box-shadow:0 40px 70px -40px rgba(225,29,120,.7)}
 .hero-main::after,.hero-deco,.float{display:none!important}
 .hero-main h1{font-size:4rem;line-height:1.05;letter-spacing:-.04em;text-shadow:none}
 .grad-text{background:linear-gradient(90deg,#fff,#ffd2c4);-webkit-background-clip:text;background-clip:text;color:transparent;animation:none!important}
@@ -1418,7 +1418,7 @@ body{font-family:'Be Vietnam Pro',system-ui,sans-serif!important;background-imag
 .hero-stats b{font-family:var(--serif)}
 .hero-card{background:var(--card)!important;border:1px solid var(--line)!important;animation:none!important;border-radius:var(--rl);padding:30px;transform-style:preserve-3d;will-change:transform;display:flex;flex-direction:column;justify-content:center}
 .hero-card::before{content:'Deal nổi bật';top:20px;right:20px;left:auto;transform:none;background:var(--acc);padding:6px 14px;border-radius:999px;font-weight:700;letter-spacing:0}
-.hero-card img{height:190px;background:radial-gradient(circle,rgba(15,122,85,.18),transparent 70%)}
+.hero-card img{height:190px;background:radial-gradient(circle,rgba(225,29,120,.18),transparent 70%)}
 .hero-card .product-price{color:var(--acc)}
 /* tiêu đề mục */
 .h2{font-size:2rem;margin:68px 0 26px}
@@ -1434,25 +1434,25 @@ body{font-family:'Be Vietnam Pro',system-ui,sans-serif!important;background-imag
 .product-price,#cartTotal,.ci-p{color:var(--ink);font-weight:800;font-family:var(--serif)}
 .product-badge{background:var(--acc)!important;color:#fff!important;border-radius:999px!important;font-weight:700}
 .add-cart{background:var(--soft);border:0;border-radius:999px;color:var(--ink)}
-.add-cart:hover{background:var(--grad)!important;color:#fff!important;box-shadow:0 12px 24px -10px rgba(15,122,85,.6)!important}
+.add-cart:hover{background:var(--grad)!important;color:#fff!important;box-shadow:0 12px 24px -10px rgba(225,29,120,.6)!important}
 .btn{border-radius:999px}
-.btn.s{background:var(--grad)!important;color:#fff!important;box-shadow:0 14px 28px -12px rgba(15,122,85,.65)!important;border:0!important}
+.btn.s{background:var(--grad)!important;color:#fff!important;box-shadow:0 14px 28px -12px rgba(225,29,120,.65)!important;border:0!important}
 .btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 .btn.o:hover{background:var(--ink);color:var(--bg);box-shadow:none}
 .cat-chips button{border-radius:999px;border:1px solid var(--line)}
 .cat-chips button.on{background:var(--ink)!important;color:var(--bg)!important;box-shadow:none!important}
 /* flash sale, thống kê */
-.flash{background:radial-gradient(500px 300px at 90% 0,rgba(255,255,255,.2),transparent 60%),linear-gradient(135deg,#ff5a36,#ff2e63)!important;border-radius:var(--rl);box-shadow:0 36px 60px -34px rgba(255,90,54,.8)!important}
+.flash{background:radial-gradient(500px 300px at 90% 0,rgba(255,255,255,.2),transparent 60%),linear-gradient(135deg,#ff5a36,#ff2e63)!important;border-radius:var(--rl);box-shadow:0 36px 60px -34px rgba(255,138,192,.8)!important}
 .flash::after,.flash-h h2::before{display:none!important}
 .flash-h h2{font-style:normal}
 .flash-cd b{background:var(--ink);color:#fff;border-radius:10px}
 .fl-card{border-radius:20px}
-.stats{background:radial-gradient(500px 300px at 10% 0,rgba(15,122,85,.55),transparent 60%),#06130e!important;border-radius:var(--rl)}
+.stats{background:radial-gradient(500px 300px at 10% 0,rgba(225,29,120,.55),transparent 60%),#180512!important;border-radius:var(--rl)}
 .stats::after{display:none}
 .stats b{color:#fff;font-size:2.8rem}
 .tcard,.perk,.box,.news,.ref,.dod{border-radius:var(--r);box-shadow:none;border:1px solid var(--line)}
 .perk i{filter:none}
-.ft{background:#06130e!important;border-radius:var(--rl) var(--rl) 0 0}
+.ft{background:#180512!important;border-radius:var(--rl) var(--rl) 0 0}
 .ft .ft-logo{background:var(--grad)!important;-webkit-background-clip:text!important;background-clip:text!important;font-family:var(--serif)}
 .ft-wave{display:none}
 .ft-pay{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:26px}
@@ -1461,7 +1461,7 @@ body{font-family:'Be Vietnam Pro',system-ui,sans-serif!important;background-imag
 #mbNav{left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;border-radius:24px!important;border:1px solid var(--line)!important;background:rgba(255,255,255,.8)!important;backdrop-filter:blur(20px);box-shadow:0 20px 40px -16px rgba(11,31,24,.4)}
 [data-theme=dark] #mbNav{background:rgba(13,31,24,.8)!important}
 /* tính năng bổ sung */
-#luxProg{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#ffcf33,#0f7a55);z-index:99999}
+#luxProg{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#ff8ac0,#e11d78);z-index:99999}
 #luxTop{position:fixed;right:20px;bottom:calc(96px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--bg);z-index:900;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;transform:translateY(10px);box-shadow:var(--sh-hover)}
 #luxTop.on{opacity:1;pointer-events:auto;transform:none}
 #luxTop svg{position:absolute;inset:0;transform:rotate(-90deg)}#luxTop circle{fill:none;stroke-width:2.5}
@@ -1488,35 +1488,35 @@ body{font-family:'Be Vietnam Pro',system-ui,sans-serif!important;background-imag
 .main-header .cart-btn:hover,.main-header .login-btn:hover{background:rgba(255,255,255,.2)}
 .logo-icon{background:var(--sun)!important;color:#0b1f18!important;transform:rotate(-8deg);box-shadow:none!important}
 .search-bar{background:#fff;border:0}.search-bar input{color:#0b1f18}.search-bar kbd{background:#eef4f0}
-.search-bar:focus-within{box-shadow:0 0 0 4px rgba(255,207,51,.45);border:0;background:#fff}
+.search-bar:focus-within{box-shadow:0 0 0 4px rgba(255,138,192,.45);border:0;background:#fff}
 .search-bar button{background:var(--sun)!important;color:#0b1f18!important;font-weight:800}
 .main-nav{background:var(--card);border-bottom:1px solid var(--line)}
 .nav-all{background:var(--sun)!important;color:#0b1f18!important;font-weight:800;margin:8px 0!important}
 .nav-links a{color:var(--ink)}.nav-links a:hover{background:var(--soft);color:var(--p)}
-.hero-main{background:radial-gradient(420px 420px at 88% 20%,rgba(255,207,51,.95) 0 38%,transparent 39%),radial-gradient(600px 400px at 0 110%,rgba(61,220,151,.25),transparent 60%),var(--pine)!important;box-shadow:0 40px 70px -44px rgba(10,61,46,.9)}
+.hero-main{background:radial-gradient(420px 420px at 88% 20%,rgba(255,138,192,.95) 0 38%,transparent 39%),radial-gradient(600px 400px at 0 110%,rgba(255,95,162,.25),transparent 60%),var(--pine)!important;box-shadow:0 40px 70px -44px rgba(10,61,46,.9)}
 .hero-main h1{color:#fff}
 .grad-text{background:none;-webkit-text-fill-color:var(--sun);color:var(--sun)}
-.eyebrow{background:rgba(255,207,51,.16)!important;border-color:rgba(255,207,51,.55)!important;color:var(--sun)!important}
-.hero-btn{background:var(--sun)!important;color:#0b1f18!important;box-shadow:0 18px 30px -14px rgba(255,207,51,.6)}
+.eyebrow{background:rgba(255,138,192,.16)!important;border-color:rgba(255,138,192,.55)!important;color:var(--sun)!important}
+.hero-btn{background:var(--sun)!important;color:#0b1f18!important;box-shadow:0 18px 30px -14px rgba(255,138,192,.6)}
 .hero-stats b{color:var(--sun)}
 .hero-card::before{background:var(--acc);color:#fff}
-.hero-card img{background:radial-gradient(circle,rgba(255,207,51,.4),transparent 70%)}
+.hero-card img{background:radial-gradient(circle,rgba(255,138,192,.4),transparent 70%)}
 .h2::before{background:var(--sun);box-shadow:0 0 0 3px var(--pine)}
 .product-badge{background:var(--acc)!important;color:#fff!important}
 .product-card:hover{box-shadow:0 0 0 2px var(--sun),var(--sh-hover)}
 .add-cart{background:var(--soft)}
-.add-cart:hover,.btn.s:hover{background:var(--sun)!important;color:#0b1f18!important;box-shadow:0 12px 24px -10px rgba(255,207,51,.7)!important}
-.btn.s{background:var(--sun)!important;color:#0b1f18!important;box-shadow:0 14px 28px -12px rgba(255,207,51,.6)!important}
+.add-cart:hover,.btn.s:hover{background:var(--sun)!important;color:#0b1f18!important;box-shadow:0 12px 24px -10px rgba(255,138,192,.7)!important}
+.btn.s{background:var(--sun)!important;color:#0b1f18!important;box-shadow:0 14px 28px -12px rgba(255,138,192,.6)!important}
 .btn.o{border-color:var(--p);color:var(--p)}.btn.o:hover{background:var(--p);color:#fff}
 .cat-chips button.on{background:var(--pine)!important;color:var(--sun)!important}
-.flash{background:radial-gradient(500px 300px at 90% 0,rgba(255,255,255,.45),transparent 60%),var(--sun)!important;color:#0b1f18;box-shadow:0 36px 60px -34px rgba(255,207,51,.8)!important}
+.flash{background:radial-gradient(500px 300px at 90% 0,rgba(255,255,255,.45),transparent 60%),var(--sun)!important;color:#0b1f18;box-shadow:0 36px 60px -34px rgba(255,138,192,.8)!important}
 .flash-h h2,.flash-h a{color:#0b1f18}
 .flash-cd b{background:var(--pine);color:var(--sun)}
-.stats{background:radial-gradient(500px 300px at 10% 0,rgba(15,122,85,.7),transparent 60%),var(--pine)!important}
+.stats{background:radial-gradient(500px 300px at 10% 0,rgba(225,29,120,.7),transparent 60%),var(--pine)!important}
 .stats b{color:var(--sun)}
 .ft{background:var(--pine)!important}
 .ft .ft-logo{background:none!important;-webkit-text-fill-color:var(--sun);color:var(--sun)}
-.ft-pay span{background:rgba(255,207,51,.12);color:var(--sun)}
+.ft-pay span{background:rgba(255,138,192,.12);color:var(--sun)}
 .lux-stick .b{background:var(--sun);color:#0b1f18}
 #luxTop{background:var(--pine);color:var(--sun)}
 .cart-btn em,#wishCount,#cartCount{background:var(--acc);color:#fff}
@@ -5095,3 +5095,40 @@ body::before,
   }
 }
 
+
+/* ===== TECHMART FUCHSIA – tông màu mới: bắt mắt, mới mẻ ===== */
+:root,:root[data-theme=light]{
+  --p:#e11d78; --pd:#be1260; --p-dark:#a50f56; --acc:#e11d78; --ok:#0d9488; --pl:rgba(225,29,120,.1);
+  --sun:#ff8ac0; --pine:#4a0e2e; --grad:linear-gradient(135deg,#e11d78,#86198f);
+  --bg:#fdf4f9; --card:#ffffff; --ink:#2a0a1d; --soft:#fbeaf3; --line:#f2d3e3; --mut:#8b5f7a;
+  --sh:0 1px 2px rgba(42,10,29,.05),0 16px 36px -22px rgba(166,15,86,.35);
+  --sh-hover:0 28px 56px -26px rgba(166,15,86,.5);
+  --hdr:rgba(255,255,255,.9); --top-bg:#fff0f7; --top-ink:#be1260;
+  --tick-bg:linear-gradient(90deg,#fce7f3,#fdf2f8,#fce7f3); --tick-ink:#be1260;
+  --hero-bg:linear-gradient(135deg,#fce7f3 0%,#fdf2f8 45%,#fff 100%); --hero-ink:#2a0a1d; --hero-mut:#7a4a66;
+  --hero-sh:0 24px 50px -22px rgba(225,29,120,.35);
+  --stat-bg:linear-gradient(135deg,#fdf2f8,#fff0f7); --stat-ink:#2a0a1d; --stat-mut:#8b5f7a;
+  --foot-bg:#2a0a1d; --foot-ink:#f8dcec; --foot-h:#ffffff; --foot-line:#4a1738; --foot-chip:rgba(225,29,120,.3);
+  --glow1:rgba(225,29,120,.07); --glow2:rgba(255,138,192,.09); --glow3:rgba(13,148,136,.04);
+}
+:root[data-theme=dark]{
+  --p:#ff5fa2; --pd:#ff8ac0; --p-dark:#ff8ac0; --acc:#ff7ab8; --ok:#2dd4bf; --pl:rgba(255,95,162,.16);
+  --sun:#ff8ac0; --pine:#12030c; --grad:linear-gradient(135deg,#ff5fa2,#c026d3);
+  --bg:#180512; --card:#240a1b; --ink:#fdeef6; --soft:#33102a; --line:#4a1738; --mut:#c98fae;
+  --sh:0 12px 32px -12px rgba(0,0,0,.7); --sh-hover:0 22px 46px -14px rgba(255,95,162,.35);
+  --hdr:rgba(24,5,18,.88); --top-bg:#12030c; --top-ink:#f8b6d4;
+  --tick-bg:linear-gradient(90deg,#33102a,#3d1230,#33102a); --tick-ink:#ff8ac0;
+  --hero-bg:linear-gradient(135deg,#240a1b,#33102a); --hero-ink:#fdeef6; --hero-mut:#c98fae;
+  --hero-sh:0 24px 50px -22px rgba(255,95,162,.3);
+  --stat-bg:linear-gradient(135deg,#240a1b,#33102a); --stat-ink:#fdeef6; --stat-mut:#c98fae;
+  --foot-bg:#12030c; --foot-ink:#f8dcec; --foot-h:#ffffff; --foot-line:#4a1738; --foot-chip:rgba(255,95,162,.25);
+  --glow1:rgba(255,95,162,.08); --glow2:rgba(255,138,192,.08); --glow3:rgba(45,212,191,.04);
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --p:#ff5fa2; --pd:#ff8ac0; --p-dark:#ff8ac0; --acc:#ff7ab8; --ok:#2dd4bf; --pl:rgba(255,95,162,.16);
+  --sun:#ff8ac0; --pine:#12030c; --grad:linear-gradient(135deg,#ff5fa2,#c026d3);
+  --bg:#180512; --card:#240a1b; --ink:#fdeef6; --soft:#33102a; --line:#4a1738; --mut:#c98fae;
+  --sh:0 12px 32px -12px rgba(0,0,0,.7); --sh-hover:0 22px 46px -14px rgba(255,95,162,.35);
+  --hdr:rgba(24,5,18,.88); --top-bg:#12030c; --top-ink:#f8b6d4;
+  --glow1:rgba(255,95,162,.08); --glow2:rgba(255,138,192,.08); --glow3:rgba(45,212,191,.04);
+}}
