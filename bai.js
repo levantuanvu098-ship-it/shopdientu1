@@ -726,6 +726,23 @@ Object.keys(BRAND_DEFS).forEach(brand => {
   products.forEach((p, i) => { p.id = i; });   // code dùng products[id] nên id phải khớp vị trí
 })();
 
+// ===== Thêm 225 sản phẩm thật từ ảnh Pinterest (dữ liệu: pinterest-products.js) =====
+(() => {
+  if (typeof PINTEREST_PRODUCTS === 'undefined' || !PINTEREST_PRODUCTS.length) return;
+  const pint = PINTEREST_PRODUCTS.map(r => {
+    const p = { id: productId++, cat: r.cat, brand: r.brand, brandProductIndex: 0, img: r.name,
+                badge: 'Mới', best: 0, hot: 0, name: r.name, localImage: r.img,
+                priceVal: r.price, price: r.price.toLocaleString('vi-VN') + 'đ' };
+    if (!BRAND_DEFS[r.brand]) BRAND_DEFS[r.brand] = { cats: [r.cat], base: [r.brand] };
+    else if (!BRAND_DEFS[r.brand].cats.includes(r.cat)) BRAND_DEFS[r.brand].cats.push(r.cat);
+    return p;
+  });
+  pint.forEach((p, i) => { p.best = i % 5 === 0 ? 1 : 0; p.hot = i % 4 === 0 ? 1 : 0; });
+  const nReal = (typeof REAL_PRODUCTS !== 'undefined') ? REAL_PRODUCTS.length : 0;
+  products.splice(Math.min(nReal, products.length), 0, ...pint);
+  products.forEach((p, i) => { p.id = i; });
+})();
+
 // ============================================================
 // 2. CÁC HÀM TIỆN ÍCH RENDER GIAO DIỆN
 // ============================================================
