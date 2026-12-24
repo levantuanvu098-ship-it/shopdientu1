@@ -1,12 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fafbff"/><stop offset="1" stop-color="#e9edf7"/></linearGradient>
-<radialGradient id="hl" cx=".5" cy=".38" r=".55"><stop offset="0" stop-color="#ec4899" stop-opacity=".20"/><stop offset="1" stop-color="#ec4899" stop-opacity="0"/></radialGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fafbff"/><stop offset="1" stop-color="#e6ebf6"/></linearGradient>
+<radialGradient id="hl"><stop offset="0" stop-color="#6366f1" stop-opacity=".22"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></radialGradient>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f3f7"/><stop offset="1" stop-color="#b4bac8"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#0b1020"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<pattern id="dt" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#000" opacity=".12"/><circle cx="4" cy="4" r="1.7" fill="#000" opacity=".45"/></pattern>
+<filter id="sh" x="-20%" y="-300%" width="140%" height="700%"><feGaussianBlur stdDeviation="6"/></filter>
 </defs>
-<rect width="300" height="300" fill="url(#bg)"/><rect width="300" height="300" fill="url(#hl)"/>
-<circle cx="150" cy="118" r="58" fill="#fff" opacity=".85"/>
-<circle cx="150" cy="118" r="58" fill="none" stroke="#ec4899" stroke-opacity=".35" stroke-width="3"/>
-<text x="150" y="146" text-anchor="middle" font-size="56">🎧</text>
-<text x="150" y="216" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2937" font-family="Arial,sans-serif"><tspan x="150" dy="0">Sony WH-CH510</tspan></text>
-<rect x="105" y="264" width="90" height="6" rx="3" fill="#ec4899" opacity=".55"/>
+<rect width="300" height="300" fill="url(#bg)"/><circle cx="150" cy="130" r="118" fill="url(#hl)"/>
+<g transform="translate(150 132) scale(.66) translate(-150 -142)"><ellipse cx="150" cy="240" rx="98" ry="9" fill="#1b2240" opacity=".3" filter="url(#sh)"/><path d="M68 172a82 90 0 0 1 164 0" fill="none" stroke="url(#b)" stroke-width="15" stroke-linecap="round"/><path d="M80 164a70 76 0 0 1 140 0" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="5"/><rect x="50" y="142" width="48" height="82" rx="22" fill="url(#b)"/><rect x="202" y="142" width="48" height="82" rx="22" fill="url(#b)"/><ellipse cx="76" cy="183" rx="12" ry="26" fill="#6366f1"/><ellipse cx="224" cy="183" rx="12" ry="26" fill="#6366f1"/></g>
+<text x="150" y="238" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1.4" fill="#6366f1" font-family="Arial,sans-serif">Sony</text>
+<text y="266" text-anchor="middle" font-size="16.5" font-weight="700" fill="#1f2937" font-family="Arial,sans-serif"><tspan x="150" dy="0">Sony WH-CH510</tspan></text>
+<rect x="110" y="286" width="80" height="5" rx="2.5" fill="#6366f1" opacity=".75"/>
 </svg>
