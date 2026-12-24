@@ -1884,7 +1884,7 @@ const adVideo = document.getElementById('adcBgVideo');
 let adCarouselVisible = false;
 function syncAdVideo() {
   if (!adVideo) return;
-  if (adCarouselVisible && !document.hidden) {
+  if (adCarouselVisible && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     adVideo.play().catch(error => {
       if (error.name !== 'AbortError') console.error('Không thể tự phát video banner:', error);
     });
