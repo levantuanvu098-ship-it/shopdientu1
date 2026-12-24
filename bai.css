@@ -132,6 +132,7 @@ img { max-width: 100%; display: block; }
 .cat-laptop { background-position: 100% 50%; }
 .cat-monitor { background-position: 50% 50%; }
 .cat-component { background: var(--soft); }
+.cat-component::before { content: "\1F5A5\FE0F"; font-size: 1.5rem; line-height: 1; }
 
 /* ================= LƯỚI SẢN PHẨM (CARD 3D LIFT & ZOOM) ================= */
 .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 40px; }
