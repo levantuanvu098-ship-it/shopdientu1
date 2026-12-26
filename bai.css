@@ -5238,3 +5238,27 @@ body::before,
 .tilt3d{transition:transform .18s ease-out}
 @media(max-width:900px){.neo-in{grid-template-columns:1fr;padding:32px24px 10px}.neo-specs{padding:12px24px32px}.neo-stage{min-height:270px}.neo-chip.c3{left:0}}
 @media(prefers-reduced-motion:reduce){.neo .laser,.neo .orb,.neo-float,.neo-ring,.neo-chip,.neo-rain,.neo-dot{animation:none!important}}
+
+/* Ảnh iPhone màu từ Pinterest (image-1-*): nguồn gốc là ảnh dọc 64–70 × 141–147px.
+   Không dùng cover trên khung vuông: nó phóng to và cắt mất cả viền máy. */
+.product-card .product-image:has(> img[src^="assets/pinterest/image-1-"]) {
+  background: #fff !important;
+  background-image: none !important;
+}
+.product-card .product-image img[src^="assets/pinterest/image-1-"] {
+  width: min(72%, 200px) !important;
+  height: min(84%, 240px) !important;
+  object-fit: contain !important;
+  background: #fff !important;
+  translate: none !important;
+  transform: none !important;
+}
+/* Cùng ảnh, ở thanh sản phẩm, xem nhanh và trang chi tiết cũng không được cắt. */
+.fl-card img[src^="assets/pinterest/image-1-"],
+.qv-img img[src^="assets/pinterest/image-1-"],
+.mainimg[src^="assets/pinterest/image-1-"],
+.ths img[src^="assets/pinterest/image-1-"],
+.ci img[src^="assets/pinterest/image-1-"] {
+  object-fit: contain !important;
+  background: #fff !important;
+}
