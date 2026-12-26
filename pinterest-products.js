@@ -166,7 +166,7 @@ const PINTEREST_PRODUCTS = [
   {"brand": "ASUS", "cat": "monitor", "name": "Màn hình ASUS màu bạc", "price": 11490000, "img": "assets/pinterest/image-19-05.jpg"},
   {"brand": "Khác", "cat": "monitor", "name": "Màn hình cong", "price": 13990000, "img": "assets/pinterest/image-19-06.jpg"},
   {"brand": "Samsung", "cat": "monitor", "name": "Màn hình cong Samsung", "price": 16490000, "img": "assets/pinterest/image-19-07.jpg"},
-  {"brand": "Provector", "cat": "monitor", "name": "Provector Viewsonic", "price": 3990000, "img": "assets/pinterest/image-19-08.jpg"},
+  {"brand": "ViewSonic", "cat": "monitor", "name": "Máy chiếu ViewSonic", "price": 3990000, "img": "assets/pinterest/image-19-08.jpg"},
   {"brand": "Khác", "cat": "monitor", "name": "Làm thế nào để chọn mua...", "price": 6490000, "img": "assets/pinterest/image-19-09.jpg"},
   {"brand": "Apple", "cat": "monitor", "name": "Màn hình iMac", "price": 8990000, "img": "assets/pinterest/image-19-10.jpg"},
   {"brand": "Oppo", "cat": "phone", "name": "OPPO A6 Pro 5G Stellar Blue", "price": 20490000, "img": "assets/products/verified/oppo-a6-pro-5g-stellar-blue.jpg", "images": ["assets/products/verified/oppo-a6-pro-5g-stellar-blue-rear.jpg", "assets/products/verified/oppo-a6-pro-5g-stellar-blue-angle.jpg"]},

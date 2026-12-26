@@ -82,3 +82,11 @@ The following source listings identify the individual JBL models and colours dep
 - `jbl-live-770nc-white.jpg` — [JBL Live 770NC White](https://www.jbl.com/LIVE770NC.html).
 - `jbl-tour-pro-3-black.jpg` — [JBL Tour Pro 3 Black](https://www.amazon.com/clp/B0D3633DVB).
 - `jbl-partybox-club-120-black.jpg` — [JBL PartyBox Club 120 Black](https://www.walmart.com/ip/JBL-PartyBox-Club-120-Portable-party-speaker-Featuring-powerful-JBL-Pro-Sound-JBL-PartyBox-Club-120-delivers-best-music-experience-Black/5478609573).
+
+## Expansion batch: Beats, OnePlus, Realme, Xiaomi, Honor, Huawei, Sennheiser and Skullcandy
+
+80 further demo catalog images are documented with one model/colour-specific source listing per record in [expansion-phase2-sources.md](expansion-phase2-sources.md). Prices were chosen as illustrative display values; no checkout or real stock is implied. This is a presentation-only catalog, not an actual store.
+
+## Expansion batch: Urbanista, Philips, AOC and ViewSonic
+
+40 more demo entries, with their specific image-source listings, are recorded in [expansion-phase3-sources.md](expansion-phase3-sources.md). The old `Provector Viewsonic` label was corrected to ViewSonic after the photo was checked: Provector is not the manufacturer of that projector. Product prices remain illustrative.
