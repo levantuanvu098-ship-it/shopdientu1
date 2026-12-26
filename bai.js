@@ -1736,9 +1736,7 @@ document.getElementById('closeCmp').onclick = () => document.getElementById('cmp
 document.getElementById('cmpM').onclick = e => { if (e.target.id === 'cmpM') e.target.classList.remove('active'); };
 
 function trackOrder() {
-  const c = document.getElementById('trkIn').value.trim().toUpperCase(); if (!c) { toast('Vui lòng nhập mã đơn hàng'); return; }
-  const st = 1 + stringToHash(c) % 4, S = [['📝', 'Đã đặt hàng'], ['📦', 'Đang xử lý'], ['🚚', 'Đang giao'], ['✅', 'Đã giao']];
-  document.getElementById('trkRes').innerHTML = `<p style="margin-top:18px">Mã đơn: <b>${c}</b> · Trạng thái: <b style="color:var(--ok)">${S[st - 1][1]}</b></p><div class="trk">${S.map((x, i) => `<div class="${i < st ? 'ok' : ''}"><i>${x[0]}</i>${x[1]}</div>`).join('')}</div>`;
+  if (window.shippingView) window.shippingView.lookup();
 }
 document.getElementById('trkIn').addEventListener('keydown', e => { if (e.key === 'Enter') trackOrder(); });
 
@@ -1943,7 +1941,7 @@ const getOrders = () => { try { return JSON.parse(localStorage.getItem('tm_order
 function showOrderOK(name, totalStr, address, phone) {
   const code = 'TM' + Date.now().toString().slice(-6); window.__lastCode = code;
   const val = +totalStr.replace(/\D/g, ''), items = (window.__items || []).map(i => i.name + ' ×' + i.qty);
-  const od = getOrders(); od.unshift({ code, date: new Date().toLocaleDateString('vi-VN'), val, items, status: 'Đang xử lý' });
+  const od = getOrders(); od.unshift({ code, date: new Date().toLocaleDateString('vi-VN'), createdAt: new Date().toISOString(), val, items, status: 'Đang xử lý' });
   try { localStorage.setItem('tm_orders', JSON.stringify(od.slice(0, 30))); } catch (e) {}
   document.getElementById('okBody').innerHTML = `<div class="ck">✓</div><h3>Đặt hàng thành công!</h3><p>Cảm ơn <b>${esc(name)}</b>. TechMart sẽ liên hệ xác nhận trong ít phút.</p><div class="code">${code}</div><p>Tổng thanh toán: <b style="color:var(--acc)">${totalStr}</b></p><p>Giao đến: ${esc(address)} · ${esc(phone)}</p><p style="color:var(--ok);font-weight:700;margin-top:6px">🎁 Bạn nhận +${Math.floor(val / 10000)} điểm thưởng</p><div class="qv-btns" style="margin-top:20px;justify-content:center"><button class="btn o" onclick="document.getElementById('okM').classList.remove('active');document.getElementById('trkIn').value='${code}';navigate('track');trackOrder()">📦 Theo dõi đơn</button><button class="btn s" onclick="document.getElementById('okM').classList.remove('active')">Tiếp tục mua sắm</button></div>`;
   document.getElementById('okM').classList.add('active');
@@ -1964,8 +1962,8 @@ si.addEventListener('keydown', e => { if (e.key === 'Enter') saveHist(); });
 document.querySelector('.search-bar button').addEventListener('click', saveHist);
 document.getElementById('hist').addEventListener('click', e => { const c = e.target.closest('[data-h]'); if (c) { si.value = c.dataset.h; si.dispatchEvent(new Event('input')); } });
 
-// ===== BỐ CỤC MỚI: DANH MỤC NHANH, CHIP LỌC, SỐ LIỆU, BLOG, COOKIE, KHU VỰC, HIỆU ỨNG CUỘN =====
-const QC = [['phone', '📱', 'Điện thoại', '#6366f1,#8b5cf6'], ['laptop', '💻', 'Laptop', '#0ea5e9,#6366f1'], ['component', '🖥️', 'Linh kiện', '#f59e0b,#f97316'], ['audio', '🎧', 'Âm thanh', '#ec4899,#f43f5e'], ['monitor', '🖵', 'Màn hình', '#8b5cf6,#ec4899'], ['promotions', '🔥', 'Khuyến mãi', '#ef4444,#f97316'], ['brands', '🏷️', 'Thương hiệu', '#334155,#64748b'], ['blog', '📰', 'Blog', '#14b8a6,#22c55e']];
+// ===== BỐ CỤC MỚI: DANH MỤC NHANH, CHIP LỌC, SỐ LIỆU, VẬN CHUYỂN, COOKIE, KHU VỰC, HIỆU ỨNG CUỘN =====
+const QC = [['phone', '📱', 'Điện thoại', '#6366f1,#8b5cf6'], ['laptop', '💻', 'Laptop', '#0ea5e9,#6366f1'], ['component', '🖥️', 'Linh kiện', '#f59e0b,#f97316'], ['audio', '🎧', 'Âm thanh', '#ec4899,#f43f5e'], ['monitor', '🖵', 'Màn hình', '#8b5cf6,#ec4899'], ['promotions', '🔥', 'Khuyến mãi', '#ef4444,#f97316'], ['brands', '🏷️', 'Thương hiệu', '#334155,#64748b'], ['track', '🚚', 'Vận chuyển', '#0e7490,#22c55e']];
 
 let catF = 'all';
 const chips = document.getElementById('catChips');
@@ -1980,11 +1978,8 @@ applyFilterAndRender = function (resetPage = true) {
   filteredProducts = l; loadMoreBtn.style.display = ''; allGrid.innerHTML = ''; renderProductsChunk();
 };
 
-const BL = [['linear-gradient(135deg,#4f46e5,#a855f7)', 'Đánh giá', 'Đánh giá iPhone 15 Pro Max: có đáng nâng cấp?', 'Camera, chip A17 Pro và thời lượng pin sau 2 tuần sử dụng thực tế.', '6 phút đọc', '1592899677977-9c10ca588bbd', 'Điện thoại thông minh'], ['linear-gradient(135deg,#0f172a,#be123c)', 'Tư vấn', 'Build PC Gaming 30 triệu: cấu hình tối ưu 2026', 'Gợi ý CPU, VGA, RAM cân bằng để chơi mượt game AAA ở 2K.', '8 phút đọc', '1591488320449-011701bb6704', 'Linh kiện máy tính'], ['linear-gradient(135deg,#059669,#0ea5e9)', 'So sánh', 'MacBook Air M3 vs Pro M3: chọn máy nào?', 'So sánh hiệu năng, màn hình và giá để chọn đúng nhu cầu của bạn.', '5 phút đọc', '1517336714731-489689fd1ca8', 'Laptop trên bàn làm việc']];
-document.getElementById('blogP').innerHTML = BL.map(b => `<div class="bp" data-route="blog"><img class="cv" src="https://images.unsplash.com/photo-${b[5]}?auto=format&fit=crop&w=960&q=85" alt="${b[6]}" loading="lazy" decoding="async"><div class="bd"><small>${b[1].toUpperCase()} · ${b[4]}</small><h3>${b[2]}</h3><p>${b[3]}</p></div></div>`).join('');
-
 const ioR = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ioR.unobserve(e.target); } }), { threshold: .12 });
-document.querySelectorAll('.perks,.marquee,.trio,.flash,.all-products-header,.ref,.cnt-sec,.testiS,.blogS').forEach(el => { el.classList.add('rv-up'); ioR.observe(el); });
+document.querySelectorAll('.perks,.marquee,.trio,.flash,.all-products-header,.ref,.cnt-sec,.testiS,.shipS').forEach(el => { el.classList.add('rv-up'); ioR.observe(el); });
 const ioC = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; ioC.unobserve(e.target); const t = e.target, n = +t.dataset.n, d = t.dataset.d ? 1 : 0, sf = t.dataset.s || '', t0 = performance.now();
   (function f(now) { const k = Math.min(1, (now - t0) / 1400), v = n * (1 - Math.pow(1 - k, 3)); t.textContent = (d ? (v / 10).toFixed(1) : Math.round(v).toLocaleString('vi-VN')) + sf; if (k < 1) requestAnimationFrame(f); })(t0); }), { threshold: .6 });
 document.querySelectorAll('.stats b').forEach(b => ioC.observe(b));
@@ -2157,7 +2152,7 @@ document.addEventListener('click', e => {
   const w = e.target.closest('.wishlist-btn'); if (!w || !w.classList.contains('active')) return; const r = w.getBoundingClientRect();
   for (let i = 0; i < 7; i++) { const h = document.createElement('span'); h.className = 'hb'; h.textContent = '♥'; h.style.left = r.left + r.width / 2 + 'px'; h.style.top = r.top + r.height / 2 + 'px'; h.style.setProperty('--dx', (Math.random() * 90 - 45) + 'px'); h.style.setProperty('--dy', (-30 - Math.random() * 70) + 'px'); document.body.appendChild(h); setTimeout(() => h.remove(), 900); }
 });
-document.querySelectorAll('.cnt-sec,.testiS,.blogS').forEach(el => { el.style.position = 'relative'; el.insertAdjacentHTML('afterbegin', '<span class="blob b1"></span><span class="blob b2"></span>'); });
+document.querySelectorAll('.cnt-sec,.testiS,.shipS').forEach(el => { el.style.position = 'relative'; el.insertAdjacentHTML('afterbegin', '<span class="blob b1"></span><span class="blob b2"></span>'); });
 
 
 // Script block 3
@@ -2877,7 +2872,7 @@ var _a=window.addToCart;if(_a&&!rm)window.addToCart=function(id,e,q){try{var t=e
 // Script block 13
 (function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;var $=function(s){return document.querySelector(s)},hv=matchMedia('(hover:hover)').matches;
 /* 1. Hiện dần theo cuộn, so le (stagger) */
-var SEL='.product-card,.cc,.tcard,.perk,.mk-c,.c2,.sec-h,.h2,.tb,.stats>div,.blogp>*,.flash-row>*,.rec-row>*,.live,.sty,.ref,.news';
+var SEL='.product-card,.cc,.tcard,.perk,.mk-c,.c2,.sec-h,.h2,.tb,.stats>div,.shipS-visual>span,.flash-row>*,.rec-row>*,.live,.sty,.ref,.news';
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.style.transitionDelay=(el._d||0)+'ms';el.classList.remove('fx-h');io.unobserve(el);setTimeout(function(){el.classList.remove('fx');el.style.transitionDelay=''},1000+(el._d||0))})},{threshold:.06,rootMargin:'0px 0px -30px 0px'});
 function scan(){document.querySelectorAll(SEL).forEach(function(el){if(el._fx)return;el._fx=1;var r=el.getBoundingClientRect();if(r.top<innerHeight||r.bottom<0)return;el._d=(el.parentNode?Array.prototype.indexOf.call(el.parentNode.children,el)%6:0)*80;el.classList.add('fx','fx-h');io.observe(el)})}
 var pend=0,mo=new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;scan()})});var mn=$('#main');mo.observe(mn||document.body,{childList:true,subtree:true});setTimeout(scan,500);
@@ -2916,7 +2911,7 @@ addEventListener('pointermove',function(k){if(!dn)return;var d=k.clientX-x0;if(M
 addEventListener('pointerup',function(){dn=0;e.classList.remove('dg')});e.addEventListener('click',function(k){if(mv){k.stopPropagation();k.preventDefault();mv=0}},true)}
 function rows(){document.querySelectorAll('.flash-row,.rec-row,.rank-row').forEach(row)}rows();setTimeout(rows,900);new MutationObserver(function(){rows()}).observe($('#main')||document.body,{childList:true,subtree:true});
 /* 3. Chấm điều hướng mục bên phải (kiểu Apple / Stripe) */
-var S=[['🆕 Hàng mới về','section.newr'],['🛍️ Sản phẩm','.all-products-header'],['💬 Đánh giá','section.testiS'],['📰 Blog','section.blogS']].filter(function(x){return $(x[1])}),nv=document.createElement('div');nv.id='dnav';
+var S=[['🆕 Hàng mới về','section.newr'],['🛍️ Sản phẩm','.all-products-header'],['💬 Đánh giá','section.testiS'],['🚚 Vận chuyển','section.shipS']].filter(function(x){return $(x[1])}),nv=document.createElement('div');nv.id='dnav';
 nv.innerHTML=S.map(function(x,i){return'<button data-i="'+i+'" aria-label="'+x[0]+'"><span>'+x[0]+'</span></button>'}).join('');document.body.appendChild(nv);
 nv.onclick=function(e){var b=e.target.closest('button');b&&$(S[b.dataset.i][1]).scrollIntoView({behavior:'smooth',block:'start'})};
 var hp=$('#page-home');function nvu(){var on=hp&&hp.classList.contains('active');nv.classList.toggle('on',on);if(!on)return;var a=0;S.forEach(function(x,i){if($(x[1]).getBoundingClientRect().top<innerHeight*.45)a=i});nv.querySelectorAll('button').forEach(function(b,i){b.classList.toggle('on',i==a)})}
