@@ -9,7 +9,7 @@ const js = fs.readFileSync(path.join(root, 'bai.js'), 'utf8');
 
 test('responsive stylesheet loads after the legacy rules with a mobile viewport', () => {
   assert.match(html, /name="viewport" content="width=device-width, initial-scale=1/);
-  assert.match(html, /bai\.css\?v=11"[\s\S]*responsive\.css\?v=9"/);
+  assert.match(html, /bai\.css\?v=11"[\s\S]*responsive\.css\?v=10"/);
   assert.match(css, /html \{ overflow-x: clip; \}/);
   for (const width of [1100, 950, 768, 520, 360]) assert.match(css, new RegExp(`max-width: ${width}px`));
 });
@@ -43,4 +43,13 @@ test('phone-only density pass keeps category tiles and product purchase controls
   assert.match(css, /#stk\.show \{ left: 8px; right: 8px; bottom:/);
   assert.match(css, /\.ft-grid \{ grid-template-columns: repeat\(2,minmax\(0,1fr\)\); gap: 16px 10px/);
   assert.match(css, /\.news \+ \.ft \{ padding-top: 30px/);
+});
+
+test('second density pass only changes phone-sized layouts', () => {
+  assert.match(css, /@media \(max-width: 520px\) \{\n  #page-home \.adc-s \{ min-height: 112px/);
+  assert.match(css, /#page-home \.hero-video-frame \{ height: 135px; aspect-ratio: auto/);
+  assert.match(css, /#homeCats \.ccx-th,#homeCats \.ccx-go,#homeCats \.ccx-hot \{ display: none/);
+  assert.match(css, /\.neo-stage \{ height: 135px; padding: 5px/);
+  assert.match(css, /\.product-grid \.product-image \{ height: 98px; max-height: 98px/);
+  assert.match(css, /#page-product \.mainimg \{ height: 205px; max-height: 205px/);
 });
