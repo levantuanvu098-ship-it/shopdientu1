@@ -9,7 +9,7 @@ const js = fs.readFileSync(path.join(root, 'bai.js'), 'utf8');
 
 test('responsive stylesheet loads after the legacy rules with a mobile viewport', () => {
   assert.match(html, /name="viewport" content="width=device-width, initial-scale=1/);
-  assert.match(html, /bai\.css\?v=11"[\s\S]*responsive\.css\?v=8"/);
+  assert.match(html, /bai\.css\?v=11"[\s\S]*responsive\.css\?v=9"/);
   assert.match(css, /html \{ overflow-x: clip; \}/);
   for (const width of [1100, 950, 768, 520, 360]) assert.match(css, new RegExp(`max-width: ${width}px`));
 });
@@ -34,4 +34,13 @@ test('phone layout has compact banners, spotlight and product cards', () => {
   assert.match(css, /\.neo-specs \{ grid-template-columns: repeat\(2,minmax\(0,1fr\)\)/);
   assert.match(css, /\.product-card \.product-image img \{ object-fit: contain !important/);
   assert.match(css, /\.product-card \.pc-tags \{ display: none/);
+});
+
+test('phone-only density pass keeps category tiles and product purchase controls compact', () => {
+  assert.match(css, /#allCats \.cc,#homeCats \.cc \{ min-height: 0; padding: 9px !important/);
+  assert.match(css, /#page-product \.pbox \.pr \{ font-size: 1\.42rem/);
+  assert.match(css, /#luxStick,#v24Buy \{ display: none !important/);
+  assert.match(css, /#stk\.show \{ left: 8px; right: 8px; bottom:/);
+  assert.match(css, /\.ft-grid \{ grid-template-columns: repeat\(2,minmax\(0,1fr\)\); gap: 16px 10px/);
+  assert.match(css, /\.news \+ \.ft \{ padding-top: 30px/);
 });
