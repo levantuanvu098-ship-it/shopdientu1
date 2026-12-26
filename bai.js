@@ -386,7 +386,20 @@ document.addEventListener('error', e => {
   const i = e.target;
   if (i.tagName === 'IMG' && logoFallback[i.src]) { e.stopPropagation(); i.src = logoFallback[i.src]; }
 }, true);
-const brandLogo = b => brandLogos[b] || logoAvatar(b);
+// Logo xác minh theo thương hiệu trong bộ ảnh sản phẩm, lưu cục bộ để không phụ thuộc favicon bên thứ ba.
+// Tên dòng sản phẩm của Apple dùng đúng logo Apple; 'Khác' chỉ là biểu tượng danh mục trung tính.
+const LOCAL_BRAND_LOGOS = {
+  'Colorful':'colorful.png', 'Beats':'beatsbydre.svg', 'Havit':'havit.png',
+  'Skullcandy':'skullcandy.png', 'Urbanista':'urbanista.png', 'Khác':'other.svg',
+  'PreSonus':'presonus.png', 'Canon':'canon.png', 'Gigabyte':'gigabyte.png',
+  'GIGABYTE':'gigabyte.png', 'ROG':'rog.png', 'INNO3D':'inno3d.png',
+  'APEVIA':'apevia.png', 'Gamemax':'gamemax.png', 'Team':'teamgroup.png',
+  'KCAS':'kcas.png', 'Lexar':'lexar.png', 'GSKILL':'gskill.png',
+  'Ktc':'ktc.png', 'PCTOP':'pctop.png', 'Provector':'provector.png',
+  'iPad':'apple.svg', 'MacBook':'apple.svg', 'iMac':'apple.svg',
+  'OPPO':'oppo.svg'
+};
+const brandLogo = b => LOCAL_BRAND_LOGOS[b] ? 'assets/brands/' + LOCAL_BRAND_LOGOS[b] : (brandLogos[b] || logoAvatar(b));
 
 // --- ẢNH SẢN PHẨM: VẼ SVG ĐÚNG LOẠI THIẾT BỊ + TÊN ---
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1134,9 +1147,9 @@ applyFilterAndRender(true);
 // ============================================================
 const allBrands = Object.keys(BRAND_DEFS);
 document.getElementById('brandList').innerHTML = allBrands.map(b => {
-  const logoUrl = brandLogos[b] || `https://ui-avatars.com/api/?name=${encodeURIComponent(b)}&background=${avatarColor(b)}&color=fff&size=80&bold=true&rounded=true`;
+  const logoUrl = brandLogo(b);
   return `<div class="cc" data-brand="${b}" style="text-align:center">
-    <img src="${logoUrl}" alt="${b}" style="width:60px;height:60px;border-radius:50%;margin:0 auto 16px;object-fit:contain;background:#fff;padding:4px;box-shadow:0 4px 10px rgba(0,0,0,0.1)" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(b)}&background=${avatarColor(b)}&color=fff&size=80&bold=true&rounded=true'">
+    <img src="${logoUrl}" alt="${b}" style="width:60px;height:60px;border-radius:50%;margin:0 auto 16px;object-fit:contain;background:#fff;padding:4px;box-shadow:0 4px 10px rgba(0,0,0,0.1)" onerror="this.onerror=null;this.src='${logoAvatar(b)}'">
     <h4 style="font-weight:800">${b}</h4>
   </div>`;
 }).join('');
