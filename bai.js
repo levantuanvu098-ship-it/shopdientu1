@@ -3179,11 +3179,5 @@ var base=document.title;new MutationObserver(function(){var v=document.querySele
       es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
     }, { threshold: .15 });
     document.querySelectorAll('.reveal').forEach(function (el, i) { el.style.setProperty('--i', i % 6); io.observe(el); });
-    var np = products.find(function (p) { return p.name === 'ASUS TUF Gaming F15 FX507'; });
-    if (np) {
-      var nb = document.getElementById('neoBuy'), na = document.getElementById('neoAdd');
-      if (nb) nb.onclick = function (e) { openProduct(np.id, e); };
-      if (na) na.onclick = function (e) { addToCart(np.id, e); };
-    }
   } catch (err) { console.warn('NEON:', err); }
 })();
