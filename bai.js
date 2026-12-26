@@ -758,10 +758,14 @@ const variantImageAdjustments = {
   phone: ['', '&sat=-100&exp=-20', '&hue=210&sat=30'],
   audio: ['&sat=-80&exp=-12', '&sat=-45&exp=2', '&sat=-70&exp=22']
 };
-// Mọi sản phẩm trong catalog phải có ảnh cục bộ gắn trực tiếp với tên/model.
-// Không dùng Unsplash chung theo danh mục/brand: ảnh đó không xác nhận được model.
-const getProductImage = product => product && product.localImage
-  ? encodeURI(product.localImage) : 'assets/brands/other.svg';
+// Một sản phẩm có 1 ảnh mặc định và chỉ thêm góc khác nếu có tệp đúng model đã kiểm tra.
+// Giữ thứ tự ảnh; không tự lặp cùng tệp để lấp đầy 5 ô ảnh.
+const productGallery = p => p ? [...new Set([p.localImage, ...(p.galleryImages || [])].filter(Boolean))] : [];
+const getProductImage = (product, size = 300, view = 0) => {
+  const photos = productGallery(product);
+  return photos.length ? encodeURI(photos[Math.max(0, Math.min(photos.length - 1, Math.floor(Number(view) || 0)))])
+    : 'assets/brands/other.svg';
+};
 document.addEventListener('error', e => {
   const i = e.target;
   if (i.tagName === 'IMG' && imgFb[i.src]) { const [p, sz, v] = imgFb[i.src]; delete imgFb[i.src]; e.stopPropagation(); i.src = svgProductImage(p, sz, v); }
@@ -820,7 +824,7 @@ let productId = 0;
 REAL_PRODUCTS.forEach((r, i) => {
   products.push({ id: i, cat: r.cat, brand: r.brand, brandProductIndex: i,
     name: r.name, priceVal: r.price, price: r.price.toLocaleString('vi-VN') + 'đ',
-    img: r.name, localImage: r.img, badge: 'Mới', best: i % 3 === 0 ? 1 : 0,
+    img: r.name, localImage: r.img, galleryImages: r.images || [], badge: 'Mới', best: i % 3 === 0 ? 1 : 0,
     hot: i % 2 === 0 ? 1 : 0 });
   if (!BRAND_DEFS[r.brand]) BRAND_DEFS[r.brand] = { cats: [r.cat], base: [r.brand] };
   else if (!BRAND_DEFS[r.brand].cats.includes(r.cat)) BRAND_DEFS[r.brand].cats.push(r.cat);
@@ -833,7 +837,7 @@ productId = products.length;
   const pint = PINTEREST_PRODUCTS.map(r => {
     const p = { id: productId++, cat: r.cat, brand: r.brand, brandProductIndex: 0, img: r.name,
                 badge: 'Mới', best: 0, hot: 0, name: r.name, localImage: r.img,
-                priceVal: r.price, price: r.price.toLocaleString('vi-VN') + 'đ' };
+                galleryImages: r.images || [], priceVal: r.price, price: r.price.toLocaleString('vi-VN') + 'đ' };
     if (!BRAND_DEFS[r.brand]) BRAND_DEFS[r.brand] = { cats: [r.cat], base: [r.brand] };
     else if (!BRAND_DEFS[r.brand].cats.includes(r.cat)) BRAND_DEFS[r.brand].cats.push(r.cat);
     return p;
@@ -1207,8 +1211,8 @@ function openProduct(id) {
     <div class="pd">
       <div>
         <img id="mainImg" class="mainimg" src="${getProductImage(p, 560)}" alt="" loading="lazy">
-        <div class="ths">
-          ${[0,1,2,3,4].map(i => `<img data-th="${i}" class="${i===0?'on':''}" src="${getProductImage(p, 120, i)}" alt="${p.name} - Ảnh ${i+1}" loading="lazy">`).join('')}
+        <div class="ths${productGallery(p).length > 1 ? '' : ' single'}">
+          ${productGallery(p).length > 1 ? productGallery(p).map((src, i) => `<img data-th="${i}" class="${i===0?'on':''}" src="${encodeURI(src)}" alt="${p.name} - góc nhìn ${i+1}" loading="lazy">`).join('') : ''}
         </div>
         <div class="share" style="display:flex;align-items:center;gap:12px;margin-top:24px;font-size:0.9rem">
           Chia sẻ: 
@@ -2221,7 +2225,7 @@ function hd(i){if(i.dataset.hd)return;i.dataset.hd=1;const o=i.src;if(!/images\.
 document.addEventListener('load',e=>{if(e.target.tagName==='IMG')e.target.classList.add('ld')},true);
 let q=0;const scan=()=>{q=0;document.querySelectorAll('img[src*="unsplash"]:not([data-hd])').forEach(hd);pageEnh()};
 new MutationObserver(()=>{if(!q)q=requestAnimationFrame(scan)}).observe(document.body,{childList:true,subtree:true});
-// 2. GALLERY 5 GÓC NHÌN KHÁC NHAU + LIGHTBOX
+// 2. Gallery ảnh đúng model (1–n ảnh, không nhân bản) + lightbox
 let G={list:[],i:0,variant:0};
 const toast2=m=>toast(m);
 function setMain(i){const m=$('#mainImg');if(!m||!G.list.length)return;G.i=(i+G.list.length)%G.list.length;m.src=G.list[G.i];
@@ -2229,11 +2233,11 @@ function setMain(i){const m=$('#mainImg');if(!m||!G.list.length)return;G.i=(i+G.
   m.alt=(curP?curP.name+' - ':'')+label+' - Ảnh '+(G.i+1);
   document.querySelectorAll('.ths img').forEach((t,k)=>t.classList.toggle('on',k===G.i));
   const lb=$('#pkLb2');if(lb.classList.contains('on')){lb.querySelector('img').src=G.list[G.i];lb.querySelectorAll('.d i').forEach((d,k)=>d.classList.toggle('on',k===G.i))}}
-function renderGallery(p,variant){const m=$('#mainImg'),thumbs=[...document.querySelectorAll('.ths img')];if(!m||!thumbs.length)return;
-  G.variant=Math.max(0,Number(variant)||0);G.list=thumbs.map((t,i)=>getProductImage(p,1000,i,G.variant));G.i=0;
+function renderGallery(p,variant){const m=$('#mainImg'),thumbs=[...document.querySelectorAll('.ths img')];if(!m)return;
+  G.variant=Math.max(0,Number(variant)||0);G.list=productGallery(p).map(encodeURI);G.i=0;
   const selected=document.querySelector('#page-product [data-var].sel'),label=selected?selected.textContent.trim():'Mặc định';
-  m.dataset.hd=1;m.alt=p.name+' - '+label+' - Ảnh 1';m.src=G.list[0];
-  thumbs.forEach((t,i)=>{t.dataset.hd=1;t.alt=p.name+' - '+label+' - Ảnh '+(i+1);t.src=getProductImage(p,200,i,G.variant)})}
+  m.dataset.hd=1;m.alt=p.name+' - '+label+' - Ảnh 1';m.src=G.list[0] || 'assets/brands/other.svg';
+  thumbs.forEach((t,i)=>{t.dataset.hd=1;t.alt=p.name+' - '+label+' - góc nhìn '+(i+1);t.src=G.list[i]})}
 function pageEnh(){const m=$('#mainImg');if(!m||m.dataset.g||typeof curP==='undefined'||!curP)return;m.dataset.g=1;const p=curP;
   renderGallery(p,0);
   const ths=$('.ths');if(!ths||ths.dataset.x)return;ths.dataset.x=1;
@@ -2250,7 +2254,7 @@ function pageEnh(){const m=$('#mainImg');if(!m||m.dataset.g||typeof curP==='unde
 }
 document.addEventListener('tm:product-variant-change',e=>{const d=e.detail;if(!d||!curP||d.productId!==curP.id)return;renderGallery(curP,d.variantIndex);setMain(0)});
 document.addEventListener('click',e=>{const t=e.target.closest('.ths img');if(!t||!G.list.length)return;e.stopPropagation();setMain([...document.querySelectorAll('.ths img')].indexOf(t))},true);
-const LB=$('#pkLb2'),open=()=>{LB.classList.add('on');LB.querySelector('.d').innerHTML=G.list.map(()=>'<i></i>').join('');setMain(G.i)};
+const LB=$('#pkLb2'),open=()=>{LB.classList.toggle('single',G.list.length<2);LB.classList.add('on');LB.querySelector('.d').innerHTML=G.list.map(()=>'<i></i>').join('');setMain(G.i)};
 document.addEventListener('click',e=>{if(e.target.id==='mainImg'&&G.list.length)open()});
 LB.onclick=e=>{const b=e.target.closest('[data-d]');if(b)setMain(G.i+ +b.dataset.d);else if(e.target===LB||e.target.closest('.c'))LB.classList.remove('on')};
 // 3. TRUNG TÂM THÔNG BÁO (chuông)

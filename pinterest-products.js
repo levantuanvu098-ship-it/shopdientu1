@@ -169,7 +169,7 @@ const PINTEREST_PRODUCTS = [
   {"brand": "Provector", "cat": "monitor", "name": "Provector Viewsonic", "price": 3990000, "img": "assets/pinterest/image-19-08.jpg"},
   {"brand": "Khác", "cat": "monitor", "name": "Làm thế nào để chọn mua...", "price": 6490000, "img": "assets/pinterest/image-19-09.jpg"},
   {"brand": "iMac", "cat": "monitor", "name": "Màn hình iMac", "price": 8990000, "img": "assets/pinterest/image-19-10.jpg"},
-  {"brand": "OPPO", "cat": "phone", "name": "Smartphone oppo a6 pro...", "price": 20490000, "img": "assets/pinterest/image-20-00.jpg"},
+  {"brand": "OPPO", "cat": "phone", "name": "OPPO A6 Pro 5G Stellar Blue", "price": 20490000, "img": "assets/products/verified/oppo-a6-pro-5g-stellar-blue.jpg", "images": ["assets/products/verified/oppo-a6-pro-5g-stellar-blue-rear.jpg", "assets/products/verified/oppo-a6-pro-5g-stellar-blue-angle.jpg"]},
   {"brand": "Xiaomi", "cat": "phone", "name": "Điện thoại Xiaomi POCO M...", "price": 23990000, "img": "assets/pinterest/image-20-01.jpg"},
   {"brand": "OPPO", "cat": "phone", "name": "OPPO Find X9 5G 2025...", "price": 27490000, "img": "assets/pinterest/image-20-02.jpg"},
   {"brand": "OPPO", "cat": "phone", "name": "OPPO A6X 4G Dual Sim...", "price": 9990000, "img": "assets/pinterest/image-20-03.jpg"},
