@@ -90,3 +90,7 @@ The following source listings identify the individual JBL models and colours dep
 ## Expansion batch: Urbanista, Philips, AOC and ViewSonic
 
 40 more demo entries, with their specific image-source listings, are recorded in [expansion-phase3-sources.md](expansion-phase3-sources.md). The old `Provector Viewsonic` label was corrected to ViewSonic after the photo was checked: Provector is not the manufacturer of that projector. Product prices remain illustrative.
+
+## Expansion batch: Havit, PreSonus, Intel, Kingston, LG, Microsoft, Dell, Lexar and Canon
+
+90 new presentation-only records have local, distinct model-matched images. Source listings (and the noted Intel search-result provenance limitation) are in [expansion-phase4-sources.md](expansion-phase4-sources.md). Prices are illustrative, not offers; the original catalog was appended to, not replaced.

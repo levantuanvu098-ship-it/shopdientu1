@@ -420,15 +420,15 @@ function productKind(p) {
   if (/airpods|buds|earbuds|powerbeats|beats flex|ie 200|ie 600|tat2206|tat3508|tour pro|wf-1000|linkbuds|enco|liberty|freebuds|ear \(|nothing ear/.test(n)) return 'earbuds';
   if (/ipad|matepad|\btab\b|pinetab|surface pro|surface go/.test(n)) return 'tablet';
   if (p.cat === 'audio') {
-    if (/blackwidow|ornata|k70|huntsman|k2 |q1 |k8 |q6|apex|alloy|5075|3084|3068|k380|g915|mod007|acr pro|alice|keychron|v1$|c3$/.test(n)) return 'keyboard';
-    if (/mx master|g502|deathadder|basilisk|viper|cobra|rival|aerox|pulsefire|haste/.test(n)) return 'mouse';
-    if (/srs|ult field|charge|flip|xtreme|boombox|clip 5|beats pill|urbanista malibu|tab5305|partybox|go 4|soundlink|stanmore|acton|emberton|z906|home speaker|nest|minor iv|willen/.test(n)) return 'speaker';
+    if (/blackwidow|ornata|kb488l|kb500l|k70|huntsman|k2 |q1 |k8 |q6|apex|alloy|5075|3084|3068|k380|g915|mod007|acr pro|alice|keychron|v1$|c3$/.test(n)) return 'keyboard';
+    if (/mx master|ms1001|ms1033|ms959w|g502|deathadder|basilisk|viper|cobra|rival|aerox|pulsefire|haste/.test(n)) return 'mouse';
+    if (/srs|eris|sk563|ult field|charge|flip|xtreme|boombox|clip 5|beats pill|urbanista malibu|tab5305|partybox|go 4|soundlink|stanmore|acton|emberton|z906|home speaker|nest|minor iv|willen/.test(n)) return 'speaker';
     return 'headphones';
   }
   if (p.cat === 'component') {
-    if (/rtx|radeon|\brx |nitro\+|pulse rx|toxic|hellhound|red devil|speedster|qick|swift 309|amp extreme|twin edge|magnus/.test(n)) return 'gpu';
+    if (/arc b580|rtx|radeon|\brx |nitro\+|pulse rx|toxic|hellhound|red devil|speedster|qick|swift 309|amp extreme|twin edge|magnus/.test(n)) return 'gpu';
     if (/core i|ryzen|xeon|epyc|threadripper|nuc/.test(n)) return 'cpu';
-    if (/nv2|fury|kc3000|sn850|passport|barracuda|firecuda|ironwolf|seagate|sandisk|extreme|datatraveler|ironkey|\d tb/.test(n)) return 'ssd';
+    if (/nm790|nm800|nm620|nq790|sl500|sl200|jumpdrive|2000x sdxc|nv2|fury|kc3000|xs1000|xs2000|canvas go|a400|sn850|passport|barracuda|firecuda|ironwolf|seagate|sandisk|extreme|datatraveler|ironkey|\d tb/.test(n)) return 'ssd';
     return 'cpu';
   }
   return { phone:'phone', laptop:'laptop', monitor:'monitor' }[p.cat] || 'cpu';
