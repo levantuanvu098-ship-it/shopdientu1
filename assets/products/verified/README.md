@@ -29,3 +29,41 @@ Google images were checked against the model/colour in the following image-resul
 - `google-pixel-buds-pro-2-porcelain.jpg` — [Pixel Buds Pro 2 Porcelain listing](https://www.jbhifi.com.au/products/google-pixel-buds-pro-2-porcelain).
 
 The 10 additional Vivo photos are pre-existing local files in `assets/products/vivo/`; their model-bearing filenames and the pictured front/back were checked visually (including the two different Y05 colours). [Vivo's Y05 specification/colours](https://shop.vivo.com/my/product/2599) independently confirm the Blue and Black options. Original download URLs for these older local files were not recorded; provenance and commercial rights remain unverified. All catalog prices are illustrative demo figures, **not current offers**.
+
+## Expansion batch: Razer and NZXT
+
+The following entries have product-specific photos checked by visual inspection against each page's model designation. Converted files are separate local images; prices remain illustrative (not seller quotes). The photos are from manufacturers/retailers and **are not covered by the dataset's CC BY licence**. [Dataset terms](https://github.com/BenzidaneMo/PC-components-mock-catalog-dz/blob/main/LICENSE-DATA.md) state that images require separate permission for commercial publication.
+
+- `razer-deathadder-essential.jpg`, `razer-viper-v3-hyperspeed.jpg`, `razer-blackshark-v2-x.jpg` — exact-model files in [PC components mock catalog](https://github.com/BenzidaneMo/PC-components-mock-catalog-dz/tree/main/images/products); its entries mark these contributed photos, without an original publisher URL.
+- `razer-deathadder-v3-pro-black.jpg` — [DeathAdder V3 Pro Black](https://www.coolblue.nl/en/product/920469/razer-deathadder-v3-pro-gaming-mouse-black.html).
+- `razer-basilisk-v3-pro-black.jpg` — [Basilisk V3 Pro Black](https://www.macys.com/shop/product/razer-basilisk-v3-pro-black-wireless-gaming-mouse?ID=16470968).
+- `razer-viper-v3-pro-white.jpg` — [Viper V3 Pro White](https://www.maxgaming.com/en/wireless-mouses/razer-viper-v3-pro-white).
+- `razer-cobra-pro-black.jpg` — [Cobra Pro Black](https://us.maxgaming.com/us/wireless-mouses/cobra-pro-wireless-gaming-mouse-black).
+- `razer-blackwidow-v4-pro.jpg` — [BlackWidow V4 Pro](https://www.mechanical-keyboard.org/razer-blackwidow-v4-pro/).
+- `razer-huntsman-v3-pro-tkl.jpg` — [Huntsman V3 Pro TKL](https://www.bestbuy.com/product/razer-huntsman-v3-pro-tkl-wired-analog-optical-linear-switch-gaming-keyboard-with-snap-tap-black/J39HWFH37S).
+- `razer-ornata-v3.jpg` — [Ornata V3](https://www.newegg.com/razer-ornata-v3-mecha-membrane-black/p/N82E16823114115).
+- `nzxt-h5-flow-2024-white.jpg` — [H5 Flow (2024) image in PC components mock catalog](https://github.com/BenzidaneMo/PC-components-mock-catalog-dz/tree/main/images/products), originally attributed there to [NZXT](https://nzxt.com/products/h5-flow).
+- `nzxt-h6-flow-white.jpg` — [H6 Flow](https://nzxt.com/products/h6-flow).
+- `nzxt-h7-flow-2024-black.jpg` — [H7 Flow (2024)](https://www.newegg.com/nzxt-atx-mid-tower-sgcc-steel-dark-tinted-tempered-glass-computer-case-black-cm-h72fb-01/p/N82E16811146361).
+- `nzxt-h9-flow-black.jpg` — [H9 Flow](https://www.amazon.com/NZXT-Flow-Dual-Chamber-Mid-Tower-Back-Connect/dp/B0DQPPKNSS).
+- `nzxt-h5-elite-white.jpg` — [H5 Elite White](https://gearvn.com/products/case-nzxt-h5-elite-white).
+- `nzxt-h7-elite-black.jpg` — [H7 Elite Black](https://altex.com/products/nzxt-cm-h71eb-02-h7-elite-premium-mid-tower-atx-case-black).
+- `nzxt-kraken-240-rgb-black.jpg` — [Kraken 240 RGB Black](https://www.pbtech.co.nz/product/WTRNZX1111/NZXT-Kraken-240-RGB-Black-240mm-All-in-one-Water-C).
+- `nzxt-kraken-elite-360-rgb-2024-white.jpg` — [Kraken Elite 360 RGB (2024) White](https://www.avadirect.com/Kraken-Elite-360-RGB-2024-White-360mm-Radiator-Liquid-Cooling-System/Product/18110473).
+- `nzxt-c850-gold-atx-3-1-black.jpg` — [C850 Gold ATX 3.1](https://nzxt.com/products/c850-gold-atx).
+- `nzxt-f120-rgb-core-black.jpg` — [F120 RGB Core Black](https://www.amazon.com/NZXT-F120-RGB-Core-Hub-Mounted/dp/B0BYMYZ1FP).
+
+## Expansion batch: Sony
+
+These ten model-and-colour-specific product photos were checked against the named seller pages and inspected visually. They are third-party demo assets with **no commercial reuse licence granted here**; request permissions before operating a commercial store. Prices in the catalog are illustrative.
+
+- `sony-wh-1000xm5-black.jpg` — [Sony WH-1000XM5 Black](https://bestbuy.com/product/sony-wh-1000xm5-wireless-noise-cancelling-over-the-ear-headphones-with-soft-case-black/J7XSRH5W8W).
+- `sony-wh-1000xm6-platinum-silver.jpg` — [Sony WH-1000XM6 Platinum Silver](https://www.pcrichard.com/sony-wh-1000xm6-noise-canceling-wireless-over-ear-headphones-platinum-silver/WH1000XM6-S.html).
+- `sony-wh-1000xm4-midnight-blue.jpg` — [Sony WH-1000XM4 Midnight Blue](https://www.adorama.com/sony-wh-1000xm4-wireless-noise-canceling-headphones-midnight-blue/p/sowwh1000xm4).
+- `sony-wh-ch720n-white.jpg` — [Sony WH-CH720N White](https://www.coolblue.nl/en/product/923507/sony-wh-ch720n-white.html).
+- `sony-wf-1000xm5-black.jpg` — [Sony WF-1000XM5 Black](https://audioadvice.com/products/sony-wf-1000xm5-truly-wireless-noise-canceling-earbuds-black).
+- `sony-wf-c700n-sage-green.jpg` — [Sony WF-C700N Sage Green](https://e2zstore.com/product/sony-wf-c700n-wireless-noise-cancelling-headphones-sage-green/).
+- `sony-linkbuds-s-white.jpg` — [Sony LinkBuds S White](https://www.adorama.com/sowfls9nw.html).
+- `sony-linkbuds-fit-black.jpg` — [Sony LinkBuds Fit Black](https://www.nfm.com/sony-linkbuds-fit-true-wireless-noise-canceling-earbuds-in-black-67340349/67340349.html).
+- `sony-inzone-h9-white.jpg` — [Sony INZONE H9 White](https://amazon.com/Sony-INZONE-Wireless-Noise-Canceling-Headset/dp/B0B465MBXM).
+- `sony-ult-field-1-black.jpg` — [Sony ULT FIELD 1 Black](https://www.walmart.com/ip/Sony-ULT-FIELD-1-Wireless-Ultra-Portable-Bluetooth-Compact-Speaker-IP67-Waterproof-Dustproof-Shockproof-and-Rustproof-Black/5622305538).

@@ -25,7 +25,7 @@ for (const { brand, added } of expansion) {
 for (const [line, parent] of Object.entries({ iPhone: 'Apple', iPad: 'Apple', MacBook: 'Apple', iMac: 'Apple', ROG: 'ASUS', KCAS: 'AeroCool', OPPO: 'Oppo', GIGABYTE: 'Gigabyte' })) {
   assert(!counts.has(line), `Product-line label ${line} should be grouped under ${parent}`);
 }
-for (const brand of ['Google', 'Vivo']) {
+for (const brand of ['Google', 'Vivo', 'Razer', 'NZXT', 'Sony']) {
   assert.equal(expansion.find(x => x.brand === brand).added, 10, `${brand} should have 10 additional photos/models`);
 }
 const pending = expansion.filter(x => x.added !== 10);
