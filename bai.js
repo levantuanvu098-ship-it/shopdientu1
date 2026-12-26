@@ -184,7 +184,7 @@ ov.onclick = e => { if (e.target === ov && isLoggedIn) ov.classList.remove('acti
 // 1. SINH SẢN PHẨM TỰ ĐỘNG
 // ============================================================
 const BRAND_DEFS = {
-  'iPhone': { cats: ['phone'], base: ['iPhone','iPad'] },
+  'Apple': { cats: ['phone','laptop','audio'], base: ['iPhone','iPad','MacBook','iMac','AirPods'] },
   'Samsung': { cats: ['phone','monitor','audio'], base: ['Galaxy S','Galaxy Z','Galaxy A','Odyssey','Smart Monitor','Galaxy Buds'] },
   'Xiaomi': { cats: ['phone','audio'], base: ['Xiaomi','Redmi Note','Redmi','Poco','Buds'] },
   'ASUS': { cats: ['laptop','component','monitor'], base: ['ROG Zephyrus','ROG Strix','Zenbook','Vivobook','TUF Gaming','ProArt','RTX','Mainboard ROG'] },
@@ -264,10 +264,10 @@ const brandLogos = {
   'PNY': 'https://logo.clearbit.com/pny.com',
   'Beats': 'https://logo.clearbit.com/beatsbydre.com',
   'Apple': 'https://logo.clearbit.com/apple.com',
-  'iPhone': 'https://logo.clearbit.com/apple.com',
   'Samsung': 'https://logo.clearbit.com/samsung.com',
   'Xiaomi': 'https://logo.clearbit.com/mi.com',
   'ASUS': 'https://logo.clearbit.com/asus.com',
+  'AeroCool': 'https://logo.clearbit.com/aerocool.io',
   'Dell': 'https://logo.clearbit.com/dell.com',
   'HP': 'https://logo.clearbit.com/hp.com',
   'Lenovo': 'https://logo.clearbit.com/lenovo.com',
@@ -334,7 +334,7 @@ const brandLogos = {
 };
 
 const brandColors = {
-  'iPhone': '000000', 'Samsung': '1428A0', 'Xiaomi': 'FF6900', 'ASUS': '00539B', 'Dell': '007DB8',
+  'Apple': '000000', 'Samsung': '1428A0', 'Xiaomi': 'FF6900', 'ASUS': '00539B', 'Dell': '007DB8',
   'HP': '0096D6', 'Lenovo': 'E2231A', 'MSI': 'FF0000', 'Acer': '83B81A', 'Sony': '000000',
   'Logitech': '00B8FC', 'Razer': '44D62C', 'Corsair': '000000', 'Kingston': 'FF0000', 'Intel': '0071C5',
   'AMD': 'ED1C24', 'NVIDIA': '76B900', 'Gigabyte': 'F60F1C', 'Microsoft': 'F25022', 'Google': '4285F4',
@@ -352,7 +352,7 @@ const brandColors = {
 
 // --- LOGO THƯƠNG HIỆU CHÍNH THỨC (Simple Icons → favicon → chữ cái) ---
 const SI_SLUG = {
-  'iPhone':'apple','Samsung':'samsung','Xiaomi':'xiaomi','ASUS':'asus','Dell':'dell','HP':'hp','Lenovo':'lenovo',
+  'Apple':'apple','Samsung':'samsung','Xiaomi':'xiaomi','ASUS':'asus','Dell':'dell','HP':'hp','Lenovo':'lenovo',
   'MSI':'msi','Acer':'acer','Sony':'sony','Logitech':'logitech','Razer':'razer','Corsair':'corsair',
   'Kingston':'kingstontechnology','Intel':'intel','AMD':'amd','NVIDIA':'nvidia',
   'Google':'google','Huawei':'huawei','Vivo':'vivo','Realme':'realme','OnePlus':'oneplus','Nokia':'nokia',
@@ -369,7 +369,7 @@ const AVATAR_PALETTE = ['e11d78','7c3aed','0284c7','0d9488','ea580c','4f46e5','d
 const avatarColor = k => brandColors[k] || AVATAR_PALETTE[stringToHash(k) % AVATAR_PALETTE.length];
 const logoAvatar = k => `https://ui-avatars.com/api/?name=${encodeURIComponent(k)}&background=${avatarColor(k)}&color=fff&size=80&bold=true&rounded=true`;
 const faviconOnly = new Set([
-  'Gigabyte', 'Marshall', 'Anker', 'SanDisk', 'ViewSonic', 'BenQ', 'AOC',
+  'Gigabyte', 'AeroCool', 'Marshall', 'Anker', 'SanDisk', 'ViewSonic', 'BenQ', 'AOC',
   'Keychron', 'Beyerdynamic', 'AKG', 'Shure', 'Focusrite', 'Rode', 'Asrock',
   'EVGA', 'Realme', 'Nothing', 'Logitech', 'Philips', 'Sapphire',
   'Western Digital', 'PowerColor'
@@ -392,12 +392,12 @@ const LOCAL_BRAND_LOGOS = {
   'Colorful':'colorful.png', 'Beats':'beatsbydre.svg', 'Havit':'havit.png',
   'Skullcandy':'skullcandy.png', 'Urbanista':'urbanista.png', 'Khác':'other.svg',
   'PreSonus':'presonus.png', 'Canon':'canon.png', 'Gigabyte':'gigabyte.png',
-  'GIGABYTE':'gigabyte.png', 'ROG':'rog.png', 'INNO3D':'inno3d.png',
+  'INNO3D':'inno3d.png',
   'APEVIA':'apevia.png', 'Gamemax':'gamemax.png', 'Team':'teamgroup.png',
-  'KCAS':'kcas.png', 'Lexar':'lexar.png', 'GSKILL':'gskill.png',
+  'Lexar':'lexar.png', 'GSKILL':'gskill.png',
   'Ktc':'ktc.png', 'PCTOP':'pctop.png', 'Provector':'provector.png',
-  'iPad':'apple.svg', 'MacBook':'apple.svg', 'iMac':'apple.svg',
-  'OPPO':'oppo.svg'
+  'Apple':'apple.svg',
+  'Oppo':'oppo.svg'
 };
 const brandLogo = b => LOCAL_BRAND_LOGOS[b] ? 'assets/brands/' + LOCAL_BRAND_LOGOS[b] : (brandLogos[b] || logoAvatar(b));
 
@@ -1687,11 +1687,11 @@ document.getElementById('openWish').onclick = () => {
 
 Object.keys(cats).forEach(k => {
   const grid = document.querySelector('#page-' + k + ' .product-grid'); if (!grid) return;
-  const brands = [...new Set(products.filter(p => p.cat === k && !(k === 'laptop' && p.brand === 'iPhone')).map(p => p.brand))].sort();
+  const brands = [...new Set(products.filter(p => p.cat === k).map(p => p.brand))].sort();
   grid.insertAdjacentHTML('beforebegin', `<div class="toolbar"><select data-sort><option value="">Sắp xếp: Mặc định</option><option value="asc">Giá thấp → cao</option><option value="desc">Giá cao → thấp</option><option value="hot">Bán chạy nhất</option><option value="sale">Giảm giá nhiều</option></select><select data-brandsel><option value="">Tất cả thương hiệu</option>${brands.map(b => `<option>${b}</option>`).join('')}</select><span class="cnt"></span></div>`);
   const bar = grid.previousElementSibling, draw = () => {
     const so = bar.querySelector('[data-sort]').value, br = bar.querySelector('[data-brandsel]').value;
-    let l = products.filter(p => p.cat === k && !(k === 'laptop' && p.brand === 'iPhone') && (!br || p.brand === br));
+    let l = products.filter(p => p.cat === k && (!br || p.brand === br));
     if (so === 'asc') l.sort((a, b) => a.priceVal - b.priceVal); if (so === 'desc') l.sort((a, b) => b.priceVal - a.priceVal);
     if (so === 'hot') l.sort((a, b) => pMeta(b).v - pMeta(a).v);
     if (so === 'sale') l.sort((a, b) => (parseInt(b.badge.slice(1)) || 0) - (parseInt(a.badge.slice(1)) || 0));
@@ -2969,7 +2969,7 @@ var PAGE=24;
 Object.keys(cats).forEach(function(k){
   var pg=document.getElementById('page-'+k); if(!pg) return;
   var grid=pg.querySelector('.product-grid'); if(!grid) return;
-  var all=products.filter(function(p){return p.cat===k && !(k==='laptop' && p.brand==='iPhone')});
+  var all=products.filter(function(p){return p.cat===k});
   if(!all.length) return;
   pg.classList.add('v24-cat');
 
