@@ -9,7 +9,7 @@ const js = fs.readFileSync(path.join(root, 'bai.js'), 'utf8');
 
 test('responsive stylesheet loads after the legacy rules with a mobile viewport', () => {
   assert.match(html, /name="viewport" content="width=device-width, initial-scale=1/);
-  assert.match(html, /bai\.css\?v=11"[\s\S]*responsive\.css\?v=6"/);
+  assert.match(html, /bai\.css\?v=11"[\s\S]*responsive\.css\?v=8"/);
   assert.match(css, /html \{ overflow-x: clip; \}/);
   for (const width of [1100, 950, 768, 520, 360]) assert.match(css, new RegExp(`max-width: ${width}px`));
 });
@@ -25,4 +25,13 @@ test('small screens keep search, browsing, checkout and purchase controls usable
   assert.doesNotMatch(js, /BẮT BUỘC ĐĂNG NHẬP: chưa đăng nhập thì bấm vào bất cứ đâu/);
   assert.doesNotMatch(js, /window\.addEventListener\('load', \(\) => \{ if \(!isLoggedIn\) ov\.classList\.add\('active'\)/);
   assert.match(js, /typeof TI !== 'undefined' && TI\[p\.cat\]/);
+});
+
+test('phone layout has compact banners, spotlight and product cards', () => {
+  assert.match(css, /#page-home \.hero-main \{ min-height: 0 !important; padding: 18px !important/);
+  assert.match(css, /#page-home \.adc-s \{ min-height: 148px/);
+  assert.match(css, /\.neo-stage \{ min-height: 0; height: 190px/);
+  assert.match(css, /\.neo-specs \{ grid-template-columns: repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(css, /\.product-card \.product-image img \{ object-fit: contain !important/);
+  assert.match(css, /\.product-card \.pc-tags \{ display: none/);
 });
