@@ -37,11 +37,8 @@
   const slides = configs.map(config => ({...config, product:products.find(p => p.name === config.name && p.localImage === config.image)})).filter(s => s.product);
   if (!slides.length) return;
   const img = $('.neo-float img');
-  const dots = $('#neoDots');
-  const progress = $('#neoProgress');
-  const pauseButton = $('#neoPause');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let index = 0, timer = null, busy = false, userPaused = false;
+  let index = 0, busy = false;
   // Load local catalog photos ahead of time so the photo and copy never refer to different products.
   const photos = slides.map(slide => new Promise(resolve => {
     const pre = new Image();
@@ -49,13 +46,6 @@
     pre.onerror = () => resolve(false);
     pre.src = getProductImage(slide.product, 560);
   }));
-  slides.forEach((slide, i) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.setAttribute('aria-label', `Xem ${slide.name}`);
-    button.addEventListener('click', () => show(i, true));
-    dots.appendChild(button);
-  });
   function setText(selector, value) { $(selector).textContent = value; }
   function paint(i) {
     const slide = slides[i], product = slide.product;
@@ -80,63 +70,30 @@
       card.querySelector('span').textContent = slide.specs[n][1];
       card.querySelector('b').textContent = slide.specs[n][2];
     });
-    dots.querySelectorAll('button').forEach((button, n) => {
-      button.setAttribute('aria-pressed', String(n === i));
-      button.title = slides[n].name;
-    });
     $('#neoBuy').setAttribute('aria-label', `Xem và mua ${product.name}`);
     $('#neoAdd').setAttribute('aria-label', `Thêm ${product.name} vào giỏ`);
     index = i;
   }
-  function stop() {
-    clearInterval(timer); timer = null;
-    progress.style.animation = 'none';
-  }
-  function schedule() {
-    stop();
-    if (userPaused || slides.length < 2) return;
-    // Keep a fixed ten-second cadence, including when hovered, focused or offscreen.
-    void progress.offsetWidth;
-    progress.style.animation = 'neoCountdown 10s linear infinite';
-    timer = setInterval(() => show((index + 1) % slides.length, false), 10000);
-  }
-  async function show(target, manual) {
-    if (busy || target === index) { if (manual) schedule(); return; }
-    if (manual) stop();
+  async function show(target) {
+    if (busy || target === index) return;
     busy = true;
     if (!await photos[target]) {
       busy = false;
-      if (!manual) {
-        const next = (target + 1) % slides.length;
-        if (next !== index) { show(next, false); return; }
-      }
-      if (manual) schedule();
+      const next = (target + 1) % slides.length;
+      if (next !== index) show(next);
       return;
     }
     root.classList.add('neo-switching');
-    const delay = motion.matches ? 0 : 380;
     setTimeout(() => {
       paint(target);
-      if (manual) $('#neoAnnouncement').textContent = `Sản phẩm ${target + 1} trên ${slides.length}: ${slides[target].name}`;
       requestAnimationFrame(() => {
         root.classList.remove('neo-switching');
         busy = false;
-        if (manual) schedule();
       });
-    }, delay);
+    }, motion.matches ? 0 : 380);
   }
   $('#neoBuy').addEventListener('click', e => { e.stopPropagation(); openProduct(slides[index].product.id); });
   $('#neoAdd').addEventListener('click', e => { addToCart(slides[index].product.id, e); });
-  $('#neoPrev').addEventListener('click', () => show((index - 1 + slides.length) % slides.length, true));
-  $('#neoNext').addEventListener('click', () => show((index + 1) % slides.length, true));
-  pauseButton.addEventListener('click', () => {
-    userPaused = !userPaused;
-    pauseButton.setAttribute('aria-label', userPaused ? 'Tiếp tục tự chuyển' : 'Tạm dừng tự chuyển');
-    pauseButton.querySelector('span').textContent = userPaused ? 'Tiếp tục' : 'Tạm dừng';
-    pauseButton.firstChild.textContent = userPaused ? '▶ ' : 'Ⅱ ';
-    pauseButton.setAttribute('aria-pressed', String(userPaused));
-    schedule();
-  });
   paint(0);
-  schedule();
+  if (slides.length > 1) setInterval(() => show((index + 1) % slides.length), 10000);
 })();

@@ -28,41 +28,33 @@ test('every rotating slide uses its own exact catalog model, image and price', (
   }
 });
 
-test('carousel rotates every 10 seconds with manual and accessible pause controls', () => {
-  assert.match(html, /id="neoPrev"/);
-  assert.match(html, /id="neoNext"/);
-  assert.match(html, /id="neoPause"/);
-  assert.match(html, /spotlight\.js\?v=2/);
-  assert.match(js, /setInterval\(\(\) => show\(\(index \+ 1\) % slides\.length, false\), 10000\)/);
-  assert.doesNotMatch(js, /mouseenter|focusin|IntersectionObserver|visibilitychange/);
-  assert.match(js, /setAttribute\('aria-pressed', String\(n === i\)\)/);
+test('spotlight auto-rotates with no manual navigation or pause controls', () => {
+  for (const id of ['neoPrev', 'neoNext', 'neoDots', 'neoPause', 'neoProgress', 'neoAnnouncement']) {
+    assert.doesNotMatch(html, new RegExp(`id="${id}"`));
+    assert.doesNotMatch(js, new RegExp(id));
+  }
+  assert.doesNotMatch(css, /\.neo-controls|\.neo-dots|\.neo-progress/);
+  assert.match(html, /spotlight\.js\?v=3/);
+  assert.match(js, /setInterval\(\(\) => show\(\(index \+ 1\) % slides\.length\), 10000\)/);
   assert.match(js, /openProduct\(slides\[index\]\.product\.id\)/);
   assert.match(js, /addToCart\(slides\[index\]\.product\.id, e\)/);
   assert.match(css, /\.neo\.neo-switching \.neo-right\.reveal\.in/);
   assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
 });
 
-
-test('timer keeps a ten-second cadence until the user presses pause', () => {
-  const timerCode = js.slice(js.indexOf('  function stop() {'), js.indexOf('  async function show('));
+test('ten-second timer advances the catalog without any input', () => {
+  const timerCode = js.slice(js.indexOf('  if (slides.length > 1) setInterval('), js.lastIndexOf('})();'));
   const calls = [];
   const context = {
-    timer: null, progress: {style: {}, offsetWidth: 0}, userPaused: false,
-    slides: [{}, {}], index: 0,
-    show: (...args) => calls.push(args),
-    clearInterval: id => calls.push(['clear', id]),
-    setInterval: (callback, milliseconds) => {
-      calls.push(['interval', milliseconds]);
-      context.tick = callback;
-      return 42;
-    },
+    slides: [{}, {}, {}], index: 0,
+    show: index => calls.push(index),
+    setInterval: (callback, delay) => { calls.push(delay); context.tick = callback; },
   };
-  vm.runInNewContext(timerCode + '\nschedule();', context);
-  assert.deepEqual(calls.at(-1), ['interval', 10000]);
+  vm.runInNewContext(timerCode, context);
+  assert.equal(calls[0], 10000);
   context.tick();
-  assert.deepEqual(calls.at(-1), [1, false]);
-  context.userPaused = true;
-  vm.runInNewContext('schedule();', context);
-  assert.equal(context.timer, null);
-  assert.equal(context.progress.style.animation, 'none');
+  assert.equal(calls[1], 1);
+  context.index = 1;
+  context.tick();
+  assert.equal(calls[2], 2);
 });
