@@ -41,7 +41,7 @@
   const progress = $('#neoProgress');
   const pauseButton = $('#neoPause');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let index = 0, timer = null, busy = false, visible = !('IntersectionObserver' in window), hovering = false, focusing = false, userPaused = false;
+  let index = 0, timer = null, busy = false, userPaused = false;
   // Load local catalog photos ahead of time so the photo and copy never refer to different products.
   const photos = slides.map(slide => new Promise(resolve => {
     const pre = new Image();
@@ -88,29 +88,30 @@
     $('#neoAdd').setAttribute('aria-label', `Thêm ${product.name} vào giỏ`);
     index = i;
   }
-  function canPlay() { return !userPaused && !document.hidden && visible && !hovering && !focusing && !motion.matches && slides.length > 1; }
   function stop() {
-    clearTimeout(timer); timer = null;
+    clearInterval(timer); timer = null;
     progress.style.animation = 'none';
   }
   function schedule() {
     stop();
-    if (!canPlay() || busy) return;
-    // Restart visual countdown and the real timer together.
+    if (userPaused || slides.length < 2) return;
+    // Keep a fixed ten-second cadence, including when hovered, focused or offscreen.
     void progress.offsetWidth;
-    progress.style.animation = 'neoCountdown 10s linear forwards';
-    timer = setTimeout(() => show((index + 1) % slides.length, false), 10000);
+    progress.style.animation = 'neoCountdown 10s linear infinite';
+    timer = setInterval(() => show((index + 1) % slides.length, false), 10000);
   }
   async function show(target, manual) {
     if (busy || target === index) { if (manual) schedule(); return; }
-    stop(); busy = true;
+    if (manual) stop();
+    busy = true;
     if (!await photos[target]) {
       busy = false;
       if (!manual) {
         const next = (target + 1) % slides.length;
         if (next !== index) { show(next, false); return; }
       }
-      schedule(); return;
+      if (manual) schedule();
+      return;
     }
     root.classList.add('neo-switching');
     const delay = motion.matches ? 0 : 380;
@@ -120,7 +121,7 @@
       requestAnimationFrame(() => {
         root.classList.remove('neo-switching');
         busy = false;
-        schedule();
+        if (manual) schedule();
       });
     }, delay);
   }
@@ -136,17 +137,6 @@
     pauseButton.setAttribute('aria-pressed', String(userPaused));
     schedule();
   });
-  root.addEventListener('mouseenter', () => { hovering = true; stop(); });
-  root.addEventListener('mouseleave', () => { hovering = false; schedule(); });
-  root.addEventListener('focusin', () => { focusing = true; stop(); });
-  root.addEventListener('focusout', () => setTimeout(() => { focusing = root.contains(document.activeElement); schedule(); }, 0));
-  document.addEventListener('visibilitychange', schedule);
-  if (motion.addEventListener) motion.addEventListener('change', schedule);
-  else if (motion.addListener) motion.addListener(schedule);
-  if ('IntersectionObserver' in window) new IntersectionObserver(entries => {
-    visible = entries[0].isIntersecting;
-    schedule();
-  }, {threshold:.15}).observe(root);
   paint(0);
   schedule();
 })();

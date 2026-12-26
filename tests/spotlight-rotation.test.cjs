@@ -32,12 +32,37 @@ test('carousel rotates every 10 seconds with manual and accessible pause control
   assert.match(html, /id="neoPrev"/);
   assert.match(html, /id="neoNext"/);
   assert.match(html, /id="neoPause"/);
-  assert.match(html, /spotlight\.js\?v=1/);
-  assert.match(js, /setTimeout\(\(\) => show\(\(index \+ 1\) % slides\.length, false\), 10000\)/);
-  assert.match(js, /!document\.hidden && visible && !hovering && !focusing && !motion\.matches/);
+  assert.match(html, /spotlight\.js\?v=2/);
+  assert.match(js, /setInterval\(\(\) => show\(\(index \+ 1\) % slides\.length, false\), 10000\)/);
+  assert.doesNotMatch(js, /mouseenter|focusin|IntersectionObserver|visibilitychange/);
   assert.match(js, /setAttribute\('aria-pressed', String\(n === i\)\)/);
   assert.match(js, /openProduct\(slides\[index\]\.product\.id\)/);
   assert.match(js, /addToCart\(slides\[index\]\.product\.id, e\)/);
   assert.match(css, /\.neo\.neo-switching \.neo-right\.reveal\.in/);
   assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
+});
+
+
+test('timer keeps a ten-second cadence until the user presses pause', () => {
+  const timerCode = js.slice(js.indexOf('  function stop() {'), js.indexOf('  async function show('));
+  const calls = [];
+  const context = {
+    timer: null, progress: {style: {}, offsetWidth: 0}, userPaused: false,
+    slides: [{}, {}], index: 0,
+    show: (...args) => calls.push(args),
+    clearInterval: id => calls.push(['clear', id]),
+    setInterval: (callback, milliseconds) => {
+      calls.push(['interval', milliseconds]);
+      context.tick = callback;
+      return 42;
+    },
+  };
+  vm.runInNewContext(timerCode + '\nschedule();', context);
+  assert.deepEqual(calls.at(-1), ['interval', 10000]);
+  context.tick();
+  assert.deepEqual(calls.at(-1), [1, false]);
+  context.userPaused = true;
+  vm.runInNewContext('schedule();', context);
+  assert.equal(context.timer, null);
+  assert.equal(context.progress.style.animation, 'none');
 });
