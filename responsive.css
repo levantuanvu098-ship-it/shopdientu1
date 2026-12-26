@@ -303,3 +303,72 @@ html { overflow-x: clip; }
   /* A legacy enhancement repeats every payment method above the original footer list. */
   .ft-pay { display: none; }
 }
+
+/* Another phone-only pass: reduce vertical scrolling without scaling controls or desktop UI. */
+@media (max-width: 520px) {
+  #page-home .adc-s { min-height: 112px; padding: 8px 38px; }
+  #page-home .adc-s h3 { font-size: .86rem; }
+  #page-home .adc-s p { font-size: .65rem; }
+  #page-home .adc-cta { margin-top: 3px; padding: 5px 9px; }
+  #page-home .hero-main { padding: 13px !important; }
+  #page-home .hero-main h1 { font-size: clamp(1.25rem,5.4vw,1.55rem) !important; margin: 6px 0; }
+  #page-home .hero-main p { margin: 4px 0 8px; font-size: .74rem !important; }
+  #page-home .hero-main .hero-btn { min-height: 35px; padding: 7px 11px !important; }
+  #page-home .hero-stats { margin-top: 8px; gap: 8px; }
+  #page-home .hero-video-frame { height: 135px; aspect-ratio: auto; }
+  #page-home .hero-video-frame video { width: 100%; height: 100%; object-fit: contain; }
+  #page-home .perks { margin: 10px 0; gap: 5px; }
+  #page-home .perk { min-height: 54px; padding: 6px; gap: 5px; }
+  #page-home .perk > i { font-size: 1rem; }
+  #page-home .perk b { font-size: .66rem; line-height: 1.25; }
+  #page-home .perk span { font-size: .6rem; line-height: 1.25; }
+  #page-home .marquee { height: 57px; margin-top: 8px; padding: 5px 0; }
+  #page-home .marquee-track { gap: 15px; }
+  #homeCats .ccx { margin-top: 5px; gap: 2px; }
+  #homeCats .ccx-th,#homeCats .ccx-go,#homeCats .ccx-hot { display: none; }
+  #homeCats .ccx-n { font-size: .62rem; }
+  #homeCats { margin-bottom: 12px; }
+
+  .neo { margin-top: 14px; border-radius: 16px; }
+  .neo-in { padding: 13px 12px 4px; gap: 5px; }
+  .neo-tag { padding: 4px 8px; font-size: .55rem; }
+  .neo-title { margin: 6px 0; font-size: clamp(1.23rem,5.3vw,1.5rem); }
+  .neo-sub { font-size: .71rem; line-height: 1.35; -webkit-line-clamp: 2; }
+  .neo-price { margin: 8px 0; }
+  .neo-price b { font-size: 1.12rem; }
+  .neo-cta .btn { min-height: 35px; padding: 6px 9px; font-size: .7rem; }
+  .neo-badges { margin-top: 8px; }
+  .neo-stage { height: 135px; padding: 5px; }
+  .neo-float img { height: 120px; }
+  .neo-spec-head { margin: 0 12px 6px; padding-top: 9px; }
+  .neo-spec-head span { font-size: .53rem; }
+  .neo-spec-head h3 { margin: 3px 0; font-size: .9rem; }
+  .neo-spec-head p { margin-top: 2px; font-size: .61rem; }
+  .neo-specs { padding: 0 12px 12px; gap: 5px; }
+  .neo-card { min-height: 69px; padding: 6px 8px; }
+  .neo-card i { font-size: .85rem; }
+  .neo-card span { margin: 3px 0 2px; font-size: .54rem; }
+  .neo-card b { font-size: .65rem; line-height: 1.2; }
+
+  .newr { margin: 15px 0 18px !important; }
+  .newr .h2 { margin-bottom: 5px !important; }
+  .newr .rail { padding: 0 2px 5px; }
+  .newr .rail-t { margin: 2px 0 4px; padding: 4px 1px 6px; }
+  .newr .fl-card { flex-basis: 132px; padding: 7px; }
+  .newr .fl-card img { width: 100%; height: 108px; aspect-ratio: auto; object-fit: contain; }
+  .newr .fl-n { font-size: .68rem; }
+  .newr .fl-card .product-price { font-size: .83rem; }
+  .newr .fl-card button { min-height: 32px; padding: 5px; font-size: .67rem; }
+  .all-products-header { gap: 8px; margin-bottom: 10px; }
+  .filter-bar { padding: 4px; }
+  .filter-btn { font-size: .68rem; padding: 5px 8px; }
+  #catChips { margin-block: 8px; }
+  .product-grid .product-image { height: 98px; max-height: 98px; }
+  .product-grid .product-card { padding: 4px; }
+  .product-grid .product-card .product-title { min-height: 2.5em; }
+  .product-grid .product-card .p-actions button { min-height: 33px; }
+  #page-product .mainimg { height: 205px; max-height: 205px; }
+  #page-product .ths img { height: 39px; }
+  .shipS { margin-block: 16px; padding: 12px; gap: 8px; }
+  .shipS-visual span { min-height: 50px; padding: 6px; }
+}
