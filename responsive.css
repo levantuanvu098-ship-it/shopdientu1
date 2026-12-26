@@ -112,3 +112,100 @@ html { overflow-x: clip; }
   .shipS-visual { grid-template-columns: minmax(0,1fr); }
   #mbNav small { font-size: .56rem; }
 }
+
+/* Compact phone composition: retain all essential actions, remove desktop-scale empty space. */
+@media (max-width: 520px) {
+  .top-bar { padding-block: 0; }
+  .top-bar .container { min-height: 28px; }
+  .header-inner { padding-block: 6px; row-gap: 5px; }
+  .header-inner .logo { font-size: 1.08rem; }
+  .header-inner .logo-icon { width: 32px; height: 32px; }
+  .header-actions .cart-btn,#openL { min-width: 40px; width: 40px; height: 40px; }
+  .search-bar { min-height: 40px; padding-block: 3px; }
+  .main-nav .nav-all { margin: 4px 0 !important; padding: 7px 12px !important; min-height: 38px; }
+  .main-nav .nav-links a { padding-block: 8px; font-size: .74rem; }
+  main.container { padding-top: 10px; }
+  #page-home .adc { margin-top: 8px; }
+  #page-home .adc-s { min-height: 148px; padding: 14px 40px; }
+  #page-home .adc-s h3 { font-size: 1rem; line-height: 1.2; margin: 3px 0; }
+  #page-home .adc-s p { font-size: .7rem; line-height: 1.35; }
+  #page-home .adc-cta { margin-top: 7px; padding: 6px 12px; font-size: .7rem; }
+  #page-home .adc-n { width: 30px; height: 30px; font-size: 1rem; }
+  #page-home .hero-grid { gap: 10px; margin-top: 10px; }
+  #page-home .hero-main { min-height: 0 !important; padding: 18px !important; }
+  #page-home .hero-main h1 { max-width: 100% !important; margin: 8px 0; font-size: clamp(1.55rem,6.7vw,1.95rem) !important; line-height: 1.12; }
+  #page-home .hero-main p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 6px 0 12px; font-size: .82rem !important; line-height: 1.45; }
+  #page-home .hero-main .tw-line { display: none; }
+  #page-home .hero-main .hero-btn { min-height: 39px; padding: 8px 14px !important; font-size: .76rem; }
+  #page-home .hero-stats { gap: 12px; margin-top: 12px; }
+  #page-home .hero-stats b { font-size: .85rem; }
+  #page-home .hero-stats span { font-size: .62rem; }
+  .h2 { font-size: 1.2rem; margin: 30px 0 12px; }
+  .sec-h { margin: 30px 0 12px; }
+  .sec-h h2 { font-size: 1.25rem !important; }
+  #homeCats { gap: 8px; margin-top: 12px; }
+  #homeCats .cc { min-height: 0; padding: 12px; }
+  #homeCats .cc-i { width: 42px; height: 42px; }
+  #homeCats .cc h3 { font-size: .87rem; line-height: 1.3; margin: 7px 0 4px; }
+  #homeCats .cc p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: .69rem; line-height: 1.35; }
+  .neo { margin-top: 24px; }
+  .neo-in { padding: 20px 16px 8px; gap: 8px; }
+  .neo-tag { padding: 6px 10px; font-size: .61rem; }
+  .neo-title { margin: 10px 0 8px; font-size: clamp(1.48rem,6.5vw,1.8rem); line-height: 1.1; }
+  .neo-sub { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: .78rem; line-height: 1.5; }
+  .neo-price { gap: 6px; margin: 12px 0; }
+  .neo-price b { font-size: 1.35rem; }
+  .neo-price small { font-size: .63rem; }
+  .neo-cta { gap: 8px; }
+  .neo-cta .btn { min-height: 40px; padding: 8px 12px; font-size: .76rem; }
+  .neo-badges { margin-top: 12px; gap: 5px; }
+  .neo-badges li { padding: 4px 6px; font-size: .62rem; }
+  .neo-stage { min-height: 0; height: 190px; padding: 9px; }
+  .neo-float img { height: 160px; }
+  .neo-chip { padding: 4px 6px; font-size: .55rem; }
+  .neo-spec-head { margin: 0 16px 8px; padding-top: 14px; }
+  .neo-spec-head span { font-size: .58rem; }
+  .neo-spec-head h3 { font-size: 1.08rem; }
+  .neo-spec-head p { font-size: .67rem; }
+  .neo-specs { gap: 6px; padding: 0 16px 18px; }
+  .neo-card { min-height: 87px; padding: 9px; border-radius: 10px; overflow-wrap: anywhere; }
+  .neo-card i { font-size: 1.14rem; }
+  .neo-card span { margin: 6px 0 3px; font-size: .57rem; }
+  .neo-card b { font-size: .72rem; line-height: 1.32; }
+  .flash,.rank,.newr { margin-block: 24px; }
+  .product-grid,.v24-res .product-grid { gap: 8px; }
+  .product-grid .product-card { padding: 6px; border-radius: 12px !important; }
+  .product-card .product-image { margin: 4px !important; }
+  .product-card .product-image img { object-fit: contain !important; }
+  .product-card .product-info { padding: 8px; }
+  .product-card .product-brand { display: flex; align-items: center; gap: 4px; min-height: 18px; max-height: 18px; overflow: hidden; font-size: .65rem; }
+  .product-card .product-brand img { flex: 0 0 16px; margin-right: 0 !important; }
+  .product-card .product-title { margin: 5px 0; min-height: 2.6em; font-size: .73rem; line-height: 1.3; }
+  .product-card .p-meta { gap: 4px; font-size: .64rem; }
+  .product-card .p-meta span:nth-child(2),.product-card .pc-tags { display: none; }
+  .product-card .product-price { margin: 5px 0; font-size: .95rem; line-height: 1.3; }
+  .product-card .product-badge { padding: 3px 5px; font-size: .61rem; }
+  .product-card .p-actions { gap: 5px; margin-top: auto; }
+  .product-card .p-actions button { min-height: 36px; padding: 6px !important; font-size: .7rem; }
+  .shipS { margin-block: 30px; padding: 18px 14px; gap: 15px; }
+  .shipS-copy h2 { font-size: 1.4rem; margin: 8px 0; }
+  .shipS-copy p { font-size: .8rem; line-height: 1.55; }
+  .shipS-visual span { min-height: 70px; padding: 10px; font-size: 1.2rem; }
+  .shipS-visual b { font-size: .66rem; }
+  .ship-go { margin-top: 14px; padding: 9px 13px; font-size: .76rem; }
+  #cookie { padding: 10px 12px !important; font-size: .7rem; line-height: 1.35; }
+  #cookie button { min-height: 34px; padding: 5px 8px; font-size: .7rem; }
+}
+@media (max-width: 360px) {
+  .neo-specs { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .shipS-visual { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 520px) {
+  .product-card .product-image { max-height: 170px; }
+}
+@media (max-width: 360px) {
+  .product-grid,.v24-res .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  .product-card .product-price { font-size: .8rem; letter-spacing: -.025em; }
+  .product-card .product-info { padding: 5px; }
+  .product-card .p-actions button { font-size: .63rem; padding: 4px !important; }
+}
