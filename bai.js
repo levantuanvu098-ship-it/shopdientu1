@@ -3075,7 +3075,7 @@ function fixImg(i){if(i.tagName!=='IMG'||i.dataset.v25)return;i.dataset.v25='1';
  if(!i.hasAttribute('alt'))i.alt='';
  if(!i.loading&&!i.closest('.hero-grid'))i.loading='lazy';i.decoding='async';
  i.addEventListener('error',function(){if(i.dataset.failed)return;i.dataset.failed='1';
-  var d=document.createElement('div');d.className='img-fallback';d.setAttribute('role','img');d.setAttribute('aria-label',i.alt||'Ảnh không tải được');d.textContent='📦';
+  var d=document.createElement('div');d.className='img-fallback';d.setAttribute('role','img');d.setAttribute('aria-label',i.alt||'Ảnh không tải được');var brandInitial=i.closest('#brandList')&&matchMedia('(max-width:520px)').matches;d.textContent=brandInitial?(i.alt||'?').charAt(0).toUpperCase():'📦';if(brandInitial)d.classList.add('brand-initial');
   i.insertAdjacentElement('afterend',d)},{once:true})}
 function scan(r){(r.querySelectorAll?r.querySelectorAll('img'):[]).forEach(fixImg)}
 scan(document);

@@ -9,7 +9,7 @@ const js = fs.readFileSync(path.join(root, 'bai.js'), 'utf8');
 
 test('responsive stylesheet loads after the legacy rules with a mobile viewport', () => {
   assert.match(html, /name="viewport" content="width=device-width, initial-scale=1/);
-  assert.match(html, /bai\.css\?v=11"[\s\S]*responsive\.css\?v=11"/);
+  assert.match(html, /bai\.css\?v=11"[\s\S]*responsive\.css\?v=12"/);
   assert.match(css, /html \{ overflow-x: clip; \}/);
   for (const width of [1100, 950, 768, 520, 360]) assert.match(css, new RegExp(`max-width: ${width}px`));
 });
@@ -59,4 +59,12 @@ test('phone product listings use four narrow columns without changing tablet lay
   assert.match(css, /\.product-grid \.product-card \.p-actions \.add-cart \{ width: 100%; min-height: 29px/);
   assert.match(css, /\.product-grid \.product-card \.p-actions \.cart-add \{ position: absolute/);
   assert.match(css, /\.product-grid \.product-card \.product-title \{ min-height: 2\.5em; max-height: 2\.5em/);
+});
+
+test('phone category toolbar and brand directory use dedicated compact layouts', () => {
+  assert.match(css, /\.v24-cat \.v24-tb \{\n    display: grid; grid-template-columns: minmax\(0,1fr\) auto/);
+  assert.match(css, /\.v24-cat \.v24-sort \{ grid-column: 1 \/ -1; grid-row: 2/);
+  assert.match(css, /#brandList \{\n    grid-template-columns: repeat\(5,minmax\(0,1fr\)\) !important/);
+  assert.match(css, /#brandList \.cc \.img-fallback \{ width: clamp\(26px,8vw,34px\)/);
+  assert.match(js, /brandInitial=i\.closest\('#brandList'\)/);
 });
