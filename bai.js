@@ -172,7 +172,6 @@ const ov = document.getElementById('ov');
 const openL = document.getElementById('openL');
 const closeM = document.getElementById('closeM');
 
-window.addEventListener('load', () => { if (!isLoggedIn) ov.classList.add('active'); });
 window.handleLogin = function(platform) {
   isLoggedIn = true; ov.classList.remove('active'); openL.textContent = '👤 Tài khoản';
 };
@@ -2393,7 +2392,7 @@ function revBox(){
 }
 function tiBox(){return`<div class="ti"><b>♻️ Thu cũ đổi mới – ước tính trợ giá</b><div class="pk-row"><select id="tiC"><option value="1">Như mới</option><option value=".8">Tốt, trầy nhẹ</option><option value=".55">Trầy xước nhiều</option><option value=".25">Hỏng / lỗi</option></select><select id="tiA"><option value="1">Dưới 1 năm</option><option value=".8">1 – 2 năm</option><option value=".6">2 – 3 năm</option><option value=".4">Trên 3 năm</option></select><b id="tiR" style="color:var(--acc)"></b><button id="tiB">Áp dụng</button></div><small style="color:var(--mut)">Giá thu ước tính, giá cuối xác nhận khi kiểm tra máy tại cửa hàng.</small></div>`}
 function tiInit(p){
-  const c=$('tiC');if(!c)return;
+  const c=$('tiC');if(!c || typeof TI === 'undefined')return;
   const f=()=>Math.round(p.priceVal*TI[p.cat]*c.value*$('tiA').value/10000)*10000,u=()=>{$('tiR').textContent='≈ '+vnd(f())};
   c.onchange=$('tiA').onchange=u;u();
   $('tiB').onclick=()=>{const v=f();if(v<=0)return;coupon={t:'f',v,code:'THUCU'};updateCart();toast('♻️ Đã trừ '+vnd(v)+' (thu cũ) vào giỏ hàng');toggleCart(true)};
@@ -2402,7 +2401,7 @@ const _op=openProduct;
 openProduct=function(id){
   _op(id);const p=products[+id];if(!p)return;const pp=$('page-product');
   const pb=pp.querySelector('.pbox');if(pb&&!pp.querySelector('.ph'))pb.insertAdjacentHTML('afterend',priceBox(p));
-  const lv=pp.querySelector('.live');if(lv&&TI[p.cat])lv.insertAdjacentHTML('afterend',tiBox());
+  const lv=pp.querySelector('.live');if(lv && typeof TI !== 'undefined' && TI[p.cat])lv.insertAdjacentHTML('afterend',tiBox());
   const rs=pp.querySelector('.rsum');if(rs)rs.insertAdjacentHTML('afterend',revBox());
   tiInit(p);
 };
@@ -2673,32 +2672,6 @@ const aria=()=>QA('button[title]:not([aria-label])').forEach(b=>b.setAttribute('
 aria();
 })();
 
-
-
-// Script block 8
-/* ===== BẮT BUỘC ĐĂNG NHẬP: chưa đăng nhập thì bấm vào bất cứ đâu cũng mở cửa sổ đăng nhập ===== */
-(function(){
-  const SAFE='#ov, #splash, #cookie, #toast';
-  const show=()=>{ov.classList.add('active');try{auGo('pLogin')}catch(e){}};
-  const block=e=>{
-    if(isLoggedIn||e.target.closest(SAFE))return false;
-    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();show();return true;
-  };
-  ['click','mousedown','touchstart','auxclick'].forEach(t=>document.addEventListener(t,e=>{
-    if(t==='click'||t==='auxclick'){block(e)}
-    else if(!isLoggedIn&&!e.target.closest(SAFE)&&e.target.closest('input,textarea,select'))block(e);
-  },true));
-  document.addEventListener('focusin',e=>{
-    if(!isLoggedIn&&!e.target.closest(SAFE)&&e.target.matches('input,textarea,select,button')){e.target.blur();show()}
-  },true);
-  document.addEventListener('keydown',e=>{
-    if(isLoggedIn||e.target.closest(SAFE))return;
-    if(e.key==='Escape')return;
-    if(e.key==='/'||e.key==='Enter'||e.key===' '||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();e.stopImmediatePropagation();show()}
-  },true);
-  addEventListener('load',()=>setTimeout(()=>{if(!isLoggedIn)show()},0));
-  setTimeout(()=>{if(!isLoggedIn&&!ov.classList.contains('active')&&document.readyState==='complete')show()},2500);
-})();
 
 
 // Script block 9
