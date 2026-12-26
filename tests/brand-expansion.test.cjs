@@ -31,5 +31,10 @@ for (const [line, parent] of Object.entries({ iPhone: 'Apple', iPad: 'Apple', Ma
 for (const brand of ['Google', 'Vivo', 'Razer', 'NZXT', 'Sony', 'JBL', 'Beats', 'OnePlus', 'Realme', 'Xiaomi', 'Honor', 'Huawei', 'Sennheiser', 'Skullcandy', 'Urbanista', 'Philips', 'AOC', 'ViewSonic', 'Havit', 'PreSonus', 'Intel', 'Kingston', 'LG', 'Microsoft', 'Dell', 'Lexar', 'Canon', 'PNY', 'Team', 'GSKILL', 'Cooler Master', 'Zotac', 'AeroCool', 'APEVIA', 'EVGA', 'INNO3D', 'Gamemax', 'PCTOP']) {
   assert.equal(expansion.find(x => x.brand === brand).added, 10, `${brand} should have 10 additional photos/models`);
 }
+// Sidebar totals are category-scoped: a single Razer laptop does not mean
+// the parent brand has only one product across the whole catalog.
+assert(all.filter(p => p.brand === 'Razer' && p.cat === 'laptop').length < counts.get('Razer'));
+assert(fs.readFileSync(path.join(root, 'bai.js'), 'utf8').includes('Số lượng trong danh mục này'),
+  'Category-scoped sidebar count needs a visible explanation');
 const pending = expansion.filter(x => x.added !== 10);
 console.log(`BRANDS: ${expansion.length - pending.length}/38 complete; ${pending.length} still need individually verified products (${pending.reduce((n, x) => n + 10 - x.added, 0)} remaining).`);

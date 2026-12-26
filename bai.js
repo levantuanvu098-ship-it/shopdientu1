@@ -2985,7 +2985,7 @@ Object.keys(cats).forEach(function(k){
   var shell=document.createElement('div');shell.className='v24-shell';
   shell.innerHTML=
    '<aside class="v24-side" aria-label="Bộ lọc">'+
-     '<div class="v24-fg"><h3>Thương hiệu</h3>'+brands.map(function(b){return '<label class="v24-opt"><input type="checkbox" data-b="'+esc(b)+'"><img class="v24-brand-logo" src="'+esc(brandLogo(b))+'" alt="" loading="lazy" decoding="async"><span class="v24-brand-name">'+esc(b)+'</span><em>'+bc[b]+'</em></label>'}).join('')+'</div>'+
+     '<div class="v24-fg"><h3>Thương hiệu</h3><small style="display:block;color:#64748b;margin:-5px 0 12px">Số lượng trong danh mục này, không phải tổng theo hãng.</small>'+brands.map(function(b){return '<label class="v24-opt"><input type="checkbox" data-b="'+esc(b)+'"><img class="v24-brand-logo" src="'+esc(brandLogo(b))+'" alt="" loading="lazy" decoding="async"><span class="v24-brand-name">'+esc(b)+'</span><em>'+bc[b]+'</em></label>'}).join('')+'</div>'+
      '<div class="v24-fg"><h3>Mức giá</h3>'+PR.map(function(r,i){return '<label class="v24-opt"><input type="radio" name="pr-'+k+'" data-p="'+i+'">'+r[0]+'</label>'}).join('')+'</div>'+
      '<div class="v24-fg"><h3>Ưu đãi</h3><label class="v24-opt"><input type="checkbox" data-sale>Đang giảm giá</label></div>'+
      '<button type="button" class="v24-clear">Xóa tất cả bộ lọc</button>'+
