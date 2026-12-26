@@ -9,7 +9,7 @@ const js = fs.readFileSync(path.join(root, 'bai.js'), 'utf8');
 
 test('responsive stylesheet loads after the legacy rules with a mobile viewport', () => {
   assert.match(html, /name="viewport" content="width=device-width, initial-scale=1/);
-  assert.match(html, /bai\.css\?v=11"[\s\S]*responsive\.css\?v=13"/);
+  assert.match(html, /bai\.css\?v=11"[\s\S]*responsive\.css\?v=14"/);
   assert.match(css, /html \{ overflow-x: clip; \}/);
   for (const width of [1100, 950, 768, 520, 360]) assert.match(css, new RegExp(`max-width: ${width}px`));
 });
@@ -74,4 +74,11 @@ test('home explore categories fit four phone tiles in one row', () => {
   assert.match(css, /#homeCats \.cc \{ display: flex; flex-direction: column; min-width: 0; min-height: 103px/);
   assert.match(css, /#homeCats \.cc h3 \{ margin: 0; font-size: clamp\(9px,2\.55vw,11px\)/);
   assert.match(css, /#homeCats \.ccx-n \{ font-size: clamp\(7px,2vw,9px\); white-space: nowrap/);
+});
+
+test('phone home skips the hero and video while header controls retain visible icons', () => {
+  assert.match(css, /@media \(max-width: 520px\) \{\n  #page-home > \.hero-grid \{ display: none; \}/);
+  assert.match(css, /#openL::before,#openCart::before \{ content: ''; display: block; width: 20px; height: 20px/);
+  assert.match(css, /#openCart::before \{\n    -webkit-mask: url/);
+  assert.match(css, /#openL::before \{\n    -webkit-mask: url/);
 });
