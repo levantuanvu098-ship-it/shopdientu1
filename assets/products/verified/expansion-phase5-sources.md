@@ -135,5 +135,5 @@ The storefront currently has no furniture category; gaming chairs are grouped in
 - TCMP05 USB Keyboard — https://oficinadosbits.com.br/pctop-m224
 - PGY-003 Gaming Chair Yellow — https://amazon.com.br/CADEIRA-GAMER-PCTOP-AMARELA-PGY-003/dp/B08TCJ7WKH
 
-## Provector — unresolved brand identity
-The catalog's former `Provector Viewsonic` projector photo was identified as ViewSonic and correctly relabeled. Search results for `Provector` refer to unrelated engineering or print businesses; as of this update `provector.co.uk` resolves to a domain-sale page, not evidence of consumer projectors. We cannot honestly add ten Provector-branded devices or reuse ViewSonic photos and call them Provector. The fixed 38-brand cohort keeps this entry pending until the brand identity can be resolved with the user.
+## Provector / ViewSonic — resolved by explicit user choice
+The catalog's former `Provector Viewsonic` projector photo was identified as ViewSonic and correctly relabeled. Search results for `Provector` refer to unrelated businesses; `provector.co.uk` returned a domain-sale page, not evidence of consumer projectors. The user explicitly chose to **replace Provector with ViewSonic** in the fixed 38-brand cohort. The ten already imported, individually verified ViewSonic devices and their source URLs are in [expansion-phase3-sources.md](expansion-phase3-sources.md). No projector has been falsely labeled Provector.
