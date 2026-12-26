@@ -461,3 +461,26 @@ html { overflow-x: clip; }
   #homeCats .ccx { margin-top: auto; padding-top: 4px; }
   #homeCats .ccx-n { font-size: clamp(7px,2vw,9px); white-space: nowrap; letter-spacing: -.03em; }
 }
+
+/* Phone header: omit the two oversized promo panels and use reliable vector icons. */
+@media (max-width: 520px) {
+  #page-home > .hero-grid { display: none; }
+  .header-inner { justify-content: space-between; }
+  .header-inner .logo { min-width: 0; gap: 7px; }
+  .header-inner .header-actions { margin-left: auto; flex-shrink: 0; gap: 6px; }
+  .header-inner .logo-icon { flex: 0 0 32px; font-size: 0; transform: none; }
+  .header-inner .logo-icon::before { content: ''; display: block; width: 21px; height: 21px; background: #fff;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13.5 2 4 13h7l-1 9 10-12h-7l.5-8Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13.5 2 4 13h7l-1 9 10-12h-7l.5-8Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+  #openCart,#openL { display: grid; place-items: center; position: relative; font-size: 0 !important; }
+  #openL::before,#openCart::before { content: ''; display: block; width: 20px; height: 20px; background: currentColor; }
+  #openL::before {
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-5.5 0-9 3.2-9 7v1h18v-1c0-3.8-3.5-7-9-7Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-5.5 0-9 3.2-9 7v1h18v-1c0-3.8-3.5-7-9-7Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  #openCart::before {
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 3h2l2.3 11.1A3 3 0 0 0 9.2 16H19v-2H9.2a1 1 0 0 1-1-.8L8 12h11a2 2 0 0 0 2-1.6L22.5 5H6L5.6 3H2Zm7 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm9 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 3h2l2.3 11.1A3 3 0 0 0 9.2 16H19v-2H9.2a1 1 0 0 1-1-.8L8 12h11a2 2 0 0 0 2-1.6L22.5 5H6L5.6 3H2Zm7 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm9 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  #openCart em { font-size: .65rem; }
+}
