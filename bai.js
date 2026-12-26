@@ -758,74 +758,10 @@ const variantImageAdjustments = {
   phone: ['', '&sat=-100&exp=-20', '&hue=210&sat=30'],
   audio: ['&sat=-80&exp=-12', '&sat=-45&exp=2', '&sat=-70&exp=22']
 };
-const getProductImage = (product, size = 300, view = 0, variant = 0) => {
-  const viewIndex = Math.max(0, Math.floor(Number(view) || 0)) % 5;
-  const variantIndex = Math.max(0, Math.floor(Number(variant) || 0));
-  const productIndex = Number.isInteger(product.id) ? product.id : stringToHash(product.name + product.brand);
-  if (product.localImage) return encodeURI(product.localImage);
-  if (product.brand === 'iPhone' && product.cat === 'phone') {
-    const imageIndex = product.brandProductIndex - localProductImages.iPhone.length;
-    if (imageIndex >= 0 && imageIndex < IPHONE_POOL.length) {
-      const photoIndex = (imageIndex + variantIndex * 5 + viewIndex) % IPHONE_POOL.length;
-      const photo = IPHONE_POOL[photoIndex];
-      const src = `https://images.unsplash.com/photo-${photo}?auto=format&fit=crop&w=${size}&h=${size}&q=85`;
-      imgFb[src] = [product, size, variantIndex * 5 + viewIndex];
-      return src;
-    }
-    return svgProductImage(product, size, product.brandProductIndex + variantIndex * 5 + viewIndex);
-  }
-  const localImages = localProductImages[product.brand];
-  const brandSupportsCategory = (
-    (product.brand === 'iPhone' && product.cat === 'phone') ||
-    ((product.brand === 'Samsung' || product.brand === 'Vivo' || product.brand === 'Nokia') && product.cat === 'phone') ||
-    (!['iPhone', 'Samsung', 'Vivo', 'Nokia'].includes(product.brand))
-  );
-  if (brandSupportsCategory && localImages && localImages.length) {
-    const name = product.name.toLowerCase();
-    let selected = (brandOffset(product.brand) + (product.brandProductIndex || 0)) % localImages.length;
-    if (product.brand === 'iPhone') {
-      selected = productIndex % localImages.length;
-    }
-    if (product.brand === 'Vivo') {
-      if (/x300/.test(name)) selected = name.includes('ultra') ? 2 : (name.includes('1') ? 1 : 0);
-      else if (/x200/.test(name)) selected = name.includes('mini') ? 4 : 3;
-      else if (/v30/.test(name) || /30 pro/.test(name)) selected = 5;
-      else if (/v50/.test(name)) selected = 6;
-      else if (/v40/.test(name)) selected = name.includes('e') ? 8 : 7;
-      else if (/v80/.test(name)) selected = 9;
-      else if (/x90/.test(name)) selected = name.includes('pro') ? 11 : 10;
-      else if (/y36/.test(name)) selected = 12;
-      else if (/y21/.test(name)) selected = 13;
-      else if (/y16/.test(name)) selected = 14;
-      else if (/y18/.test(name)) selected = 15;
-      else if (/y30/.test(name)) selected = 16;
-    }
-    if (product.brand === 'Nokia') {
-      if (/n73/.test(name)) selected = name.includes('2026') ? 1 : 2;
-      else if (/edge/.test(name)) selected = 3;
-      else if (/beam/.test(name)) selected = 4;
-      else if (/dragon/.test(name)) selected = 5;
-      else if (/mini/.test(name)) selected = 6;
-      else if (/king/.test(name)) selected = 7;
-      else if (/morph/.test(name)) selected = 8;
-      else if (/odyssey/.test(name)) selected = 9;
-      else if (/royal/.test(name)) selected = 10;
-      else if (/wind/.test(name)) selected = 11;
-      else if (/star/.test(name)) selected = 12;
-      else if (/zenjutsu/.test(name)) selected = name.includes('ultimate') ? 14 : 13;
-      else if (/k70/.test(name)) selected = 15;
-      else if (/g10/.test(name) || /g42/.test(name)) selected = 0;
-    }
-    const src = encodeURI(localImages[selected]);
-    return src;
-  }
-  const photos = EXPANDED_UNS[product.cat] || UNS[product.cat] || UNS.phone;
-  const photo = photos[(brandOffset(product.brand) + (product.brandProductIndex || 0) + variantIndex * 5 + viewIndex) % photos.length];
-  const adjustment = (variantImageAdjustments[product.cat] || [])[variantIndex] || '';
-  const src = (typeof photo === 'string' && photo.indexOf('assets/') === 0) ? photo : `https://images.unsplash.com/photo-${photo}?auto=format&fit=crop&w=${size}&h=${size}&q=85${adjustment}`;
-  imgFb[src] = [product, size, variantIndex * 5 + viewIndex];
-  return src;
-};
+// Mọi sản phẩm trong catalog phải có ảnh cục bộ gắn trực tiếp với tên/model.
+// Không dùng Unsplash chung theo danh mục/brand: ảnh đó không xác nhận được model.
+const getProductImage = product => product && product.localImage
+  ? encodeURI(product.localImage) : 'assets/brands/other.svg';
 document.addEventListener('error', e => {
   const i = e.target;
   if (i.tagName === 'IMG' && imgFb[i.src]) { const [p, sz, v] = imgFb[i.src]; delete imgFb[i.src]; e.stopPropagation(); i.src = svgProductImage(p, sz, v); }
@@ -878,54 +814,20 @@ function generateBadge() {
 const products = [];
 let productId = 0;
 
-Object.keys(BRAND_DEFS).forEach(brand => {
-  const def = BRAND_DEFS[brand]; 
-  const total = 30; 
-  for (let i = 0; i < total; i++) {
-    const cat = def.cats[i % def.cats.length];
-    const name = generateProductName(brand, cat, i);
-    const price = generatePrice(cat);
-    const badge = generateBadge();
-    const localImage = brand === 'iPhone' ? localProductImages.iPhone[i] || null : null;
-    products.push({
-      id: productId++, 
-      cat, 
-      brand, 
-      brandProductIndex: i,
-      name, 
-      price,
-      img: brand.slice(0, 3) + ' ' + (i + 1), 
-      localImage,
-      badge,
-      best: rnd() > 0.7 ? 1 : 0, 
-      hot: rnd() > 0.6 ? 1 : 0,
-      priceVal: +price.replace(/\D/g, '')
-    });
-  }
+// Chỉ hiển thị sản phẩm có tên mẫu và ảnh đối chiếu được trong dữ liệu tuyển chọn.
+// Bỏ 1.395 thẻ sinh tự động: tên ghép "Điện thoại Pro Max..." không phải model thật,
+// và ảnh stock dùng chung dễ trộn iPhone/Samsung vào Realme/OnePlus.
+REAL_PRODUCTS.forEach((r, i) => {
+  products.push({ id: i, cat: r.cat, brand: r.brand, brandProductIndex: i,
+    name: r.name, priceVal: r.price, price: r.price.toLocaleString('vi-VN') + 'đ',
+    img: r.name, localImage: r.img, badge: 'Mới', best: i % 3 === 0 ? 1 : 0,
+    hot: i % 2 === 0 ? 1 : 0 });
+  if (!BRAND_DEFS[r.brand]) BRAND_DEFS[r.brand] = { cats: [r.cat], base: [r.brand] };
+  else if (!BRAND_DEFS[r.brand].cats.includes(r.cat)) BRAND_DEFS[r.brand].cats.push(r.cat);
 });
+productId = products.length;
 
-// ===== Thay sản phẩm bằng ảnh thật, đúng tên (dữ liệu: real-products.js) =====
-(() => {
-  const key = p => p.brand + '|' + p.cat, used = new Set();
-  REAL_PRODUCTS.forEach(r => {
-    let p = products.find(x => x.brand === r.brand && x.cat === r.cat && !used.has(x));
-    if (!p) { p = { id: productId++, cat: r.cat, brand: r.brand, brandProductIndex: 0, img: r.name, badge: 'Mới', best: 0, hot: 0 }; products.push(p); }
-    Object.assign(p, { name: r.name, localImage: r.img, priceVal: r.price, price: r.price.toLocaleString('vi-VN') + 'đ' });
-    used.add(p);
-    if (!BRAND_DEFS[r.brand]) BRAND_DEFS[r.brand] = { cats: [r.cat], base: [r.brand] };
-    else if (!BRAND_DEFS[r.brand].cats.includes(r.cat)) BRAND_DEFS[r.brand].cats.push(r.cat);
-  });
-  const covered = new Set([...used].map(key));
-  const rest = products.filter(p => !used.has(p) && !(ONLY_REAL && covered.has(key(p))));
-  // Sản phẩm ảnh thật đứng đầu, xen kẽ các danh mục
-  const groups = {}; used.forEach(p => (groups[p.cat] = groups[p.cat] || []).push(p));
-  const mixed = []; for (let i = 0; mixed.length < used.size; i++) Object.values(groups).forEach(g => g[i] && mixed.push(g[i]));
-  mixed.forEach((p, i) => { p.best = i % 3 === 0 ? 1 : 0; p.hot = i % 2 === 0 ? 1 : 0; });
-  products.splice(0, products.length, ...mixed, ...rest);
-  products.forEach((p, i) => { p.id = i; });   // code dùng products[id] nên id phải khớp vị trí
-})();
-
-// ===== Thêm 225 sản phẩm thật từ ảnh Pinterest (dữ liệu: pinterest-products.js) =====
+// ===== Nối sản phẩm Pinterest còn hợp lệ (dữ liệu: pinterest-products.js) =====
 (() => {
   if (typeof PINTEREST_PRODUCTS === 'undefined' || !PINTEREST_PRODUCTS.length) return;
   const pint = PINTEREST_PRODUCTS.map(r => {
@@ -1001,9 +903,9 @@ let toastT; function toast(m) { const t = document.getElementById('toast'); t.te
 let cart = [], fromCart = false, coupon = null;
 const SPON = p => p.id % 29 === 3;
 const wish = new Set(), cmp = [];
-let _st = {}; try { _st = JSON.parse(localStorage.getItem('tm_state_v2') || '{}'); } catch (e) {}
+let _st = {}; try { _st = JSON.parse(localStorage.getItem('tm_state_v3') || '{}'); } catch (e) {}
 (_st.wish || []).forEach(i => wish.add(i)); cart = _st.cart || []; coupon = _st.coupon || null;
-const saveState = () => { try { localStorage.setItem('tm_state_v2', JSON.stringify({ wish: [...wish], cart, coupon })); } catch (e) {} };
+const saveState = () => { try { localStorage.setItem('tm_state_v3', JSON.stringify({ wish: [...wish], cart, coupon })); } catch (e) {} };
 const COUPONS = { TECH50: { t: 'f', v: 50000 }, GIAM10: { t: 'p', v: 10 }, TECHMART: { t: 'p', v: 5 } };
 const discAmt = t => !coupon ? 0 : coupon.t === 'f' ? Math.min(coupon.v, t) : Math.round(t * coupon.v / 100);
 function applyCoupon() {
@@ -1068,7 +970,7 @@ const toTop = document.getElementById('toTop');
 window.addEventListener('scroll', () => toTop.classList.toggle('show', scrollY > 600));
 toTop.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
 document.getElementById('brandMarquee').innerHTML = (() => {
-  const it = Object.keys(BRAND_DEFS).map(b => `<span class="mq-i" data-brand="${b}"><img src="${brandLogo(b)}" alt="" onerror="this.style.display='none'">${b}</span>`).join('');
+  const it = Object.keys(BRAND_DEFS).filter(b => products.some(p => p.brand === b)).map(b => `<span class="mq-i" data-brand="${b}"><img src="${brandLogo(b)}" alt="" onerror="this.style.display='none'">${b}</span>`).join('');
   return it + it;
 })();
 
@@ -1145,7 +1047,7 @@ applyFilterAndRender(true);
 // ============================================================
 // 4. TRANG THƯƠNG HIỆU (LOGO THẬT)
 // ============================================================
-const allBrands = Object.keys(BRAND_DEFS);
+const allBrands = Object.keys(BRAND_DEFS).filter(b => products.some(p => p.brand === b));
 document.getElementById('brandList').innerHTML = allBrands.map(b => {
   const logoUrl = brandLogo(b);
   return `<div class="cc" data-brand="${b}" style="text-align:center">
@@ -2130,7 +2032,7 @@ const HEAD = {
 };
 const SL = [
   ['Mua sắm công nghệ<br>trọn niềm tin', 'Đăng nhập để theo dõi đơn hàng, tích điểm và nhận ưu đãi dành riêng cho bạn.'],
-  ['Hàng chính hãng<br>giá tốt mỗi ngày', 'Hơn 2.000 sản phẩm từ 70+ thương hiệu. Bảo hành chính hãng và đổi trả trong 30 ngày.'],
+  ['Hàng chính hãng<br>giá tốt mỗi ngày', 'Hơn 300 sản phẩm từ 50+ thương hiệu. Bảo hành chính hãng và đổi trả trong 30 ngày.'],
   ['Giao nhanh trong ngày<br>trả góp 0%', 'Giao hàng linh hoạt nội thành. Hỗ trợ trả góp với thủ tục đơn giản.']
 ];
 let slI = 0, slT; const hero = document.querySelector('.au-hero');
@@ -2378,7 +2280,16 @@ const pct=p=>p.badge&&p.badge[0]==='-'?parseInt(p.badge.slice(1)):0;
 
 /* ---------- 1. Trang khuyến mãi: chỉ hiện sản phẩm đang giảm giá ---------- */
 const pg=Q('#page-promotions .product-grid');
-if(pg)pg.innerHTML=products.filter(p=>pct(p)).sort((a,b)=>pct(b)-pct(a)).slice(0,60).map(card).join('');
+if (pg) {
+  const deals = products.filter(p => pct(p)).sort((a,b) => pct(b)-pct(a));
+  pg.innerHTML = (deals.length ? deals : products.filter(p => p.best || p.hot)).slice(0,60).map(card).join('');
+  if (!deals.length) {
+    const hero = Q('#page-promotions .promo-hero');
+    hero.querySelector('h1').textContent = 'Sản phẩm nổi bật';
+    hero.querySelector('p').textContent = 'Mẫu có ảnh thật và tên sản phẩm được đối chiếu; giá minh họa.';
+    hero.querySelector('.countdown').parentElement.style.display = 'none';
+  }
+}
 
 /* ---------- 2. Trang tìm kiếm đầy đủ (bỏ dấu tiếng Việt, lọc, sắp xếp) ---------- */
 const sp=document.createElement('div');sp.className='page-view';sp.id='page-search';
@@ -2600,8 +2511,10 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const fsec=Q('section.flash');
 if(fsec){
   const day=Math.floor(Date.now()/864e5),dl=products.filter(p=>pct(p)>=20),d=dl[day%dl.length];
+  if (d) {
   const old=Math.round(d.priceVal/(1-pct(d)/100)/1000)*1000;
   fsec.insertAdjacentHTML('beforebegin',`<section class="dod rv-in"><img src="${getProductImage(d,400)}" alt="${esc(d.name)}"><div><span class="dod-t">🌟 DEAL TRONG NGÀY</span><h3>${esc(d.name)}</h3><div class="dod-p">${d.price}<s>${vnd(old)}</s><span class="tag">${d.badge}</span></div><div class="dod-cd">Kết thúc sau <b id="dodH">00</b>:<b id="dodM">00</b>:<b id="dodS">00</b></div><div class="fl-bar"><i style="width:${60+d.id%35}%"></i><span>Đã bán ${pMeta(d).s}</span></div><div class="qv-btns"><button class="btn s" onclick="startCheckout(${d.id},event)">Mua ngay</button><button class="btn o" onclick="addToCart(${d.id},event)">🛒 Thêm vào giỏ</button><button class="btn o" data-product="${d.id}">Chi tiết</button></div></div></section>`);
+  } // Chỉ hiển thị deal khi có dữ liệu giảm giá thực.
   const NEED=[['🎮','Gaming','gaming'],['🎨','Sáng tạo nội dung','creator'],['📡','Không dây','wireless'],['🖥️','Màn hình 4K','4k'],['✨','Màn hình OLED','oled'],['🔇','Chống ồn ANC','anc']];
   const BUD=[['Dưới 5 triệu','0-5'],['5 – 15 triệu','5-15'],['15 – 30 triệu','15-30'],['Trên 30 triệu','30-999']];
   fsec.insertAdjacentHTML('beforebegin',`<section class="needS"><h2 class="h2">🎯 Mua sắm theo nhu cầu</h2><div class="need">${NEED.map(n=>`<button data-q="${n[2]}"><i>${n[0]}</i>${n[1]}</button>`).join('')}</div><div class="bud"><b>💰 Hoặc theo ngân sách:</b>${BUD.map(b=>`<button data-b="${b[1]}">${b[0]}</button>`).join('')}</div></section>`);
@@ -2655,7 +2568,7 @@ $('page-product').addEventListener('submit',e=>{
 });
 
 /* ---------- 4. Giỏ hàng: lưu để mua sau + thang quà tặng ---------- */
-let later=lsGet('tm_later',[]);
+let later=lsGet('tm_later_v2',[]);
 const RW=[[500000,'🚚 Freeship'],[5000000,'🎁 Tặng chuột không dây'],[15000000,'🎁 Tặng balo cao cấp']];
 const _uc4=updateCart;
 updateCart=function(){
@@ -2668,8 +2581,8 @@ updateCart=function(){
 };
 $('cartItems').addEventListener('click',e=>{
   const l=e.target.closest('[data-cl]'),b=e.target.closest('[data-lb]');
-  if(l){const id=+l.dataset.cl,variant=Number(l.dataset.cv)||0;cart=cart.filter(c=>c.id!==id||(Number(c.variantIndex)||0)!==variant);later=[id,...later.filter(x=>x!==id)];lsSet('tm_later',later);updateCart();toast('🕒 Đã lưu để mua sau')}
-  if(b){const id=+b.dataset.lb;later=later.filter(x=>x!==id);lsSet('tm_later',later);addToCart(id)}
+  if(l){const id=+l.dataset.cl,variant=Number(l.dataset.cv)||0;cart=cart.filter(c=>c.id!==id||(Number(c.variantIndex)||0)!==variant);later=[id,...later.filter(x=>x!==id)];lsSet('tm_later_v2',later);updateCart();toast('🕒 Đã lưu để mua sau')}
+  if(b){const id=+b.dataset.lb;later=later.filter(x=>x!==id);lsSet('tm_later_v2',later);addToCart(id)}
 });
 updateCart();
 
@@ -2941,7 +2854,7 @@ c.setAttribute('x1',x);c.setAttribute('x2',x);c.setAttribute('opacity',1);o.setA
 w.addEventListener('pointerleave',function(){['#c2x','#c2o'].forEach(function(q){var e=$(q);e&&e.setAttribute('opacity',0)});$('#c2t').style.opacity=0});
 document.querySelectorAll('.c2-tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.c2-tabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');draw(+b.dataset.n)}});
 /* 2. Theo dõi giá (kiểu Amazon / CamelCamelCamel) */
-var K='tm_alerts',al={};try{al=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}var bt=$('#c2al');
+var K='tm_alerts_v2',al={};try{al=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}var bt=$('#c2al');
 function sync(){bt.classList.toggle('on',!!al[id]);bt.textContent=al[id]?'✅ Đang theo dõi ≤ '+V(al[id]):'🔔 Báo khi giảm giá'}sync();
 bt.onclick=function(){if(al[id])delete al[id];else{al[id]=Math.round(p.priceVal*.95/1e3)*1e3;toast('🔔 Sẽ báo khi giá ≤ '+V(al[id]))}try{localStorage.setItem(K,JSON.stringify(al))}catch(e){}sync()};
 $('#c2sh').onclick=function(){var t=p.name+' – '+p.price+' (TechMart)';navigator.clipboard?navigator.clipboard.writeText(t).then(function(){toast('📋 Đã sao chép thông tin')}):toast(t)}}
