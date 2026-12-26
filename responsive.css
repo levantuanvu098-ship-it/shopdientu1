@@ -447,3 +447,17 @@ html { overflow-x: clip; }
   #page-brands > .back-btn { display: inline-flex; min-height: 32px; margin: 5px 0 8px;
     padding: 5px 10px; font-size: .72rem; align-items: center; }
 }
+
+/* Explore categories: all four home categories in one horizontal row on phones. */
+@media (max-width: 520px) {
+  #homeCats { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px; align-items: stretch; }
+  #homeCats .cc { display: flex; flex-direction: column; min-width: 0; min-height: 103px;
+    padding: 6px !important; border-radius: 10px !important; }
+  #homeCats .cc-i { width: 29px; height: 29px; flex: 0 0 29px; margin: 0 0 5px; }
+  #homeCats .cat-logo { width: 29px; height: 29px; font-size: .85rem; }
+  #homeCats .cc h3 { margin: 0; font-size: clamp(9px,2.55vw,11px); line-height: 1.2;
+    overflow-wrap: anywhere; text-wrap: wrap; }
+  #homeCats .cc p { display: none; }
+  #homeCats .ccx { margin-top: auto; padding-top: 4px; }
+  #homeCats .ccx-n { font-size: clamp(7px,2vw,9px); white-space: nowrap; letter-spacing: -.03em; }
+}

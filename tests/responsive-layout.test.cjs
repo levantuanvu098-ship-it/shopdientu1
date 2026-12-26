@@ -9,7 +9,7 @@ const js = fs.readFileSync(path.join(root, 'bai.js'), 'utf8');
 
 test('responsive stylesheet loads after the legacy rules with a mobile viewport', () => {
   assert.match(html, /name="viewport" content="width=device-width, initial-scale=1/);
-  assert.match(html, /bai\.css\?v=11"[\s\S]*responsive\.css\?v=12"/);
+  assert.match(html, /bai\.css\?v=11"[\s\S]*responsive\.css\?v=13"/);
   assert.match(css, /html \{ overflow-x: clip; \}/);
   for (const width of [1100, 950, 768, 520, 360]) assert.match(css, new RegExp(`max-width: ${width}px`));
 });
@@ -67,4 +67,11 @@ test('phone category toolbar and brand directory use dedicated compact layouts',
   assert.match(css, /#brandList \{\n    grid-template-columns: repeat\(5,minmax\(0,1fr\)\) !important/);
   assert.match(css, /#brandList \.cc \.img-fallback \{ width: clamp\(26px,8vw,34px\)/);
   assert.match(js, /brandInitial=i\.closest\('#brandList'\)/);
+});
+
+test('home explore categories fit four phone tiles in one row', () => {
+  assert.match(css, /@media \(max-width: 520px\) \{\n  #homeCats \{ grid-template-columns: repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(css, /#homeCats \.cc \{ display: flex; flex-direction: column; min-width: 0; min-height: 103px/);
+  assert.match(css, /#homeCats \.cc h3 \{ margin: 0; font-size: clamp\(9px,2\.55vw,11px\)/);
+  assert.match(css, /#homeCats \.ccx-n \{ font-size: clamp\(7px,2vw,9px\); white-space: nowrap/);
 });
