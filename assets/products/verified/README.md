@@ -98,3 +98,5 @@ The following source listings identify the individual JBL models and colours dep
 ## Expansion batch: PNY, TeamGroup, G.SKILL, Cooler Master, Zotac, AeroCool, APEVIA, EVGA, INNO3D, Gamemax and PCTOP
 
 110 model-matched product/photo pairs are documented in [expansion-phase5-sources.md](expansion-phase5-sources.md). The TeamGroup products use the catalog's preexisting `Team` parent-brand label. Prices are illustrative.
+
+The original Provector-labeled projector was ViewSonic; after an explicit user decision, ViewSonic replaces Provector in the fixed expansion cohort. See [expansion-phase5-sources.md](expansion-phase5-sources.md).
