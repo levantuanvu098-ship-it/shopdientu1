@@ -1,0 +1,114 @@
+html { overflow-x: clip; }
+/* Final responsive layer. Loaded after bai.css so older desktop rules cannot undo breakpoints. */
+:where(.hero-grid,.checkout-grid,.ship-layout,.shipS,.pd,.detail-layout,.product-detail,.v24-shell,.ft-grid,.neo-in) > * { min-width: 0; }
+:where(.product-grid,.cards,.qcats,.neo-specs,.ship-layout,.checkout-grid) > * { min-width: 0; }
+:where(.page-view,.checkout-section,.ship-panel,.v24-res,.v24-tb,.all-products-header) { min-width: 0; }
+:where(img,video,iframe,svg) { max-width: 100%; }
+/* Inactive sticky purchase bars must not cover mobile content. */
+.lux-stick:not(.on),#v24Buy:not(.show),#stk:not(.show) { visibility: hidden; pointer-events: none; }
+
+/* Small laptops / landscape tablets: avoid a compressed header and checkout. */
+@media (max-width: 1100px) {
+  .container { width: calc(100% - 32px); max-width: 1200px; padding-inline: 0; }
+  .ft-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+  .product-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .main-nav > .container { overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; }
+  .main-nav .nav-links { flex: 0 0 auto; width: max-content; overflow: visible; }
+}
+@media (max-width: 950px) {
+  .header-inner { height: auto; min-height: 0; flex-wrap: wrap; gap: 10px 14px; padding-block: 10px; }
+  .header-inner .logo { flex: 0 1 auto; }
+  .header-inner .header-actions { margin-left: auto; flex: 0 0 auto; }
+  .header-inner .search-wrapper { order: 3; flex: 1 0 100%; min-width: 0; max-width: none; }
+  .search-wrapper .search-bar { width: 100%; }
+  .search-wrapper .search-bar input { flex: 1 1 auto; min-width: 0; }
+  .search-wrapper .search-bar button:not(#micB) { flex: 0 0 auto; }
+  .hero-grid { grid-template-columns: minmax(0,1fr); }
+  .hero-video-card { width: 100%; min-width: 0; }
+  .hero-video-frame { aspect-ratio: 16 / 9; max-height: 420px; flex: none; }
+  .hero-video-frame video { object-fit: contain; }
+  .checkout-grid,#page-checkout .checkout-grid { grid-template-columns: minmax(0,1fr); }
+  .checkout-right .checkout-section { position: static !important; }
+  .shipS,.ship-layout { grid-template-columns: minmax(0,1fr); }
+  .shipS-visual { max-width: 620px; width: 100%; margin-inline: auto; }
+  #wheelBtn { display: none !important; }
+}
+
+/* Phones and portrait tablets: two-column cards, reachable navigation and thumb targets. */
+@media (max-width: 768px) {
+  .container { width: calc(100% - 28px); max-width: none; padding-inline: 0; }
+  .main-header { margin: 0; }
+  .main-nav > .container { max-width: none; width: 100%; padding-inline: 14px; }
+  #mbNav { display: flex; padding-bottom: max(8px,env(safe-area-inset-bottom)); }
+  #mbNav a { min-width: 0; flex: 1 1 0; min-height: 48px; touch-action: manipulation; }
+  body { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
+  body:has(#page-product.active) { padding-bottom: calc(175px + env(safe-area-inset-bottom)); }
+  #v24Buy.show { left: 12px; right: 12px; bottom: calc(80px + env(safe-area-inset-bottom)); width: auto; max-width: none; padding: 8px 10px; border: 1px solid var(--line); border-radius: 14px; }
+  #v24Buy .v24-bn b { display: none; }
+  #v24Buy .v24-bn span { white-space: nowrap; }
+  .product-grid,.v24-res .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .filter-bar,.cat-chips { max-width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-inline: contain; }
+  .filter-bar { flex-wrap: nowrap; justify-content: flex-start; width: 100%; scrollbar-width: thin; }
+  .filter-btn { flex: 0 0 auto; white-space: nowrap; min-height: 40px; }
+  .news form { width: 100%; min-width: 0; display: flex; flex-wrap: wrap; }
+  .news input { flex: 1 1 185px; min-width: 0; max-width: 100%; }
+  .news button { flex: 0 0 auto; min-height: 42px; }
+  .ship-search-row input { flex: 1 1 220px; min-width: 0; }
+  .ship-map iframe { height: clamp(230px,48vw,330px); }
+  #page-track .ship-header .page-title { color: #fff !important; }
+  .cmp-modal { max-width: calc(100vw - 24px); overflow-x: auto; }
+  .checkout-section { padding: clamp(16px,4vw,28px); }
+  #page-product .pd { grid-template-columns: minmax(0,1fr); }
+  #page-product .pg { grid-template-columns: minmax(0,1fr); }
+  #page-product .pg > * { min-width: 0; max-width: 100%; }
+  #page-product .qa-f input { min-width: 0; }
+  #page-product .qa-f button { flex: 0 0 auto; padding-inline: 12px; }
+}
+@media (max-width: 520px) {
+  .container { width: calc(100% - 24px); }
+  .header-inner { column-gap: 8px; }
+  #tbMsg { display: none; }
+  .top-bar .top-links { width: 100%; justify-content: space-between; }
+  .header-actions .pk-btn,.header-actions #openWish { display: none; }
+  .header-inner .header-actions { gap: 5px; }
+  .header-actions .cart-btn,#openL { min-width: 42px; width: 42px; height: 42px; padding: 0; }
+  #openL { font-size: 0; }
+  #openL::before { content: '👤'; font-size: 1.12rem; }
+  #openL:first-letter { font-size: 0; }
+  .search-bar { gap: 5px; }
+  .search-bar input { font-size: 16px; }
+  .search-bar kbd,#micB { display: none; }
+  .search-bar button:not(#micB) { padding: 9px 13px; }
+  .top-bar .container { gap: 6px; }
+  .top-links a { white-space: nowrap; }
+  .page-view > .back-btn { display: table; margin-bottom: 14px; }
+  .hero-main { padding: 23px 18px !important; }
+  .hero-main h1 { font-size: clamp(1.7rem,7vw,2.25rem); }
+  .hero-video-frame { aspect-ratio: 16 / 10; }
+  #wheelBtn { display: none !important; }
+  .product-grid,.v24-res .product-grid { gap: 10px; }
+  .product-card .product-image { padding: 8px; }
+  #qcats,#homeCats,#allCats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ft-grid { grid-template-columns: minmax(0,1fr); }
+  .shipS { padding: 24px 18px; }
+  .shipS-visual { gap: 10px; }
+  .ship-search-row button { flex: 1 1 auto; }
+  .lux-stick.on span { display: none; }
+  .lux-stick.on button { flex: 1 1 0; min-width: 0; padding: 10px; }
+  .neo-in { min-width: 0; }
+  .neo-title { overflow-wrap: anywhere; }
+  .neo-stage { min-width: 0; }
+  .neo-float img { max-width: 100%; height: min(230px,65vw); }
+  .neo-chip { max-width: 48%; overflow-wrap: anywhere; }
+  .neo-specs { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 360px) {
+  #tbMsg { font-size: .68rem; }
+  .top-links select { max-width: 80px; }
+  .nav-all { font-size: .72rem; }
+  .product-grid,.v24-res .product-grid { grid-template-columns: minmax(0,1fr) !important; }
+  .neo-specs { grid-template-columns: minmax(0,1fr); }
+  .hero-stats { flex-wrap: wrap; }
+  .shipS-visual { grid-template-columns: minmax(0,1fr); }
+  #mbNav small { font-size: .56rem; }
+}

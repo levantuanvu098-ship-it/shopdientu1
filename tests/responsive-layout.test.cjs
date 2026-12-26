@@ -1,0 +1,28 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const css = fs.readFileSync(path.join(root, 'responsive.css'), 'utf8');
+const js = fs.readFileSync(path.join(root, 'bai.js'), 'utf8');
+
+test('responsive stylesheet loads after the legacy rules with a mobile viewport', () => {
+  assert.match(html, /name="viewport" content="width=device-width, initial-scale=1/);
+  assert.match(html, /bai\.css\?v=11"[\s\S]*responsive\.css\?v=6"/);
+  assert.match(css, /html \{ overflow-x: clip; \}/);
+  for (const width of [1100, 950, 768, 520, 360]) assert.match(css, new RegExp(`max-width: ${width}px`));
+});
+
+test('small screens keep search, browsing, checkout and purchase controls usable', () => {
+  assert.match(css, /\.header-inner \.search-wrapper \{ order: 3; flex: 1 0 100%/);
+  assert.match(css, /\.main-nav > \.container \{ overflow-x: auto/);
+  assert.match(css, /#mbNav \{ display: flex/);
+  assert.match(css, /\.checkout-grid,#page-checkout \.checkout-grid \{ grid-template-columns: minmax\(0,1fr\)/);
+  assert.match(css, /\.product-grid,\.v24-res \.product-grid \{ grid-template-columns: minmax\(0,1fr\) !important/);
+  assert.match(css, /\.lux-stick:not\(\.on\),#v24Buy:not\(\.show\),#stk:not\(\.show\) \{ visibility: hidden/);
+  assert.match(css, /#page-track \.ship-header \.page-title \{ color: #fff !important/);
+  assert.doesNotMatch(js, /BẮT BUỘC ĐĂNG NHẬP: chưa đăng nhập thì bấm vào bất cứ đâu/);
+  assert.doesNotMatch(js, /window\.addEventListener\('load', \(\) => \{ if \(!isLoggedIn\) ov\.classList\.add\('active'\)/);
+  assert.match(js, /typeof TI !== 'undefined' && TI\[p\.cat\]/);
+});
