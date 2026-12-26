@@ -372,3 +372,35 @@ html { overflow-x: clip; }
   .shipS { margin-block: 16px; padding: 12px; gap: 8px; }
   .shipS-visual span { min-height: 50px; padding: 6px; }
 }
+
+/* Four product tiles per row on phones (including category/search results).
+   The full tile remains a link to its readable product detail page. */
+@media (max-width: 520px) {
+  .product-grid,.v24-res .product-grid {
+    grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+    gap: 5px !important;
+  }
+  .product-grid .product-card { min-width: 0; padding: 3px; border-radius: 9px !important; }
+  .product-grid .product-image { height: clamp(56px,17vw,80px); max-height: 80px; margin: 0 !important; padding: 1px; border-radius: 6px; }
+  .product-grid .product-image img { width: 100%; height: 100%; object-fit: contain !important; }
+  .product-grid .product-card .product-info { min-width: 0; padding: 3px 1px 1px; }
+  .product-grid .product-card .product-brand { min-height: 12px; max-height: 12px; gap: 1px; font-size: 8px; letter-spacing: 0; white-space: nowrap; }
+  .product-grid .product-card .product-brand img { width: 11px !important; height: 11px !important; flex: 0 0 11px; }
+  .product-grid .product-card .product-title { min-height: 2.5em; max-height: 2.5em; margin: 3px 0; font-size: 9px; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+  .product-grid .product-card .p-meta { font-size: 8px; margin: 2px 0; }
+  .product-grid .product-card .product-price { margin: 3px 0; font-size: clamp(8px,2.25vw,10px); line-height: 1.25; letter-spacing: -.04em; white-space: nowrap; }
+  .product-grid .product-card .p-actions { display: grid; grid-template-columns: minmax(0,1fr) 22px; gap: 2px; margin-top: auto; }
+  .product-grid .product-card .p-actions button { min-width: 0; min-height: 28px; padding: 2px 0 !important; border-radius: 6px; font-size: 9px; line-height: 1.1; }
+  .product-grid .product-card .p-actions .cart-add { width: 22px; font-size: 9px; border-width: 1px; }
+  .product-grid .product-card .product-badge { top: 2px; left: 2px; padding: 2px 3px; font-size: 8px; }
+  .product-grid .product-image .wishlist-btn,.product-grid .product-image .cmp-btn { width: 25px; height: 25px; min-width: 25px; min-height: 25px; right: 2px; font-size: .75rem; }
+  .product-grid .product-image .wishlist-btn { top: 2px; }
+  .product-grid .product-image .cmp-btn { top: 29px; }
+  .product-grid .product-image .qv-btn { display: none; }
+}
+@media (max-width: 520px) {
+  /* One legible purchase CTA; the separate cart control sits on the thumbnail. */
+  .product-grid .product-card .p-actions { display: block; }
+  .product-grid .product-card .p-actions .add-cart { width: 100%; min-height: 29px; white-space: nowrap; font-size: 9px; }
+  .product-grid .product-card .p-actions .cart-add { position: absolute; top: 34px; left: 5px; z-index: 4; width: 25px; height: 25px; min-height: 25px; background: var(--card); box-shadow: 0 2px 5px rgba(0,0,0,.12); }
+}
