@@ -417,12 +417,12 @@ const wrapName = (s, n = 20) => {
 
 function productKind(p) {
   const n = p.name.toLowerCase();
-  if (/airpods|buds|earbuds|tour pro|wf-1000|linkbuds|enco|liberty|freebuds|ear \(|nothing ear/.test(n)) return 'earbuds';
+  if (/airpods|buds|earbuds|powerbeats|beats flex|ie 200|ie 600|tat2206|tat3508|tour pro|wf-1000|linkbuds|enco|liberty|freebuds|ear \(|nothing ear/.test(n)) return 'earbuds';
   if (/ipad|matepad|\btab\b|pinetab|surface pro|surface go/.test(n)) return 'tablet';
   if (p.cat === 'audio') {
     if (/blackwidow|ornata|k70|huntsman|k2 |q1 |k8 |q6|apex|alloy|5075|3084|3068|k380|g915|mod007|acr pro|alice|keychron|v1$|c3$/.test(n)) return 'keyboard';
     if (/mx master|g502|deathadder|basilisk|viper|cobra|rival|aerox|pulsefire|haste/.test(n)) return 'mouse';
-    if (/srs|ult field|charge|flip|xtreme|boombox|clip 5|partybox|go 4|soundlink|stanmore|acton|emberton|z906|home speaker|nest|minor iv|willen/.test(n)) return 'speaker';
+    if (/srs|ult field|charge|flip|xtreme|boombox|clip 5|beats pill|urbanista malibu|tab5305|partybox|go 4|soundlink|stanmore|acton|emberton|z906|home speaker|nest|minor iv|willen/.test(n)) return 'speaker';
     return 'headphones';
   }
   if (p.cat === 'component') {
