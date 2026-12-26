@@ -5262,3 +5262,8 @@ body::before,
   object-fit: contain !important;
   background: #fff !important;
 }
+
+/* Ẩn dải chọn ảnh khi sản phẩm chỉ có một ảnh đã kiểm chứng. */
+#page-product .ths.single{display:none!important}
+#page-product .ths:not(.single){grid-template-columns:repeat(auto-fit,minmax(68px,100px));justify-content:start}
+#pkLb2.single .n,#pkLb2.single .d{display:none}

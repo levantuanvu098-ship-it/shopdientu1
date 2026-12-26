@@ -16,14 +16,22 @@ for (const p of all) {
   assert(fs.existsSync(path.join(root, p.img)), `Missing image: ${p.img}`);
   assert(!used.has(p.img), `Same photo offered as different products: ${p.img}`);
   used.add(p.img);
+  const gallery = [p.img, ...(p.images || [])];
+  assert.equal(new Set(gallery).size, gallery.length, `Repeated gallery image: ${p.name}`);
+  for (const image of gallery.slice(1)) {
+    assert(image.startsWith('assets/') && fs.existsSync(path.join(root, image)), `Missing gallery image: ${image}`);
+    assert(!used.has(image), `Gallery image reused by another product: ${image}`);
+    used.add(image);
+  }
 }
 const runtime = fs.readFileSync(path.join(root, 'bai.js'), 'utf8');
 assert(!/Object\.keys\(BRAND_DEFS\)\.forEach\(brand\s*=>\s*\{[\s\S]{0,120}const total = 30/.test(runtime), 'Generated catalog reintroduced');
 assert(runtime.includes('REAL_PRODUCTS.forEach((r, i) =>'), 'Curated catalog missing');
-assert(runtime.includes("product && product.localImage"), 'Stock-photo fallback reintroduced');
+assert(runtime.includes('const productGallery = p =>'), 'Product gallery missing');
+assert(!runtime.includes('[0,1,2,3,4].map(i => `<img data-th='), 'Five duplicate thumbnails reintroduced');
 for (const brand of ['Realme', 'OnePlus']) {
   assert(real.some(p => p.brand === brand && p.cat === 'phone'), `Missing real ${brand} models`);
 }
 assert(!all.some(p => /^(Realme|OnePlus) Điện thoại (Pro Max|Ultra|Lite)/i.test(p.name)),
   'Fabricated phone-model titles found');
-console.log(`CATALOG OK: ${all.length} products (${real.length} selected + ${pint.length} Pinterest), ${used.size} distinct local images`);
+console.log(`CATALOG OK: ${all.length} products (${real.length} selected + ${pint.length} Pinterest), ${used.size} distinct local images including gallery angles`);
