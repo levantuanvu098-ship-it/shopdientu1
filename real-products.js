@@ -150,5 +150,15 @@ const REAL_PRODUCTS = [
   {"brand": "Sony", "cat": "audio", "name": "Sony LinkBuds S White", "price": 3990000, "img": "assets/products/verified/sony-linkbuds-s-white.jpg"},
   {"brand": "Sony", "cat": "audio", "name": "Sony LinkBuds Fit Black", "price": 4490000, "img": "assets/products/verified/sony-linkbuds-fit-black.jpg"},
   {"brand": "Sony", "cat": "audio", "name": "Sony INZONE H9 White", "price": 6490000, "img": "assets/products/verified/sony-inzone-h9-white.jpg"},
-  {"brand": "Sony", "cat": "audio", "name": "Sony ULT FIELD 1 Black", "price": 2990000, "img": "assets/products/verified/sony-ult-field-1-black.jpg"}
+  {"brand": "Sony", "cat": "audio", "name": "Sony ULT FIELD 1 Black", "price": 2990000, "img": "assets/products/verified/sony-ult-field-1-black.jpg"},
+  {"brand": "JBL", "cat": "audio", "name": "JBL Flip 6 Black", "price": 1990000, "img": "assets/products/verified/jbl-flip-6-black.jpg"},
+  {"brand": "JBL", "cat": "audio", "name": "JBL Charge 5 Blue", "price": 3190000, "img": "assets/products/verified/jbl-charge-5-blue.jpg"},
+  {"brand": "JBL", "cat": "audio", "name": "JBL Xtreme 4 Black", "price": 7490000, "img": "assets/products/verified/jbl-xtreme-4-black.jpg"},
+  {"brand": "JBL", "cat": "audio", "name": "JBL Boombox 3 Black", "price": 11990000, "img": "assets/products/verified/jbl-boombox-3-black.jpg"},
+  {"brand": "JBL", "cat": "audio", "name": "JBL Go 4 Red", "price": 990000, "img": "assets/products/verified/jbl-go-4-red.jpg"},
+  {"brand": "JBL", "cat": "audio", "name": "JBL Clip 5 Blue", "price": 1790000, "img": "assets/products/verified/jbl-clip-5-blue.jpg"},
+  {"brand": "JBL", "cat": "audio", "name": "JBL Tune 770NC Black", "price": 2490000, "img": "assets/products/verified/jbl-tune-770nc-black.jpg"},
+  {"brand": "JBL", "cat": "audio", "name": "JBL Live 770NC White", "price": 3790000, "img": "assets/products/verified/jbl-live-770nc-white.jpg"},
+  {"brand": "JBL", "cat": "audio", "name": "JBL Tour Pro 3 Black", "price": 6790000, "img": "assets/products/verified/jbl-tour-pro-3-black.jpg"},
+  {"brand": "JBL", "cat": "audio", "name": "JBL PartyBox Club 120 Black", "price": 9490000, "img": "assets/products/verified/jbl-partybox-club-120-black.jpg"}
 ];

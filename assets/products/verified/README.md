@@ -67,3 +67,18 @@ These ten model-and-colour-specific product photos were checked against the name
 - `sony-linkbuds-fit-black.jpg` — [Sony LinkBuds Fit Black](https://www.nfm.com/sony-linkbuds-fit-true-wireless-noise-canceling-earbuds-in-black-67340349/67340349.html).
 - `sony-inzone-h9-white.jpg` — [Sony INZONE H9 White](https://amazon.com/Sony-INZONE-Wireless-Noise-Canceling-Headset/dp/B0B465MBXM).
 - `sony-ult-field-1-black.jpg` — [Sony ULT FIELD 1 Black](https://www.walmart.com/ip/Sony-ULT-FIELD-1-Wireless-Ultra-Portable-Bluetooth-Compact-Speaker-IP67-Waterproof-Dustproof-Shockproof-and-Rustproof-Black/5622305538).
+
+## Expansion batch: JBL
+
+The following source listings identify the individual JBL models and colours depicted. Prices are illustrative; these third-party images are **not licensed here for commercial reuse**.
+
+- `jbl-flip-6-black.jpg` — [JBL Flip 6 Black](https://www.amaget.com/product/jbl-flip-6-black/).
+- `jbl-charge-5-blue.jpg` — [JBL Charge 5 Blue](https://ebay.com/itm/224936297857).
+- `jbl-xtreme-4-black.jpg` — [JBL Xtreme 4 Black](https://ebay.com/itm/167107994327).
+- `jbl-boombox-3-black.jpg` — [JBL Boombox 3 Black](https://www.staples.ca/products/3071920-en-jbl-boombox-3-portable-bluetooth-speaker-black).
+- `jbl-go-4-red.jpg` — [JBL Go 4 Red](https://www.walmart.com/ip/JBL-Go-4-Portable-Waterproof-Bluetooth-Speaker-Red/5505548154).
+- `jbl-clip-5-blue.jpg` — [JBL Clip 5 Blue](https://www.jbhifi.com.au/products/jbl-clip-5-portable-bluetooth-speaker-blue).
+- `jbl-tune-770nc-black.jpg` — [JBL Tune 770NC Black](https://www.ldlc.com/en/product/PB00557809.html).
+- `jbl-live-770nc-white.jpg` — [JBL Live 770NC White](https://www.jbl.com/LIVE770NC.html).
+- `jbl-tour-pro-3-black.jpg` — [JBL Tour Pro 3 Black](https://www.amazon.com/clp/B0D3633DVB).
+- `jbl-partybox-club-120-black.jpg` — [JBL PartyBox Club 120 Black](https://www.walmart.com/ip/JBL-PartyBox-Club-120-Portable-party-speaker-Featuring-powerful-JBL-Pro-Sound-JBL-PartyBox-Club-120-delivers-best-music-experience-Black/5478609573).
