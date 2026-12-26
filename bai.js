@@ -3147,7 +3147,7 @@ var base=document.title;new MutationObserver(function(){var v=document.querySele
 // ===== NEON ARENA: tilt 3D + reveal on scroll + nối nút spotlight =====
 (function () {
   try {
-    if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    if (matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference)').matches) {
       let cur = null;
       document.addEventListener('mousemove', function (e) {
         var el = e.target.closest ? e.target.closest('.tilt3d') : null;
@@ -3158,6 +3158,27 @@ var base=document.title;new MutationObserver(function(){var v=document.querySele
         el.classList.add('on'); cur = el;
         el.style.transform = 'perspective(700px) rotateY(' + (px * 16).toFixed(2) + 'deg) rotateX(' + (-py * 14).toFixed(2) + 'deg) translateZ(8px)';
       }, { passive: true });
+      // Tilt the laptop presentation only; keyboard/touch users see a stable card.
+      var stage = document.querySelector('#neoSpot .neo-stage');
+      if (stage) {
+        var frame = 0, x = 0, y = 0;
+        stage.addEventListener('pointermove', function (e) {
+          var r = stage.getBoundingClientRect();
+          x = ((e.clientX - r.left) / r.width - .5) * 10;
+          y = ((e.clientY - r.top) / r.height - .5) * -8;
+          if (!frame) frame = requestAnimationFrame(function () {
+            stage.style.setProperty('--neo-ry', x.toFixed(2) + 'deg');
+            stage.style.setProperty('--neo-rx', y.toFixed(2) + 'deg');
+            frame = 0;
+          });
+        }, { passive: true });
+        stage.addEventListener('pointerleave', function () {
+          if (frame) cancelAnimationFrame(frame);
+          frame = 0;
+          stage.style.setProperty('--neo-ry', '0deg');
+          stage.style.setProperty('--neo-rx', '0deg');
+        });
+      }
     }
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
