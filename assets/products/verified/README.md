@@ -94,3 +94,7 @@ The following source listings identify the individual JBL models and colours dep
 ## Expansion batch: Havit, PreSonus, Intel, Kingston, LG, Microsoft, Dell, Lexar and Canon
 
 90 new presentation-only records have local, distinct model-matched images. Source listings (and the noted Intel search-result provenance limitation) are in [expansion-phase4-sources.md](expansion-phase4-sources.md). Prices are illustrative, not offers; the original catalog was appended to, not replaced.
+
+## Expansion batch: PNY, TeamGroup, G.SKILL, Cooler Master, Zotac, AeroCool, APEVIA, EVGA, INNO3D, Gamemax and PCTOP
+
+110 model-matched product/photo pairs are documented in [expansion-phase5-sources.md](expansion-phase5-sources.md). The TeamGroup products use the catalog's preexisting `Team` parent-brand label. Prices are illustrative.
