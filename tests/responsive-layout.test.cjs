@@ -9,7 +9,7 @@ const js = fs.readFileSync(path.join(root, 'bai.js'), 'utf8');
 
 test('responsive stylesheet loads after the legacy rules with a mobile viewport', () => {
   assert.match(html, /name="viewport" content="width=device-width, initial-scale=1/);
-  assert.match(html, /bai\.css\?v=11"[\s\S]*responsive\.css\?v=10"/);
+  assert.match(html, /bai\.css\?v=11"[\s\S]*responsive\.css\?v=11"/);
   assert.match(css, /html \{ overflow-x: clip; \}/);
   for (const width of [1100, 950, 768, 520, 360]) assert.match(css, new RegExp(`max-width: ${width}px`));
 });
@@ -52,4 +52,11 @@ test('second density pass only changes phone-sized layouts', () => {
   assert.match(css, /\.neo-stage \{ height: 135px; padding: 5px/);
   assert.match(css, /\.product-grid \.product-image \{ height: 98px; max-height: 98px/);
   assert.match(css, /#page-product \.mainimg \{ height: 205px; max-height: 205px/);
+});
+
+test('phone product listings use four narrow columns without changing tablet layouts', () => {
+  assert.match(css, /@media \(max-width: 520px\) \{\n  \.product-grid,\.v24-res \.product-grid \{\n    grid-template-columns: repeat\(4,minmax\(0,1fr\)\) !important/);
+  assert.match(css, /\.product-grid \.product-card \.p-actions \.add-cart \{ width: 100%; min-height: 29px/);
+  assert.match(css, /\.product-grid \.product-card \.p-actions \.cart-add \{ position: absolute/);
+  assert.match(css, /\.product-grid \.product-card \.product-title \{ min-height: 2\.5em; max-height: 2\.5em/);
 });
