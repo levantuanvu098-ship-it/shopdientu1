@@ -1,18 +1,23 @@
-"""Rebuild assets/hero-ad.mp4 from the six supplied ad images.
+"""Build the looping 36-second TechMart ad from the six supplied images.
 
-Requires Pillow and imageio-ffmpeg: pip install pillow imageio-ffmpeg
-Each creative occupies six seconds; the last dissolve returns to the first frame.
+pip install pillow numpy opencv-python-headless imageio-ffmpeg
+Each scene lasts 6 seconds. During the final 1.25 s the outgoing art blurs
+and recedes, while the next art comes forward with a smooth 3D perspective.
+The final scene blends into the first, so the loop has no hard cut.
 """
 from pathlib import Path
-from tempfile import TemporaryDirectory
+import math
 import subprocess
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
+import cv2
 import imageio_ffmpeg
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "assets/ad-source"
 OUTPUT = ROOT / "assets/hero-ad.mp4"
+POSTER = ROOT / "assets/hero-ad-poster.jpg"
 CREATIVES = [
     ("asus-tuf.jpg", "ASUS TUF / GAMING LAPTOP", "#f5c96b"),
     ("rtx-3050.jpg", "GEFORCE / RTX 3050", "#5bedb2"),
@@ -21,92 +26,150 @@ CREATIVES = [
     ("msi-x870.jpg", "MSI / X870 GAMING", "#ee7785"),
     ("asrock-gpu.jpg", "ASROCK / GRAPHICS", "#ff7488"),
 ]
-WIDTH, HEIGHT, FPS = 720, 1280, 24
+W, H, FPS, SECONDS = 720, 1280, 24, 36
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 
-def poster(path, index, label, accent, output):
-    image = Image.open(path).convert("RGB")
-    background = ImageOps.fit(image, (WIDTH, HEIGHT), method=Image.Resampling.LANCZOS)
-    background = background.filter(ImageFilter.GaussianBlur(48)).convert("RGBA")
-    background.alpha_composite(Image.new("RGBA", (WIDTH, HEIGHT), (7, 12, 23, 167)))
-    layer = Image.new("RGBA", (WIDTH, HEIGHT))
-    draw = ImageDraw.Draw(layer)
-    glow = Image.new("RGBA", (WIDTH, HEIGHT))
-    gd = ImageDraw.Draw(glow)
+def smoothstep(x):
+    x = max(0.0, min(1.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def prepare(index, name, label, accent):
     rgb = tuple(bytes.fromhex(accent[1:]))
-    gd.ellipse((-230, 70, 440, 730), fill=(*rgb, 68))
-    gd.ellipse((350, 770, 960, 1380), fill=(*rgb, 58))
-    background.alpha_composite(glow.filter(ImageFilter.GaussianBlur(100)))
+    source = Image.open(SOURCE / name).convert("RGB")
+    # Large background for a separate, slower parallax plane behind the artwork.
+    background = ImageOps.fit(source, (800, 1380), method=Image.Resampling.LANCZOS)
+    bg = cv2.cvtColor(np.asarray(background), cv2.COLOR_RGB2BGR)
+    bg = cv2.GaussianBlur(bg, (0, 0), 38).astype(np.float32)
+    bg = np.clip(bg * .35 + np.array([15, 11, 9], dtype=np.float32), 0, 255).astype(np.uint8)
+    # Bake soft color haze once, rather than blurring the whole frame every tick.
+    haze = np.zeros_like(bg)
+    cv2.circle(haze, (145, 360), 210, rgb[::-1], -1)
+    cv2.circle(haze, (660, 1050), 190, rgb[::-1], -1)
+    haze = cv2.GaussianBlur(haze, (0, 0), 110)
+    bg = cv2.addWeighted(bg, 1, haze, .5, 0)
 
-    # A softly tilted, floating artboard: keep all text in the supplied image readable.
-    card = ImageOps.contain(image, (640, 1015), method=Image.Resampling.LANCZOS).convert("RGBA")
-    border = Image.new("RGBA", (card.width + 18, card.height + 18), (0, 0, 0, 0))
-    bd = ImageDraw.Draw(border)
-    bd.rounded_rectangle((0, 0, border.width - 1, border.height - 1), 13,
-                         fill=(238, 242, 255, 220), outline=(*rgb, 240), width=3)
-    border.alpha_composite(card, (9, 9))
-    tilted = border.rotate(1.2 if index % 2 else -1.2, expand=True, resample=Image.Resampling.BICUBIC)
-    x = (WIDTH - tilted.width) // 2
-    y = 155 + (1015 - tilted.height) // 2
-    shadow = Image.new("RGBA", (WIDTH, HEIGHT))
-    shadow.alpha_composite(Image.new("RGBA", tilted.size, (0, 0, 0, 190)), (x + 12, y + 25))
-    background.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(28)))
-    background.alpha_composite(tilted, (x, y))
+    image = ImageOps.contain(source, (630, 930), method=Image.Resampling.LANCZOS)
+    artwork = Image.new("RGBA", (image.width + 18, image.height + 18))
+    pen = ImageDraw.Draw(artwork)
+    pen.rounded_rectangle((1, 1, artwork.width - 2, artwork.height - 2), 12,
+                          fill=(236, 241, 250, 255), outline=(*rgb, 255), width=3)
+    artwork.paste(image, (9, 9))
+    card = cv2.cvtColor(np.asarray(artwork), cv2.COLOR_RGBA2BGRA)
 
-    draw.rounded_rectangle((36, 41, 684, 118), radius=24, fill=(9, 16, 27, 220),
-                           outline=(*rgb, 100), width=2)
-    draw.ellipse((53, 64, 69, 80), fill=rgb)
-    draw.text((83, 58), "TECHMART  /  QUẢNG CÁO", font=ImageFont.truetype(BOLD, 19), fill="white")
-    draw.text((52, 1207), label, font=ImageFont.truetype(BOLD, 22), fill="white")
-    draw.text((52, 1242), f"{index + 1:02d}  /  06", font=ImageFont.truetype(FONT, 16), fill=(*rgb, 255))
+    # Foreground HUD remains legible while the product plane moves independently.
+    hud = Image.new("RGBA", (W, H))
+    pen = ImageDraw.Draw(hud)
+    pen.rounded_rectangle((35, 38, 685, 113), radius=22, fill=(8, 14, 23, 205),
+                          outline=(*rgb, 130), width=2)
+    pen.ellipse((54, 65, 69, 80), fill=rgb)
+    pen.text((84, 59), "TECHMART  /  QUẢNG CÁO", font=ImageFont.truetype(BOLD, 18), fill="white")
+    pen.rounded_rectangle((35, 1161, 685, 1262), radius=20, fill=(8, 14, 23, 185),
+                          outline=(*rgb, 85), width=2)
+    pen.text((54, 1180), label, font=ImageFont.truetype(BOLD, 22), fill="white")
+    pen.text((54, 1225), f"{index + 1:02d}  /  06", font=ImageFont.truetype(FONT, 16), fill=(*rgb, 255))
     for n in range(6):
-        draw.rounded_rectangle((523 + n * 25, 1233, 539 + n * 25, 1237), radius=2,
-                               fill=(*rgb, 255) if n == index else (255, 255, 255, 90))
-    draw.arc((582, 1124, 724, 1266), 182, 315, fill=(*rgb, 200), width=3)
-    draw.line((36, 174, 36, 1117), fill=(*rgb, 95), width=2)
-    background.alpha_composite(layer)
-    background.convert("RGB").save(output, quality=92)
+        pen.rounded_rectangle((527 + n * 25, 1229, 543 + n * 25, 1234), radius=2,
+                              fill=(*rgb, 255) if n == index else (255, 255, 255, 90))
+    return bg, card, cv2.cvtColor(np.asarray(hud), cv2.COLOR_RGBA2BGRA), rgb[::-1]
+
+
+def project(card, index, local, drift=0):
+    """Project the four corners of the artboard through a rotating 3D camera."""
+    height, width = card.shape[:2]
+    yaw = .17 * math.sin(.72 * local + index * 1.8)
+    pitch = .095 * math.cos(.68 * local + index * 1.3)
+    roll = .022 * math.sin(.9 * local + index * 1.7)
+    cy, sy = math.cos(yaw), math.sin(yaw)
+    cp, sp = math.cos(pitch), math.sin(pitch)
+    cr, sr = math.cos(roll), math.sin(roll)
+    zoom = .94 + .08 * smoothstep((local + .2) / 6)
+    center_x = W / 2 + 13 * math.sin(local * .58 + index) + drift
+    center_y = 626 + 12 * math.cos(local * .62 + index)
+    points = []
+    for x, y in [(-width/2, -height/2), (width/2, -height/2),
+                 (width/2, height/2), (-width/2, height/2)]:
+        xx, zz = x * cy, -x * sy
+        yy, zz = y * cp - zz * sp, y * sp + zz * cp
+        xx, yy = xx * cr - yy * sr, xx * sr + yy * cr
+        scale = 1300 / (1300 + zz)
+        points.append([center_x + xx * scale * zoom, center_y + yy * scale * zoom])
+    return np.float32(points)
+
+
+def composite(scene, index, local, drift=0):
+    bg, card, hud, color = scene
+    pan_x = int(40 + 15 * math.sin(local * .42 + index))
+    pan_y = int(50 + 17 * math.cos(local * .37 + index))
+    frame = bg[pan_y:pan_y + H, pan_x:pan_x + W].copy()
+    points = project(card, index, local, drift)
+    outline = np.round(points).astype(np.int32)
+    # Extruded edge and soft shadow form the lower depth plane.
+    shadow = np.zeros((H, W), dtype=np.uint8)
+    cv2.fillConvexPoly(shadow, outline + [18, 28], 185)
+    shadow = cv2.GaussianBlur(shadow, (0, 0), 24)
+    frame = (frame.astype(np.float32) * (1 - shadow[..., None] / 510)).astype(np.uint8)
+    cv2.fillConvexPoly(frame, outline + [5, 9], tuple(int(v * .28) for v in color))
+    src = np.float32([[0, 0], [card.shape[1]-1, 0],
+                      [card.shape[1]-1, card.shape[0]-1], [0, card.shape[0]-1]])
+    warp = cv2.warpPerspective(card, cv2.getPerspectiveTransform(src, points), (W, H),
+                               flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+    alpha = warp[:, :, 3:4].astype(np.float32) / 255
+    frame = (frame * (1 - alpha) + warp[:, :, :3] * alpha).astype(np.uint8)
+    cv2.polylines(frame, [outline], True, color, 2, cv2.LINE_AA)
+    # A moving light reflection gives the product/creative surface some gloss.
+    light = np.zeros((H, W), dtype=np.uint8)
+    sweep = (local * .20 + .18) % 1.4 - .2
+    top = points[0] * (1 - sweep) + points[1] * sweep
+    bottom = points[3] * (1 - sweep) + points[2] * sweep
+    cv2.line(light, tuple(top.astype(int)), tuple(bottom.astype(int)), 12, 18, cv2.LINE_AA)
+    light = cv2.GaussianBlur(light, (0, 0), 21)
+    # Keep the reflection inside the product plane, so the HUD stays crisp.
+    frame = np.clip(frame.astype(np.int16) + (light[..., None] * alpha).astype(np.int16), 0, 255).astype(np.uint8)
+    # Ambient orbit details animate at a different rate to the moving product.
+    for n in range(3):
+        x = int(55 + n * 286 + 24 * math.sin(local * (.8 + n*.2) + n))
+        y = int(170 + n * 335 + 26 * math.cos(local * (.7 + n*.2)))
+        cv2.circle(frame, (x, y), 3, color, -1, cv2.LINE_AA)
+    hud_alpha = hud[:, :, 3:4].astype(np.float32) / 255
+    return (frame * (1 - hud_alpha) + hud[:, :, :3] * hud_alpha).astype(np.uint8)
+
+
+def render(scenes, time):
+    index = int(time / 6) % len(scenes)
+    local = time % 6
+    if local < 4.75:
+        return composite(scenes[index], index, local)
+    next_index = (index + 1) % len(scenes)
+    mix = smoothstep((local - 4.75) / 1.25)
+    old = composite(scenes[index], index, local, -65 * mix)
+    new = composite(scenes[next_index], next_index, local - 6, 65 * (1 - mix))
+    # Defocus both depth planes while they pass one another; no black frames.
+    old = cv2.GaussianBlur(old, (0, 0), .2 + 15 * mix)
+    new = cv2.GaussianBlur(new, (0, 0), .2 + 15 * (1 - mix))
+    return cv2.addWeighted(old, 1 - mix, new, mix, 0)
 
 
 def main():
-    ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
-    with TemporaryDirectory(prefix="techmart-ad-") as temp:
-        posters = []
-        for i, (name, label, accent) in enumerate(CREATIVES):
-            target = Path(temp) / f"{i:02d}.jpg"
-            poster(SOURCE / name, i, label, accent, target)
-            posters.append(target)
-        # The seventh image makes the last fade lead back into the opening frame.
-        inputs = []
-        for path in posters + posters[:1]:
-            inputs += ["-loop", "1", "-framerate", str(FPS), "-t", "6.8", "-i", str(path)]
-        filters = []
-        for i in range(7):
-            # Slow parallax/zoom for depth; alternate movement directions.
-            direction = 1 if i % 2 else -1
-            filters.append(
-                f"[{i}:v]scale=760:1352,zoompan="
-                f"z='1.015+0.025*on/163':"
-                f"x='(iw-iw/zoom)/2+{direction}*5*sin(on/34)':"
-                f"y='(ih-ih/zoom)/2+4*cos(on/41)':"
-                f"d=1:s=720x1280:fps={FPS},setsar=1,format=yuv420p[v{i}]"
-            )
-        previous = "v0"
-        for i in range(1, 7):
-            output = f"xf{i}"
-            filters.append(
-                f"[{previous}][v{i}]xfade=transition=fade:duration=0.8:"
-                f"offset={6 * i - 0.8:.1f}[{output}]"
-            )
-            previous = output
-        filters.append(f"[{previous}]trim=duration=36,setpts=PTS-STARTPTS[out]")
-        command = [ffmpeg, "-hide_banner", "-y", *inputs, "-filter_complex", ";".join(filters),
-                   "-map", "[out]", "-an", "-c:v", "libx264", "-preset", "veryfast",
-                   "-crf", "24", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
-                   str(OUTPUT)]
-        subprocess.run(command, check=True)
+    scenes = [prepare(i, *creative) for i, creative in enumerate(CREATIVES)]
+    first = render(scenes, 0)
+    cv2.imwrite(str(POSTER), first, [cv2.IMWRITE_JPEG_QUALITY, 90])
+    command = [imageio_ffmpeg.get_ffmpeg_exe(), "-hide_banner", "-loglevel", "error", "-y",
+               "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS),
+               "-i", "-", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+               "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(OUTPUT)]
+    with subprocess.Popen(command, stdin=subprocess.PIPE) as process:
+        try:
+            for frame in range(FPS * SECONDS):
+                process.stdin.write(render(scenes, frame / FPS).tobytes())
+            process.stdin.close()
+            if process.wait() != 0:
+                raise RuntimeError("ffmpeg failed to encode the video")
+        except BaseException:
+            process.kill()
+            raise
     print(f"Created {OUTPUT} ({OUTPUT.stat().st_size / 1048576:.1f} MiB)")
 
 
