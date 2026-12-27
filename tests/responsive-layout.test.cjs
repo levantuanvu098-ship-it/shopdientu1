@@ -85,7 +85,7 @@ test('phone home skips the hero and video while header controls retain visible i
 
 test('search bar omits microphone controls and Ctrl K badge while retaining search', () => {
   assert.match(html, /<input id="si"[^>]*><button>Tìm<\/button>/);
-  assert.match(html, /bai\.js\?v=28/);
+  assert.match(html, /bai\.js\?v=29/);
   assert.doesNotMatch(js, /className:'pk-mic'|m\.id='micB'|k\.textContent='Ctrl K'/);
   assert.match(js, /si\.focus\(\)/);
 });
@@ -119,7 +119,7 @@ test('home category cards use ad-inspired tones and reliable vector icons withou
 
 test('home category mini-stages show catalog cutouts on larger screens without breaking phone density', () => {
   assert.match(html, /responsive\.css\?v=19/);
-  assert.match(html, /bai\.js\?v=28/);
+  assert.match(html, /bai\.js\?v=29/);
   assert.match(js, /class="cat-stage"/);
   assert.match(css, /#homeCats \.cat-stage \{ position: absolute/);
   assert.match(css, /#homeCats \.cc \{\s*height: 342px; min-height: 342px/);
@@ -132,7 +132,7 @@ test('home category mini-stages show catalog cutouts on larger screens without b
 
 test('home category detail chips and stage grid stay off the four-column phone cards', () => {
   assert.match(html, /responsive\.css\?v=19/);
-  assert.match(html, /bai\.js\?v=28/);
+  assert.match(html, /bai\.js\?v=29/);
   assert.match(js, /var categoryDetails=\{phone:\['Smartphone','Tablet'\]/);
   assert.match(js, /c\.querySelector\('p'\)\.after\(detail\)/);
   assert.match(css, /#homeCats \.cat-stage::before \{ content: ''; position: absolute/);
@@ -143,10 +143,11 @@ test('home category detail chips and stage grid stay off the four-column phone c
 test('category advertisement uses all supplied scenes in the title-side slot', () => {
   const promo = fs.readFileSync(path.join(root, 'category-promo.js'), 'utf8');
   assert.match(html, /responsive\.css\?v=19/);
-  assert.match(html, /category-promo\.js\?v=3" defer/);
-  assert.match(promo, /\['monitor',0\],\['phone',8\],\['laptop',5\],\['audio',7\]/);
+  assert.match(html, /category-promo\.js\?v=4" defer/);
+  assert.match(promo, /\['monitor',0\],\['phone',8\],\['laptop',5\],\['component',4\],\['audio',7\]/);
   assert.match(promo, /page\.classList\.add\('v24-promo-page'\)/);
-  assert.doesNotMatch(promo, /\['component',/);
+  assert.match(html, /bai\.js\?v=29/);
+  assert.match(fs.readFileSync(path.join(root, 'bai.js'), 'utf8'), /k === 'phone' \? 'Điện thoại' : cats\[k\]\[1\]/);
   assert.match(promo, /title\.insertAdjacentElement\('afterend', banner\)/);
   assert.match(promo, /setInterval\(advance, 6000\)/);
   assert.match(promo, /prefers-reduced-motion: reduce/);

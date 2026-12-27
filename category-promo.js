@@ -83,7 +83,7 @@
       } else navigate(routes[current]);
     });
   }
-  [['monitor',0],['phone',8],['laptop',5],['audio',7]].forEach(([route, first]) => {
+  [['monitor',0],['phone',8],['laptop',5],['component',4],['audio',7]].forEach(([route, first]) => {
     mount(document.getElementById('page-' + route), first);
   });
 })();
