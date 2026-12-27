@@ -1074,7 +1074,7 @@ Object.keys(cats).forEach(k => {
   const d = document.createElement('div');
   d.className = 'page-view';
   d.id = 'page-' + k;
-  d.innerHTML = `<button class="back-btn" data-route="home">← Quay lại</button><h1 class="page-title">${cats[k][0]} ${k === 'phone' ? 'Điện thoại' : cats[k][1]}</h1><div class="product-grid"></div>`;
+  d.innerHTML = `<button class="back-btn" data-route="home">← Quay lại</button><h1 class="page-title">${cats[k][0]} ${k === 'phone' ? 'Điện thoại' : k === 'audio' ? 'Âm thanh' : cats[k][1]}</h1><div class="product-grid"></div>`;
   main.appendChild(d);
 });
 
