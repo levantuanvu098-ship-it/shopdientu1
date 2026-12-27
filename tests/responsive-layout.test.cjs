@@ -92,12 +92,12 @@ test('search bar omits microphone controls and Ctrl K badge while retaining sear
 
 test('the six supplied product ads play as a looping video in the desktop hero', () => {
   assert.match(html, /id="heroAdVideo" controls muted loop playsinline/);
-  assert.match(html, /<source src="assets\/hero-ad\.mp4\?v=3" type="video\/mp4">/);
+  assert.match(html, /<source src="assets\/hero-ad\.mp4\?v=4" type="video\/mp4">/);
   assert.match(css, /#page-home > \.hero-grid \{ display: none; \}/);
   assert.ok(fs.statSync(path.join(root, 'assets/hero-ad.mp4')).size > 100_000);
   assert.ok(fs.existsSync(path.join(root, 'assets/hero-ad-poster.jpg')));
   const build = fs.readFileSync(path.join(root, 'scripts/build-ad-video.py'), 'utf8');
-  assert.match(build, /SECONDS = 720, 1280, 24, 36/);
+  assert.match(build, /SECONDS = 720, 1280, 30, 36/);
   assert.match(build, /if local < 4\.75/);
   assert.match(build, /GaussianBlur\(old/);
   assert.match(build, /getPerspectiveTransform/);
