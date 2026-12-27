@@ -2894,6 +2894,7 @@ var _n=window.navigate;if(_n&&document.startViewTransition&&!rm)window.navigate=
 var by=function(c){return products.filter(function(p){return p.cat==c}).sort(function(a,b){return(b.hot||0)-(a.hot||0)})};
 /* 1. Thẻ danh mục: xem nhanh 3 sản phẩm, số lượng, đơn hôm nay */
 document.querySelectorAll('#homeCats .cc').forEach(function(c,i){var k=c.dataset.route||c.getAttribute('data-route');if(!k)return;var L=by(k);if(!L.length)return;var n=120+L.length%90+i*37;
+c.insertAdjacentHTML('afterbegin','<div class="cat-stage" aria-hidden="true"><span class="cat-orbit"></span><span class="cat-floor"></span><img class="cat-hero-img" src="assets/category-showcase/'+k+'.webp" alt="" loading="lazy"></div>');
 var x=document.createElement('div');x.className='ccx';x.innerHTML='<div class="ccx-th">'+L.slice(0,3).map(function(p){return'<img src="'+getProductImage(p,100)+'" alt="" data-id="'+p.id+'" title="'+p.name.replace(/"/g,'')+'">'}).join('')+'</div><span class="ccx-n"><b>'+L.length+'</b> sản phẩm</span><span class="ccx-go">→</span>';
 var h=document.createElement('span');h.className='ccx-hot';h.innerHTML='🔥 <b>'+n+'</b> đơn hôm nay';c.append(x,h);
 x.onclick=function(e){var im=e.target.closest('img');if(im){e.stopPropagation();openProduct(+im.dataset.id)}};

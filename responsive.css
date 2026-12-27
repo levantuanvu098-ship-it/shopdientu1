@@ -549,3 +549,78 @@ html { overflow-x: clip; }
 }
 #homeCats .ccx-hot b,#homeCats .ccx-hot::after { font-size: .74rem; }
 #homeCats .ccx-hot::after { content: ' đơn hôm nay'; }
+
+/* Tech Edit: editorial mini-stages give the home categories a focal product,
+   layered light and spatial depth. The narrow-phone four-card row stays compact. */
+@media (min-width: 521px) {
+  #homeCats .cc {
+    height: 342px; min-height: 342px; padding: 18px !important;
+    display: flex; flex-direction: column;
+    --cat-rgb: 86, 163, 255; --cat-ink: #93d4ff;
+    background: radial-gradient(ellipse at 67% 36%,rgba(var(--cat-rgb),.34),transparent 52%),
+      linear-gradient(150deg,#172b49 0%,#101b34 58%,#0b1327 100%) !important;
+    border-color: rgba(var(--cat-rgb),.45) !important;
+    box-shadow: 0 19px 35px -20px rgba(18,39,85,.58),inset 0 1px rgba(255,255,255,.08) !important;
+  }
+  #homeCats .cc:nth-child(2) { --cat-rgb: 255, 179, 85; --cat-ink: #ffcc8a;
+    background: radial-gradient(ellipse at 61% 37%,rgba(var(--cat-rgb),.3),transparent 53%),
+      linear-gradient(150deg,#39251e 0%,#201d2f 65%,#161626 100%) !important; }
+  #homeCats .cc:nth-child(3) { --cat-rgb: 170, 131, 255; --cat-ink: #c6afff;
+    background: radial-gradient(ellipse at 60% 39%,rgba(var(--cat-rgb),.31),transparent 55%),
+      linear-gradient(145deg,#252149,#171a38 67%,#111729 100%) !important; }
+  #homeCats .cc:nth-child(4) { --cat-rgb: 255, 129, 169; --cat-ink: #ffabc8;
+    background: radial-gradient(ellipse at 63% 37%,rgba(var(--cat-rgb),.29),transparent 54%),
+      linear-gradient(145deg,#392338,#23182d 66%,#17162b 100%) !important; }
+  #homeCats .cc::before { height: 2px; background: linear-gradient(90deg,transparent,rgba(var(--cat-rgb),.95),transparent); }
+  #homeCats .cc::after { width: 250px; height: 250px; bottom: 51px; right: -45px;
+    border-color: rgba(var(--cat-rgb),.13); background: transparent; }
+  #homeCats .cc:hover { box-shadow: 0 28px 48px -20px rgba(var(--cat-rgb),.38),inset 0 1px rgba(255,255,255,.15) !important; }
+  #homeCats .cc-i { width: 42px; height: 42px; margin: 0; flex: none;
+    background: rgba(var(--cat-rgb),.16) !important; color: var(--cat-ink) !important;
+    border: 1px solid rgba(var(--cat-rgb),.36); border-radius: 12px; }
+  #homeCats .cat-logo { width: 38px; height: 38px; color: var(--cat-ink); }
+  #homeCats .cat-logo::after,#homeCats .cc[data-route="audio"] .cc-i::before { width: 22px; height: 22px; }
+  #homeCats .cc h3 { margin: auto 0 0; color: #fff; font-size: 1.05rem; line-height: 1.17; letter-spacing: -.02em; }
+  #homeCats .cc p { margin-top: 7px; color: rgba(231,238,255,.71); font-size: .72rem; line-height: 1.3;
+    min-height: 1.3em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  #homeCats .ccx { width: 100%; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.16);
+    display: flex; align-items: center; }
+  #homeCats .ccx-th { display: none; }
+  #homeCats .ccx-n { color: rgba(232,239,255,.8); font-size: .74rem; }
+  #homeCats .ccx-n b { color: #fff; }
+  #homeCats .ccx-go { width: 34px; height: 34px; background: rgba(var(--cat-rgb),.21); color: var(--cat-ink);
+    border: 1px solid rgba(var(--cat-rgb),.4); }
+  #homeCats .ccx-hot { top: 21px; right: 14px; padding: 6px 9px; color: var(--cat-ink);
+    background: rgba(15,21,41,.47); border: 1px solid rgba(var(--cat-rgb),.34); backdrop-filter: blur(8px); }
+  #homeCats .cat-stage { position: absolute; z-index: 1; left: 5px; right: 5px; top: 59px; height: 160px;
+    display: grid; place-items: center; pointer-events: none; perspective: 550px; }
+  #homeCats .cat-orbit { position: absolute; width: 170px; height: 126px; border-radius: 50%;
+    border: 1px solid rgba(var(--cat-rgb),.49); transform: rotateX(63deg) rotate(-16deg) translateY(19px);
+    box-shadow: 0 0 28px rgba(var(--cat-rgb),.22),inset 0 0 26px rgba(var(--cat-rgb),.18); }
+  #homeCats .cat-orbit::after { content: ''; position: absolute; inset: 14px; border-radius: inherit;
+    border: 1px dashed rgba(var(--cat-rgb),.26); }
+  #homeCats .cat-floor { position: absolute; bottom: 0; width: 69%; height: 24px; border-radius: 50%;
+    background: rgba(var(--cat-rgb),.38); filter: blur(16px); }
+  #homeCats .cat-hero-img { z-index: 1; position: relative; max-width: 88%; width: auto; height: 148px; object-fit: contain;
+    filter: drop-shadow(0 22px 12px rgba(0,0,0,.52));
+    transform: translate3d(0,0,35px) rotateY(-9deg); animation: catStageFloat 5s ease-in-out infinite alternate; }
+  #homeCats .cc:nth-child(2) .cat-hero-img { height: 138px; max-width: 91%; animation-delay: -.8s; }
+  #homeCats .cc:nth-child(3) .cat-hero-img { height: 135px; max-width: 94%; animation-delay: -1.8s; }
+  #homeCats .cc:nth-child(4) .cat-hero-img { height: 145px; animation-delay: -2.7s; }
+  #homeCats .cc:hover .cat-hero-img { animation-play-state: paused; transform: translate3d(0,-9px,65px) rotateY(8deg) scale(1.07); }
+  @keyframes catStageFloat {
+    from { transform: translate3d(0,5px,28px) rotateY(-9deg) rotateZ(-2deg); }
+    to { transform: translate3d(0,-6px,46px) rotateY(8deg) rotateZ(2deg); }
+  }
+}
+@media (max-width: 520px) {
+  #homeCats .cat-stage { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #homeCats .cat-hero-img { animation: none !important; }
+}
+@media (min-width: 521px) and (max-width: 650px) {
+  #homeCats .cat-hero-img { height: 138px; }
+  #homeCats .cc:nth-child(2) .cat-hero-img { height: 125px; }
+  #homeCats .cc:nth-child(3) .cat-hero-img { height: 122px; }
+}
