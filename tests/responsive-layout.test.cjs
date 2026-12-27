@@ -9,7 +9,7 @@ const js = fs.readFileSync(path.join(root, 'bai.js'), 'utf8');
 
 test('responsive stylesheet loads after the legacy rules with a mobile viewport', () => {
   assert.match(html, /name="viewport" content="width=device-width, initial-scale=1/);
-  assert.match(html, /bai\.css\?v=11"[\s\S]*responsive\.css\?v=14"/);
+  assert.match(html, /bai\.css\?v=11"[\s\S]*responsive\.css\?v=15"/);
   assert.match(css, /html \{ overflow-x: clip; \}/);
   for (const width of [1100, 950, 768, 520, 360]) assert.match(css, new RegExp(`max-width: ${width}px`));
 });
@@ -104,4 +104,15 @@ test('the six supplied product ads play as a looping video in the desktop hero',
   for (const name of ['asus-tuf', 'rtx-3050', 'iphone-17-pro', 'rtx-4090', 'msi-x870', 'asrock-gpu']) {
     assert.ok(fs.existsSync(path.join(root, `assets/ad-source/${name}.jpg`)));
   }
+});
+
+test('home category cards use ad-inspired tones and reliable vector icons without disturbing phone grid', () => {
+  assert.match(html, /responsive\.css\?v=15/);
+  for (const category of ['phone', 'laptop', 'component', 'audio']) {
+    assert.match(css, new RegExp(`#homeCats \\.cc\\[data-route="${category}"\\] \\{ --cat-icon: url`));
+  }
+  assert.match(css, /#homeCats \.cc:nth-child\(4\) \{ --cat-rgb:/);
+  assert.match(css, /#homeCats \.ccx-hot::before \{ content: ''; display: inline-block/);
+  assert.match(css, /#homeCats \.cc h3 \{ color: #162238/);
+  assert.match(css, /#homeCats \.cc::before \{ content: ''; position: absolute/);
 });
