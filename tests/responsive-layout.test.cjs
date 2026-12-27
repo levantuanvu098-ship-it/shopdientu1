@@ -143,7 +143,7 @@ test('home category detail chips and stage grid stay off the four-column phone c
 test('category advertisement uses all supplied scenes in the title-side slot', () => {
   const promo = fs.readFileSync(path.join(root, 'category-promo.js'), 'utf8');
   assert.match(html, /responsive\.css\?v=19/);
-  assert.match(html, /category-promo\.js\?v=2" defer/);
+  assert.match(html, /category-promo\.js\?v=3" defer/);
   assert.match(promo, /\['monitor',0\],\['phone',8\],\['laptop',5\],\['audio',7\]/);
   assert.match(promo, /page\.classList\.add\('v24-promo-page'\)/);
   assert.doesNotMatch(promo, /\['component',/);
@@ -156,4 +156,12 @@ test('category advertisement uses all supplied scenes in the title-side slot', (
   const images = fs.readdirSync(path.join(root, 'assets/category-promo')).filter(n => /^\d\d\.webp$/.test(n));
   assert.equal(images.length, 11);
   for (const file of images) assert.ok(fs.statSync(path.join(root, 'assets/category-promo', file)).size > 10_000);
+});
+
+test('category showcase auto-rotates without numeric count, progress meter or pause control', () => {
+  const promo = fs.readFileSync(path.join(root, 'category-promo.js'), 'utf8');
+  assert.match(promo, /setInterval\(advance, 6000\)/);
+  assert.doesNotMatch(promo, /v24-promo-count|v24-promo-toggle|v24-promo-progress|restartProgress/);
+  assert.doesNotMatch(css, /\.v24-promo-page \.v24-promo-count|\.v24-promo-page \.v24-promo-toggle|\.v24-promo-page \.v24-promo-progress/);
+  assert.match(promo, /!reduced/);
 });

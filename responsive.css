@@ -685,9 +685,6 @@ html { overflow-x: clip; }
   letter-spacing: -.035em; text-wrap: balance; text-shadow: 0 2px 14px rgba(0,0,0,.45); }
 .v24-promo-page .v24-promo-text > span { margin-top: 4px; font-size: .72rem; color: rgba(237,242,255,.84);
   white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
-.v24-promo-page .v24-promo-text em { margin-top: auto; color: var(--promo-color); font-size: .61rem;
-  font-style: normal; font-weight: 800; letter-spacing: .13em; }
-.v24-promo-page .v24-promo-text em b { font-size: .9rem; margin-left: 4px; }
 .v24-promo-page .v24-promo-art { position: absolute; z-index: 1; inset: 0 18px 0 auto; width: 36%;
   display: grid; place-items: center; perspective: 650px; }
 .v24-promo-page .v24-promo-art::before { content: ''; position: absolute; inset: 12px 4px 8px;
@@ -706,18 +703,6 @@ html { overflow-x: clip; }
   font-size: .6rem; font-weight: 900; letter-spacing: .1em; text-shadow: 0 2px 8px #07111f; }
 .v24-promo-page .v24-promo-mark i { display: inline-block; margin-left: 5px; padding: 3px 6px;
   border: 1px solid rgba(255,255,255,.45); border-radius: 4px; font-style: normal; font-size: .52rem; }
-.v24-promo-page .v24-promo-count { position: absolute; right: 54px; bottom: 17px; color: rgba(255,255,255,.85);
-  font: 800 .66rem/1 inherit; letter-spacing: .11em; text-shadow: 0 2px 8px #07111f; }
-.v24-promo-page .v24-promo-toggle { position: absolute; right: 15px; bottom: 10px; width: 30px; height: 30px;
-  border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: rgba(7,15,34,.7);
-  color: #fff; font-size: .75rem; cursor: pointer; pointer-events: auto; }
-.v24-promo-page .v24-promo-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.v24-promo-page .v24-promo-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
-  background: rgba(255,255,255,.15); }
-.v24-promo-page .v24-promo-progress::after { content: ''; display: block; height: 100%; width: 0;
-  background: linear-gradient(90deg,#6ce5ee,#d3a7ff,#ffb986); box-shadow: 0 0 12px #a1e7ff; }
-.v24-promo-page .v24-promo-progress.running::after { animation: v24PromoProgress 6s linear forwards; }
-@keyframes v24PromoProgress { to { width: 100%; } }
 @keyframes v24AmbientDrift { from { transform: scale(1.23) translateX(-2%); } to { transform: scale(1.32) translateX(2%); } }
 @keyframes v24PosterFloat { from { transform: rotateY(-14deg) rotateZ(-3deg) translate3d(0,5px,25px); }
   to { transform: rotateY(8deg) rotateZ(2deg) translate3d(0,-5px,45px); } }
@@ -732,17 +717,13 @@ html { overflow-x: clip; }
   .v24-promo-page .v24-promo-text small { font-size: .53rem; letter-spacing: .06em; }
   .v24-promo-page .v24-promo-text strong { font-size: .98rem; margin-top: 8px; }
   .v24-promo-page .v24-promo-text > span { font-size: .63rem; }
-  .v24-promo-page .v24-promo-text em { font-size: .53rem; letter-spacing: .02em; }
   .v24-promo-page .v24-promo-art { width: 31%; right: 7px; }
   .v24-promo-page .v24-promo-poster { height: 114px; max-width: 100%; }
   .v24-promo-page .v24-promo-mark { display: none; }
-  .v24-promo-page .v24-promo-count { right: 49px; bottom: 12px; }
-  .v24-promo-page .v24-promo-toggle { right: 11px; bottom: 7px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .v24-promo-page .v24-promo-layer { transition: none; filter: none; }
   .v24-promo-page .v24-promo-ambient,.v24-promo-page .v24-promo-poster { animation: none; }
-  .v24-promo-page .v24-promo-progress.running::after { animation: none; }
 }
 /* Art direction: a second, larger image plane sits behind the full poster so
    the portrait source reads powerfully even inside a wide, shallow banner. */
@@ -771,7 +752,6 @@ html { overflow-x: clip; }
   .v24-promo-page .v24-promo-art { width: 40%; }
   .v24-promo-page .v24-promo-poster { margin-right: 12px; }
   .v24-promo-page .v24-promo-text .v24-promo-cta { font-size: .51rem; letter-spacing: 0; padding: 4px 6px; }
-  .v24-promo-page .v24-promo-count { display: none; }
 }
 /* A quiet moving light pass adds cinematic depth; the lockup stays clear of the poster. */
 .v24-promo-page .v24-promo-layer::before { content: ''; position: absolute; z-index: 1; inset: -40% auto -40% -40%;
@@ -780,8 +760,6 @@ html { overflow-x: clip; }
   animation: v24LightPass 6s ease-in-out both; }
 @keyframes v24LightPass { from { left: -40%; } to { left: 110%; } }
 .v24-promo-page .v24-promo-mark { left: 24px; right: auto; top: 9px; }
-.v24-promo-page .v24-promo-progress.running::after { animation-play-state: var(--progress-state,running); }
-.v24-promo-page .v24-promo-count { padding: 4px 6px; border-radius: 5px; background: rgba(6,12,26,.56); }
 @media (prefers-reduced-motion: reduce) {
   .v24-promo-page .v24-promo-layer::before { animation: none; }
 }
