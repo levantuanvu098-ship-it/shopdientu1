@@ -25,25 +25,14 @@
     banner.setAttribute('aria-label', 'Bộ sưu tập quảng cáo công nghệ');
     banner.innerHTML = '<div class="v24-promo-layer is-active" aria-hidden="false"></div>' +
       '<div class="v24-promo-layer" aria-hidden="true"></div>' +
-      '<div class="v24-promo-chrome"><span class="v24-promo-mark">T / TECHMART <i>SHOWCASE</i></span>' +
-      '<span class="v24-promo-count" aria-hidden="true"></span>' +
-      '<button class="v24-promo-toggle" type="button" aria-label="Tạm dừng quảng cáo" aria-pressed="false">Ⅱ</button>' +
-      '<div class="v24-promo-progress" aria-hidden="true"></div></div>';
+      '<div class="v24-promo-chrome"><span class="v24-promo-mark">T / TECHMART <i>SHOWCASE</i></span></div>';
     title.insertAdjacentElement('afterend', banner);
     const layers = [...banner.querySelectorAll('.v24-promo-layer')];
-    const count = banner.querySelector('.v24-promo-count');
-    const toggle = banner.querySelector('.v24-promo-toggle');
-    const progress = banner.querySelector('.v24-promo-progress');
-    let current = firstScene, active = 0, timer = null, visible = false, paused = reduced;
-    if (reduced) {
-      toggle.textContent = '▶';
-      toggle.setAttribute('aria-label', 'Phát quảng cáo');
-      toggle.setAttribute('aria-pressed', 'true');
-    }
+    let current = firstScene, active = 0, timer = null, visible = false;
     const imagePath = i => 'assets/category-promo/' + slides[i][0] + '.webp';
 
     function fill(layer, i) {
-      const [number, headline, summary, category, color] = slides[i];
+      const [, headline, summary, category, color] = slides[i];
       layer.style.setProperty('--promo-color', color);
       layer.style.setProperty('--promo-image', 'url("' + imagePath(i) + '")');
       layer.innerHTML = '<img class="v24-promo-ambient" alt="" aria-hidden="true">' +
@@ -58,14 +47,8 @@
       layer.querySelector('small').textContent = category;
       layer.querySelector('strong').textContent = headline;
       layer.querySelector('.v24-promo-text > span').textContent = summary;
-      count.textContent = number + ' / ' + String(slides.length).padStart(2, '0');
       // Decode the next image while the current scene is on screen.
       const next = new Image(); next.src = imagePath((i + 1) % slides.length);
-    }
-    function restartProgress() {
-      progress.classList.remove('running');
-      void progress.offsetWidth;
-      if (!paused && visible && !document.hidden) progress.classList.add('running');
     }
     function advance() {
       const outgoing = layers[active];
@@ -80,13 +63,11 @@
         outgoing.classList.remove('is-active'); outgoing.classList.add('is-leaving');
         incoming.classList.add('is-active');
       });
-      restartProgress();
     }
     function sync() {
-      const shouldRun = visible && !document.hidden && page.classList.contains('active') && !paused;
+      const shouldRun = visible && !document.hidden && page.classList.contains('active') && !reduced;
       clearInterval(timer); timer = null;
-      progress.style.setProperty('--progress-state', shouldRun ? 'running' : 'paused');
-      if (shouldRun) { restartProgress(); timer = setInterval(advance, 6000); }
+      if (shouldRun) timer = setInterval(advance, 6000);
     }
     fill(layers[0], current);
     const observer = new IntersectionObserver(entries => {
@@ -100,13 +81,6 @@
       if (routes[current] === page.id.slice(5)) {
         page.querySelector('.v24-res .product-grid')?.scrollIntoView({behavior:'smooth', block:'start'});
       } else navigate(routes[current]);
-    });
-    toggle.addEventListener('click', () => {
-      paused = !paused;
-      toggle.textContent = paused ? '▶' : 'Ⅱ';
-      toggle.setAttribute('aria-label', paused ? 'Phát quảng cáo' : 'Tạm dừng quảng cáo');
-      toggle.setAttribute('aria-pressed', String(paused));
-      sync();
     });
   }
   [['monitor',0],['phone',8],['laptop',5],['audio',7]].forEach(([route, first]) => {
