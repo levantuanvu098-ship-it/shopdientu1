@@ -89,3 +89,13 @@ test('search bar omits microphone controls and Ctrl K badge while retaining sear
   assert.doesNotMatch(js, /className:'pk-mic'|m\.id='micB'|k\.textContent='Ctrl K'/);
   assert.match(js, /si\.focus\(\)/);
 });
+
+test('the six supplied product ads play as a looping video in the desktop hero', () => {
+  assert.match(html, /id="heroAdVideo" controls muted loop playsinline/);
+  assert.match(html, /<source src="assets\/hero-ad\.mp4\?v=2" type="video\/mp4">/);
+  assert.match(css, /#page-home > \.hero-grid \{ display: none; \}/);
+  assert.ok(fs.statSync(path.join(root, 'assets/hero-ad.mp4')).size > 100_000);
+  for (const name of ['asus-tuf', 'rtx-3050', 'iphone-17-pro', 'rtx-4090', 'msi-x870', 'asrock-gpu']) {
+    assert.ok(fs.existsSync(path.join(root, `assets/ad-source/${name}.jpg`)));
+  }
+});
