@@ -82,3 +82,10 @@ test('phone home skips the hero and video while header controls retain visible i
   assert.match(css, /#openCart::before \{\n    -webkit-mask: url/);
   assert.match(css, /#openL::before \{\n    -webkit-mask: url/);
 });
+
+test('search bar omits microphone controls and Ctrl K badge while retaining search', () => {
+  assert.match(html, /<input id="si"[^>]*><button>Tìm<\/button>/);
+  assert.match(html, /bai\.js\?v=26/);
+  assert.doesNotMatch(js, /className:'pk-mic'|m\.id='micB'|k\.textContent='Ctrl K'/);
+  assert.match(js, /si\.focus\(\)/);
+});

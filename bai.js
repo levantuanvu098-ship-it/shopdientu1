@@ -2184,10 +2184,6 @@ function vcView(){
     close();toggleCart(true);const i=$('#cpnIn');if(i){i.value=k;applyCoupon()}};
 }
 $('#pkVc').onclick=vcView;
-// 4. Tìm kiếm giọng nói
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition,sb=$('.search-bar button');
-if(SR&&sb){const m=Object.assign(document.createElement('button'),{type:'button',className:'pk-mic',title:'Tìm bằng giọng nói',textContent:'🎤'});sb.before(m);
-  m.onclick=()=>{const r=new SR();r.lang='vi-VN';m.classList.add('rec');r.onresult=e=>{const i=$('#si');i.value=e.results[0][0].transcript;i.dispatchEvent(new Event('input',{bubbles:true}));i.focus()};r.onend=r.onerror=()=>m.classList.remove('rec');try{r.start()}catch(e){m.classList.remove('rec')}}}
 // 5. Live shopping mini
 const L=$('#pkLive');let lp=null;
 function liveNext(){const h=products.filter(p=>p.hot);lp=h[Math.floor(Math.random()*h.length)]||products[0];$('#pkLi').src=getProductImage(lp,200);$('#pkLt').textContent=lp.name;}
@@ -2739,11 +2735,6 @@ if(M.on&&d<190){c.strokeStyle='rgba(255,255,255,'+.5*(1-d/190)+')';c.lineWidth=1
 RP=RP.filter(function(q){q.r+=5;c.strokeStyle='rgba(244,63,94,'+Math.max(0,.6-q.r/260)+')';c.lineWidth=2;c.beginPath();c.arc(q.x,q.y,q.r,0,6.3);c.stroke();return q.r<260});c.globalCompositeOperation='source-over'})()}}
 /* 2. Ánh sáng theo chuột trên thẻ */
 document.addEventListener('mousemove',function(e){var t=e.target.closest&&e.target.closest('.product-card,.cc,.tcard');if(t){var r=t.getBoundingClientRect();t.style.setProperty('--mx',e.clientX-r.left+'px');t.style.setProperty('--my',e.clientY-r.top+'px')}},{passive:true});
-/* 3. Tìm kiếm bằng giọng nói (vi-VN) */
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition,sb=$('.search-bar button'),si=$('#si');
-if(SR&&sb&&si){var m=document.createElement('button');m.id='micB';m.type='button';m.title='Tìm bằng giọng nói';m.textContent='🎤';sb.before(m);
-m.onclick=function(){var r=new SR();r.lang='vi-VN';r.onstart=function(){m.classList.add('on');toast('🎤 Đang nghe… hãy nói tên sản phẩm')};r.onend=function(){m.classList.remove('on')};
-r.onresult=function(e){si.value=e.results[0][0].transcript;si.dispatchEvent(new Event('input',{bubbles:true}));si.focus()};r.onerror=function(){toast('Không nhận được giọng nói, thử lại nhé')};try{r.start()}catch(x){}}}
 /* 4. Về đầu trang + vòng tiến độ cuộn */
 var tb=document.createElement('button');tb.id='topB';tb.setAttribute('aria-label','Về đầu trang');tb.innerHTML='<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" stroke="var(--line)"/><circle id="topC" cx="24" cy="24" r="21" stroke="var(--p)" stroke-dasharray="132" stroke-dashoffset="132" stroke-linecap="round"/></svg>↑';
 document.body.appendChild(tb);tb.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
@@ -2792,7 +2783,6 @@ L.innerHTML=it.map(function(x,i){return'<a class="'+(i==sel?'sel':'')+'" data-i=
 function open(){cm.classList.add('on');ci.value='';sel=0;list();ci.focus()}function close(){cm.classList.remove('on')}
 ci.oninput=function(){sel=0;list()};cm.onclick=function(e){if(e.target===cm)close();var a=e.target.closest('a[data-i]');if(a){close();L._it[a.dataset.i].f()}};
 document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='k'){e.preventDefault();cm.classList.contains('on')?close():open()}else if(cm.classList.contains('on')){if(e.key=='Escape')close();else if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();sel=(sel+(e.key=='ArrowDown'?1:-1)+L._it.length)%L._it.length;list()}else if(e.key=='Enter'&&L._it[sel]){close();L._it[sel].f()}}});
-var sb=$('.search-bar button');if(sb){var k=document.createElement('kbd');k.className='kb';k.textContent='Ctrl K';k.style.cursor='pointer';k.onclick=open;sb.before(k)}
 })();
 
 
