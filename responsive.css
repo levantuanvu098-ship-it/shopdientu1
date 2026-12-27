@@ -763,3 +763,32 @@ html { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .v24-promo-page .v24-promo-layer::before { animation: none; }
 }
+
+/* Featured products: make the formerly empty right side a restrained video stage. */
+#page-promotions .promo-hero {
+  position: relative; min-height: 280px; overflow: hidden; flex-wrap: nowrap !important;
+  gap: clamp(20px,3vw,48px) !important; background: #0b1121 !important;
+  border: 1px solid rgba(150,170,218,.16);
+  box-shadow: 0 22px 45px -32px rgba(5,13,33,.8) !important;
+}
+#page-promotions .promo-hero > div:first-child { position: relative; z-index: 1; flex: 1 1 36%; min-width: 0; }
+#page-promotions .promo-hero h1 { line-height: 1.1; text-wrap: balance; }
+#page-promotions .featured-video-frame {
+  position: relative; flex: 1 1 58%; min-width: 0; aspect-ratio: 8 / 3;
+  overflow: hidden; border-radius: 14px; background: #0b1121;
+  border: 1px solid rgba(202,209,243,.25); box-shadow: 0 20px 46px rgba(0,0,0,.33);
+}
+#page-promotions .featured-video-frame video,
+#page-promotions .featured-video-still { width: 100%; height: 100%; object-fit: cover; display: block; }
+#page-promotions .featured-video-still { display: none; }
+@media (max-width: 700px) {
+  #page-promotions .promo-hero { flex-direction: column; align-items: stretch !important; min-height: 0;
+    padding: 20px !important; margin: 16px 0 20px !important; gap: 16px !important; }
+  #page-promotions .promo-hero h1 { font-size: clamp(1.35rem,5vw,2rem) !important; }
+  #page-promotions .promo-hero p { font-size: .78rem; }
+  #page-promotions .featured-video-frame { flex: auto; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #page-promotions .featured-video-frame video { display: none; }
+  #page-promotions .featured-video-still { display: block; }
+}

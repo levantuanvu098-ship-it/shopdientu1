@@ -15,7 +15,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%23f43f5e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M36 8 18 36h11l-3 20 20-30H34z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%23f43f5e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M36 8 18 36h11l-3 20 20-30H34z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="bai.css?v=11">
-<link rel="stylesheet" href="responsive.css?v=19">
+<link rel="stylesheet" href="responsive.css?v=20">
 <title>TechMart – Siêu thị công nghệ chính hãng | Giá tốt mỗi ngày</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -186,6 +186,10 @@
 <div class="promo-hero" style="background:linear-gradient(135deg,#dc2626,#f43f5e);border-radius:24px;padding:40px;color:#fff;margin:28px 0 32px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;box-shadow:0 20px 40px -10px rgba(244,63,94,0.4)">
   <div><h1 style="font-size:2.5rem;font-weight:800">Flash Sale</h1><p>Giảm đến 40% sản phẩm công nghệ chính hãng.</p></div>
   <div><div style="font-weight:700;margin-bottom:8px">KẾT THÚC SAU</div><div class="countdown" style="display:flex;gap:10px"><div class="cd" style="background:rgba(0,0,0,.3);padding:10px 16px;border-radius:10px;text-align:center"><b id="cdH" style="display:block;font-size:1.5rem">02</b><span style="font-size:.65rem;text-transform:uppercase">Giờ</span></div><div class="cd" style="background:rgba(0,0,0,.3);padding:10px 16px;border-radius:10px;text-align:center"><b id="cdM" style="display:block;font-size:1.5rem">45</b><span style="font-size:.65rem;text-transform:uppercase">Phút</span></div><div class="cd" style="background:rgba(0,0,0,.3);padding:10px 16px;border-radius:10px;text-align:center"><b id="cdS" style="display:block;font-size:1.5rem">30</b><span style="font-size:.65rem;text-transform:uppercase">Giây</span></div></div></div>
+  <div class="featured-video-frame" aria-label="Video giới thiệu chín mẫu laptop, điện thoại, phụ kiện và linh kiện từ hình ảnh khách hàng cung cấp">
+    <video id="featuredEditVideo" muted loop playsinline preload="metadata" poster="assets/featured-edit-poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/featured-edit.mp4" type="video/mp4"></video>
+    <img class="featured-video-still" src="assets/featured-edit-poster.jpg" alt="Ảnh giới thiệu ROG Zephyrus Duo" loading="lazy">
+  </div>
 </div>
 <div class="product-grid"></div></div>
 <div class="page-view" id="page-stores"><button class="back-btn" data-route="home">← Quay lại</button><h1 class="page-title">Hệ thống cửa hàng</h1>
@@ -350,6 +354,7 @@
 <script src="pinterest-products.js?v=4"></script>
 <script src="bai.js?v=29" defer></script>
 <script src="category-promo.js?v=4" defer></script>
+<script src="featured-video.js?v=1" defer></script>
 <script src="shipping.js?v=1" defer></script>
 <script src="spotlight.js?v=3" defer></script>
 </body>

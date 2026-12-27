@@ -9,7 +9,7 @@ const js = fs.readFileSync(path.join(root, 'bai.js'), 'utf8');
 
 test('responsive stylesheet loads after the legacy rules with a mobile viewport', () => {
   assert.match(html, /name="viewport" content="width=device-width, initial-scale=1/);
-  assert.match(html, /bai\.css\?v=11"[\s\S]*responsive\.css\?v=19"/);
+  assert.match(html, /bai\.css\?v=11"[\s\S]*responsive\.css\?v=20"/);
   assert.match(css, /html \{ overflow-x: clip; \}/);
   for (const width of [1100, 950, 768, 520, 360]) assert.match(css, new RegExp(`max-width: ${width}px`));
 });
@@ -107,7 +107,7 @@ test('the six supplied product ads play as a looping video in the desktop hero',
 });
 
 test('home category cards use ad-inspired tones and reliable vector icons without disturbing phone grid', () => {
-  assert.match(html, /responsive\.css\?v=19/);
+  assert.match(html, /responsive\.css\?v=20/);
   for (const category of ['phone', 'laptop', 'component', 'audio']) {
     assert.match(css, new RegExp(`#homeCats \\.cc\\[data-route="${category}"\\] \\{ --cat-icon: url`));
   }
@@ -118,7 +118,7 @@ test('home category cards use ad-inspired tones and reliable vector icons withou
 });
 
 test('home category mini-stages show catalog cutouts on larger screens without breaking phone density', () => {
-  assert.match(html, /responsive\.css\?v=19/);
+  assert.match(html, /responsive\.css\?v=20/);
   assert.match(html, /bai\.js\?v=29/);
   assert.match(js, /class="cat-stage"/);
   assert.match(css, /#homeCats \.cat-stage \{ position: absolute/);
@@ -131,7 +131,7 @@ test('home category mini-stages show catalog cutouts on larger screens without b
 });
 
 test('home category detail chips and stage grid stay off the four-column phone cards', () => {
-  assert.match(html, /responsive\.css\?v=19/);
+  assert.match(html, /responsive\.css\?v=20/);
   assert.match(html, /bai\.js\?v=29/);
   assert.match(js, /var categoryDetails=\{phone:\['Smartphone','Tablet'\]/);
   assert.match(js, /c\.querySelector\('p'\)\.after\(detail\)/);
@@ -142,7 +142,7 @@ test('home category detail chips and stage grid stay off the four-column phone c
 
 test('category advertisement uses all supplied scenes in the title-side slot', () => {
   const promo = fs.readFileSync(path.join(root, 'category-promo.js'), 'utf8');
-  assert.match(html, /responsive\.css\?v=19/);
+  assert.match(html, /responsive\.css\?v=20/);
   assert.match(html, /category-promo\.js\?v=4" defer/);
   assert.match(promo, /\['monitor',0\],\['phone',8\],\['laptop',5\],\['component',4\],\['audio',7\]/);
   assert.match(promo, /page\.classList\.add\('v24-promo-page'\)/);
@@ -165,4 +165,18 @@ test('category showcase auto-rotates without numeric count, progress meter or pa
   assert.doesNotMatch(promo, /v24-promo-count|v24-promo-toggle|v24-promo-progress|restartProgress/);
   assert.doesNotMatch(css, /\.v24-promo-page \.v24-promo-count|\.v24-promo-page \.v24-promo-toggle|\.v24-promo-page \.v24-promo-progress/);
   assert.match(promo, /!reduced/);
+});
+
+
+test('featured product hero plays the supplied-image edit without hiding its heading', () => {
+  assert.match(html, /id="featuredEditVideo"[^>]*poster="assets\/featured-edit-poster\.jpg"/);
+  assert.match(html, /src="assets\/featured-edit\.mp4" type="video\/mp4"/);
+  assert.match(html, /featured-video\.js\?v=1/);
+  assert.match(css, /#page-promotions \.featured-video-frame/);
+  assert.match(css, /prefers-reduced-motion: reduce/);
+  const player = fs.readFileSync(path.join(root, 'featured-video.js'), 'utf8');
+  assert.match(player, /page\.classList\.contains\('active'\)/);
+  assert.match(player, /motion\.matches/);
+  assert.ok(fs.statSync(path.join(root, 'assets/featured-edit.mp4')).size > 100_000);
+  assert.equal(fs.readdirSync(path.join(root, 'assets/featured-source')).filter(f => f.endsWith('.jpg')).length, 9);
 });
