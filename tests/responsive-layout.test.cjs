@@ -9,7 +9,7 @@ const js = fs.readFileSync(path.join(root, 'bai.js'), 'utf8');
 
 test('responsive stylesheet loads after the legacy rules with a mobile viewport', () => {
   assert.match(html, /name="viewport" content="width=device-width, initial-scale=1/);
-  assert.match(html, /bai\.css\?v=11"[\s\S]*responsive\.css\?v=16"/);
+  assert.match(html, /bai\.css\?v=11"[\s\S]*responsive\.css\?v=17"/);
   assert.match(css, /html \{ overflow-x: clip; \}/);
   for (const width of [1100, 950, 768, 520, 360]) assert.match(css, new RegExp(`max-width: ${width}px`));
 });
@@ -85,7 +85,7 @@ test('phone home skips the hero and video while header controls retain visible i
 
 test('search bar omits microphone controls and Ctrl K badge while retaining search', () => {
   assert.match(html, /<input id="si"[^>]*><button>Tìm<\/button>/);
-  assert.match(html, /bai\.js\?v=27/);
+  assert.match(html, /bai\.js\?v=28/);
   assert.doesNotMatch(js, /className:'pk-mic'|m\.id='micB'|k\.textContent='Ctrl K'/);
   assert.match(js, /si\.focus\(\)/);
 });
@@ -107,7 +107,7 @@ test('the six supplied product ads play as a looping video in the desktop hero',
 });
 
 test('home category cards use ad-inspired tones and reliable vector icons without disturbing phone grid', () => {
-  assert.match(html, /responsive\.css\?v=16/);
+  assert.match(html, /responsive\.css\?v=17/);
   for (const category of ['phone', 'laptop', 'component', 'audio']) {
     assert.match(css, new RegExp(`#homeCats \\.cc\\[data-route="${category}"\\] \\{ --cat-icon: url`));
   }
@@ -118,8 +118,8 @@ test('home category cards use ad-inspired tones and reliable vector icons withou
 });
 
 test('home category mini-stages show catalog cutouts on larger screens without breaking phone density', () => {
-  assert.match(html, /responsive\.css\?v=16/);
-  assert.match(html, /bai\.js\?v=27/);
+  assert.match(html, /responsive\.css\?v=17/);
+  assert.match(html, /bai\.js\?v=28/);
   assert.match(js, /class="cat-stage"/);
   assert.match(css, /#homeCats \.cat-stage \{ position: absolute/);
   assert.match(css, /#homeCats \.cc \{\s*height: 342px; min-height: 342px/);
@@ -128,4 +128,14 @@ test('home category mini-stages show catalog cutouts on larger screens without b
   for (const category of ['phone', 'laptop', 'component', 'audio']) {
     assert.ok(fs.statSync(path.join(root, `assets/category-showcase/${category}.webp`)).size > 5000);
   }
+});
+
+test('home category detail chips and stage grid stay off the four-column phone cards', () => {
+  assert.match(html, /responsive\.css\?v=17/);
+  assert.match(html, /bai\.js\?v=28/);
+  assert.match(js, /var categoryDetails=\{phone:\['Smartphone','Tablet'\]/);
+  assert.match(js, /c\.querySelector\('p'\)\.after\(detail\)/);
+  assert.match(css, /#homeCats \.cat-stage::before \{ content: ''; position: absolute/);
+  assert.match(css, /#homeCats \.cat-details span \{ padding: 5px 9px/);
+  assert.match(css, /@media \(max-width: 520px\) \{\s*#homeCats \.cat-details \{ display: none; \}/);
 });

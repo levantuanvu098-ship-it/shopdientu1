@@ -2895,6 +2895,8 @@ var by=function(c){return products.filter(function(p){return p.cat==c}).sort(fun
 /* 1. Thẻ danh mục: xem nhanh 3 sản phẩm, số lượng, đơn hôm nay */
 document.querySelectorAll('#homeCats .cc').forEach(function(c,i){var k=c.dataset.route||c.getAttribute('data-route');if(!k)return;var L=by(k);if(!L.length)return;var n=120+L.length%90+i*37;
 c.insertAdjacentHTML('afterbegin','<div class="cat-stage" aria-hidden="true"><span class="cat-orbit"></span><span class="cat-floor"></span><img class="cat-hero-img" src="assets/category-showcase/'+k+'.webp" alt="" loading="lazy"></div>');
+var categoryDetails={phone:['Smartphone','Tablet'],laptop:['Văn phòng','Gaming'],component:['CPU / GPU','RAM / SSD'],audio:['Tai nghe','Loa & phụ kiện']};
+var detail=document.createElement('div');detail.className='cat-details';detail.innerHTML=categoryDetails[k].map(function(label){return '<span>'+label+'</span>'}).join('');c.querySelector('p').after(detail);
 var x=document.createElement('div');x.className='ccx';x.innerHTML='<div class="ccx-th">'+L.slice(0,3).map(function(p){return'<img src="'+getProductImage(p,100)+'" alt="" data-id="'+p.id+'" title="'+p.name.replace(/"/g,'')+'">'}).join('')+'</div><span class="ccx-n"><b>'+L.length+'</b> sản phẩm</span><span class="ccx-go">→</span>';
 var h=document.createElement('span');h.className='ccx-hot';h.innerHTML='🔥 <b>'+n+'</b> đơn hôm nay';c.append(x,h);
 x.onclick=function(e){var im=e.target.closest('img');if(im){e.stopPropagation();openProduct(+im.dataset.id)}};
