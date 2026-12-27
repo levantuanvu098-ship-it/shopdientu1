@@ -624,3 +624,33 @@ html { overflow-x: clip; }
   #homeCats .cc:nth-child(2) .cat-hero-img { height: 125px; }
   #homeCats .cc:nth-child(3) .cat-hero-img { height: 122px; }
 }
+
+/* Finishing details for the four category stages: a restrained technical grid,
+   light markers and quick category tags, without adding copy to the phone row. */
+@media (min-width: 521px) {
+  #homeCats .cc { height: 390px; min-height: 390px; }
+  #homeCats .cat-stage::before { content: ''; position: absolute; z-index: 0; left: 6%; right: 6%; bottom: -6px;
+    height: 88px; background:
+      repeating-linear-gradient(90deg,rgba(var(--cat-rgb),.16) 0 1px,transparent 1px 22px),
+      repeating-linear-gradient(0deg,rgba(var(--cat-rgb),.12) 0 1px,transparent 1px 19px);
+    transform: perspective(155px) rotateX(62deg); transform-origin: bottom;
+    -webkit-mask-image: linear-gradient(transparent,black 75%);
+    mask-image: linear-gradient(transparent,black 75%); }
+  #homeCats .cat-stage::after { content: ''; position: absolute; z-index: 0; right: 14%; top: 21%;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--cat-ink);
+    box-shadow: 0 0 10px 4px rgba(var(--cat-rgb),.5); }
+  #homeCats .cat-orbit { outline: 1px solid rgba(var(--cat-rgb),.1); outline-offset: 10px; }
+  #homeCats .cat-details { position: relative; z-index: 2; display: flex; align-items: center; gap: 6px;
+    flex-wrap: wrap; min-height: 24px; margin-top: 12px; }
+  #homeCats .cat-details span { padding: 5px 9px; border-radius: 99px;
+    border: 1px solid rgba(var(--cat-rgb),.31); background: rgba(var(--cat-rgb),.12);
+    color: var(--cat-ink); font-size: .63rem; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+  #homeCats .ccx { margin-top: 13px; }
+}
+@media (min-width: 521px) and (max-width: 650px) {
+  #homeCats .cat-details { gap: 4px; }
+  #homeCats .cat-details span { padding: 4px 7px; font-size: .57rem; }
+}
+@media (max-width: 520px) {
+  #homeCats .cat-details { display: none; }
+}
