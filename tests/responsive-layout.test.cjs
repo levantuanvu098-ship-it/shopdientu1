@@ -9,7 +9,7 @@ const js = fs.readFileSync(path.join(root, 'bai.js'), 'utf8');
 
 test('responsive stylesheet loads after the legacy rules with a mobile viewport', () => {
   assert.match(html, /name="viewport" content="width=device-width, initial-scale=1/);
-  assert.match(html, /bai\.css\?v=11"[\s\S]*responsive\.css\?v=17"/);
+  assert.match(html, /bai\.css\?v=11"[\s\S]*responsive\.css\?v=18"/);
   assert.match(css, /html \{ overflow-x: clip; \}/);
   for (const width of [1100, 950, 768, 520, 360]) assert.match(css, new RegExp(`max-width: ${width}px`));
 });
@@ -107,7 +107,7 @@ test('the six supplied product ads play as a looping video in the desktop hero',
 });
 
 test('home category cards use ad-inspired tones and reliable vector icons without disturbing phone grid', () => {
-  assert.match(html, /responsive\.css\?v=17/);
+  assert.match(html, /responsive\.css\?v=18/);
   for (const category of ['phone', 'laptop', 'component', 'audio']) {
     assert.match(css, new RegExp(`#homeCats \\.cc\\[data-route="${category}"\\] \\{ --cat-icon: url`));
   }
@@ -118,7 +118,7 @@ test('home category cards use ad-inspired tones and reliable vector icons withou
 });
 
 test('home category mini-stages show catalog cutouts on larger screens without breaking phone density', () => {
-  assert.match(html, /responsive\.css\?v=17/);
+  assert.match(html, /responsive\.css\?v=18/);
   assert.match(html, /bai\.js\?v=28/);
   assert.match(js, /class="cat-stage"/);
   assert.match(css, /#homeCats \.cat-stage \{ position: absolute/);
@@ -131,11 +131,27 @@ test('home category mini-stages show catalog cutouts on larger screens without b
 });
 
 test('home category detail chips and stage grid stay off the four-column phone cards', () => {
-  assert.match(html, /responsive\.css\?v=17/);
+  assert.match(html, /responsive\.css\?v=18/);
   assert.match(html, /bai\.js\?v=28/);
   assert.match(js, /var categoryDetails=\{phone:\['Smartphone','Tablet'\]/);
   assert.match(js, /c\.querySelector\('p'\)\.after\(detail\)/);
   assert.match(css, /#homeCats \.cat-stage::before \{ content: ''; position: absolute/);
   assert.match(css, /#homeCats \.cat-details span \{ padding: 5px 9px/);
   assert.match(css, /@media \(max-width: 520px\) \{\s*#homeCats \.cat-details \{ display: none; \}/);
+});
+
+test('monitor category advertisement uses all supplied scenes in the title-side slot', () => {
+  const promo = fs.readFileSync(path.join(root, 'category-promo.js'), 'utf8');
+  assert.match(html, /responsive\.css\?v=18/);
+  assert.match(html, /category-promo\.js\?v=1" defer/);
+  assert.match(promo, /document\.getElementById\('page-monitor'\)/);
+  assert.match(promo, /title\.insertAdjacentElement\('afterend', banner\)/);
+  assert.match(promo, /setInterval\(advance, 6000\)/);
+  assert.match(promo, /prefers-reduced-motion: reduce/);
+  assert.match(css, /#page-monitor \.v24-promo \{ position: absolute; top: 0; left: 255px; right: 0; height: 155px/);
+  assert.match(css, /#page-monitor \.v24-promo-layer\.is-leaving \{ opacity: 0; transform: translateX\(-36px\) scale\(1\.06\); filter: blur\(14px\)/);
+  assert.match(css, /@media \(max-width: 950px\) \{\s*#page-monitor \.v24-promo \{ position: relative/);
+  const images = fs.readdirSync(path.join(root, 'assets/category-promo')).filter(n => /^\d\d\.webp$/.test(n));
+  assert.equal(images.length, 11);
+  for (const file of images) assert.ok(fs.statSync(path.join(root, 'assets/category-promo', file)).size > 10_000);
 });
