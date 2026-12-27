@@ -9,7 +9,7 @@ const js = fs.readFileSync(path.join(root, 'bai.js'), 'utf8');
 
 test('responsive stylesheet loads after the legacy rules with a mobile viewport', () => {
   assert.match(html, /name="viewport" content="width=device-width, initial-scale=1/);
-  assert.match(html, /bai\.css\?v=11"[\s\S]*responsive\.css\?v=20"/);
+  assert.match(html, /bai\.css\?v=11"[\s\S]*responsive\.css\?v=21"/);
   assert.match(css, /html \{ overflow-x: clip; \}/);
   for (const width of [1100, 950, 768, 520, 360]) assert.match(css, new RegExp(`max-width: ${width}px`));
 });
@@ -85,7 +85,7 @@ test('phone home skips the hero and video while header controls retain visible i
 
 test('search bar omits microphone controls and Ctrl K badge while retaining search', () => {
   assert.match(html, /<input id="si"[^>]*><button>Tìm<\/button>/);
-  assert.match(html, /bai\.js\?v=29/);
+  assert.match(html, /bai\.js\?v=30/);
   assert.doesNotMatch(js, /className:'pk-mic'|m\.id='micB'|k\.textContent='Ctrl K'/);
   assert.match(js, /si\.focus\(\)/);
 });
@@ -107,7 +107,7 @@ test('the six supplied product ads play as a looping video in the desktop hero',
 });
 
 test('home category cards use ad-inspired tones and reliable vector icons without disturbing phone grid', () => {
-  assert.match(html, /responsive\.css\?v=20/);
+  assert.match(html, /responsive\.css\?v=21/);
   for (const category of ['phone', 'laptop', 'component', 'audio']) {
     assert.match(css, new RegExp(`#homeCats \\.cc\\[data-route="${category}"\\] \\{ --cat-icon: url`));
   }
@@ -118,8 +118,8 @@ test('home category cards use ad-inspired tones and reliable vector icons withou
 });
 
 test('home category mini-stages show catalog cutouts on larger screens without breaking phone density', () => {
-  assert.match(html, /responsive\.css\?v=20/);
-  assert.match(html, /bai\.js\?v=29/);
+  assert.match(html, /responsive\.css\?v=21/);
+  assert.match(html, /bai\.js\?v=30/);
   assert.match(js, /class="cat-stage"/);
   assert.match(css, /#homeCats \.cat-stage \{ position: absolute/);
   assert.match(css, /#homeCats \.cc \{\s*height: 342px; min-height: 342px/);
@@ -131,8 +131,8 @@ test('home category mini-stages show catalog cutouts on larger screens without b
 });
 
 test('home category detail chips and stage grid stay off the four-column phone cards', () => {
-  assert.match(html, /responsive\.css\?v=20/);
-  assert.match(html, /bai\.js\?v=29/);
+  assert.match(html, /responsive\.css\?v=21/);
+  assert.match(html, /bai\.js\?v=30/);
   assert.match(js, /var categoryDetails=\{phone:\['Smartphone','Tablet'\]/);
   assert.match(js, /c\.querySelector\('p'\)\.after\(detail\)/);
   assert.match(css, /#homeCats \.cat-stage::before \{ content: ''; position: absolute/);
@@ -142,11 +142,11 @@ test('home category detail chips and stage grid stay off the four-column phone c
 
 test('category advertisement uses all supplied scenes in the title-side slot', () => {
   const promo = fs.readFileSync(path.join(root, 'category-promo.js'), 'utf8');
-  assert.match(html, /responsive\.css\?v=20/);
+  assert.match(html, /responsive\.css\?v=21/);
   assert.match(html, /category-promo\.js\?v=4" defer/);
   assert.match(promo, /\['monitor',0\],\['phone',8\],\['laptop',5\],\['component',4\],\['audio',7\]/);
   assert.match(promo, /page\.classList\.add\('v24-promo-page'\)/);
-  assert.match(html, /bai\.js\?v=29/);
+  assert.match(html, /bai\.js\?v=30/);
   assert.match(fs.readFileSync(path.join(root, 'bai.js'), 'utf8'), /k === 'phone' \? 'Điện thoại' : cats\[k\]\[1\]/);
   assert.match(promo, /title\.insertAdjacentElement\('afterend', banner\)/);
   assert.match(promo, /setInterval\(advance, 6000\)/);
@@ -183,4 +183,14 @@ test('featured product hero plays the supplied-image edit without hiding its hea
   assert.doesNotMatch(edit, /cv2\.putText|COLLECTION/);
   assert.match(edit, /def transition\(/);
   assert.match(edit, /planes = \[/);
+});
+
+
+test('the storefront defaults to an accessible black theme across routes and devices', () => {
+  assert.match(html, /<html lang="vi" data-theme="dark">/);
+  assert.match(html, /name="color-scheme" content="dark"/);
+  assert.match(html, /name="theme-color" content="#07080b"/);
+  assert.doesNotMatch(js, /dataset\.theme\s*=\s*'light'/);
+  assert.match(css, /:root\[data-theme="dark"\] \{\s*color-scheme: dark;[\s\S]*?--bg: #07080b; --card: #121419/);
+  assert.match(css, /:root\[data-theme="dark"\] \.main-header/);
 });
