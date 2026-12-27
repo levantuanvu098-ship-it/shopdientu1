@@ -160,7 +160,7 @@ function picsumUrl(p, w = 600, h = 600) {
   return `https://picsum.photos/seed/${seed}/${w}/${h}`;
 }
 // Script block 1
-(function(){try{localStorage.removeItem('tm_theme')}catch(e){}document.documentElement.dataset.theme='light';var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#f5f4ef'})()
+(function(){document.documentElement.dataset.theme='dark';var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#07080b'})()
 
 
 // Script block 2
@@ -1698,8 +1698,6 @@ Object.keys(cats).forEach(k => {
   };
   bar.addEventListener('change', draw); draw();
 });
-
-document.documentElement.dataset.theme = 'light';
 
 window.addEventListener('scroll', () => { document.getElementById('prog').style.width = (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) * 100) + '%'; });
 const spN = ['Minh Anh', 'Quốc Bảo', 'Thu Hà', 'Văn Long', 'Ngọc Trâm', 'Đức Thịnh', 'Phương Linh', 'Hoàng Nam'], spC = ['TP.HCM', 'Hà Nội', 'Đà Nẵng', 'Cần Thơ', 'Biên Hòa', 'Hải Phòng', 'Nha Trang'];
