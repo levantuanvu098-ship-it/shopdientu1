@@ -169,8 +169,8 @@ test('category showcase auto-rotates without numeric count, progress meter or pa
 
 
 test('featured product hero plays the supplied-image edit without hiding its heading', () => {
-  assert.match(html, /id="featuredEditVideo"[^>]*poster="assets\/featured-edit-poster\.jpg"/);
-  assert.match(html, /src="assets\/featured-edit\.mp4" type="video\/mp4"/);
+  assert.match(html, /id="featuredEditVideo"[^>]*poster="assets\/featured-edit-poster\.jpg\?v=2"/);
+  assert.match(html, /src="assets\/featured-edit\.mp4\?v=2" type="video\/mp4"/);
   assert.match(html, /featured-video\.js\?v=1/);
   assert.match(css, /#page-promotions \.featured-video-frame/);
   assert.match(css, /prefers-reduced-motion: reduce/);
@@ -179,4 +179,8 @@ test('featured product hero plays the supplied-image edit without hiding its hea
   assert.match(player, /motion\.matches/);
   assert.ok(fs.statSync(path.join(root, 'assets/featured-edit.mp4')).size > 100_000);
   assert.equal(fs.readdirSync(path.join(root, 'assets/featured-source')).filter(f => f.endsWith('.jpg')).length, 9);
+  const edit = fs.readFileSync(path.join(root, 'scripts/build-featured-video.py'), 'utf8');
+  assert.doesNotMatch(edit, /cv2\.putText|COLLECTION/);
+  assert.match(edit, /def transition\(/);
+  assert.match(edit, /planes = \[/);
 });
