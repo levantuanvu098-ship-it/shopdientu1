@@ -857,6 +857,8 @@ const cats = {
   audio: ['🎧','Âm thanh & Phụ kiện','Tai nghe, loa, chuột, bàn phím'],
   monitor: ['🖵','Màn hình','Màn hình 4K, Gaming, Đồ họa']
 };
+const CATEGORY_ICON = {phone:'smartphone',laptop:'laptop',component:'cpu',audio:'headphones',monitor:'monitor'};
+const categoryIcon = k => `<span class="category-icon" aria-hidden="true"><svg class="ui-icon" focusable="false"><use href="assets/ui-icons.svg?v=2#${CATEGORY_ICON[k]}"></use></svg></span>`;
 
 const card = p => `
   <div class="product-card" data-id="${p.id}">
@@ -885,7 +887,7 @@ const sug = p => `
 
 const catCard = k => `
   <div class="cc" data-route="${k}">
-    <div class="cc-i">${k === 'phone' ? '<span class="cat-logo cat-phone" aria-hidden="true"></span>' : k === 'laptop' ? '<span class="cat-logo cat-laptop" aria-hidden="true"></span>' : k === 'monitor' ? '<span class="cat-logo cat-monitor" aria-hidden="true"></span>' : k === 'component' ? '<span class="cat-logo cat-component" aria-hidden="true"></span>' : cats[k][0]}</div>
+    <div class="cc-i">${categoryIcon(k)}</div>
     <h3>${cats[k][1]}</h3>
     <p>${cats[k][2]}</p>
   </div>`;
@@ -1079,7 +1081,7 @@ Object.keys(cats).forEach(k => {
   const d = document.createElement('div');
   d.className = 'page-view';
   d.id = 'page-' + k;
-  d.innerHTML = `<button class="back-btn" data-route="home">← Quay lại</button><h1 class="page-title">${cats[k][0]} ${k === 'phone' ? 'Điện thoại' : k === 'audio' ? 'Âm thanh' : cats[k][1]}</h1><div class="product-grid"></div>`;
+  d.innerHTML = `<button class="back-btn" data-route="home">← Quay lại</button><h1 class="page-title"><span class="category-heading">${categoryIcon(k)}<span class="category-name">${k === 'phone' ? 'Điện thoại' : k === 'audio' ? 'Âm thanh' : cats[k][1]}</span></span></h1><div class="product-grid"></div>`;
   main.appendChild(d);
 });
 
@@ -1810,7 +1812,7 @@ const QC = [['phone', '📱', 'Điện thoại', '#6366f1,#8b5cf6'], ['laptop', 
 
 let catF = 'all';
 const chips = document.getElementById('catChips');
-chips.innerHTML = '<button class="on" data-c="all">Tất cả</button>' + Object.keys(cats).map(k => `<button data-c="${k}">${cats[k][0]} ${QC.find(q => q[0] === k)[2]}</button>`).join('');
+chips.innerHTML = '<button class="on" data-c="all">Tất cả</button>' + Object.keys(cats).map(k => `<button data-c="${k}">${categoryIcon(k)} ${QC.find(q => q[0] === k)[2]}</button>`).join('');
 chips.onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; catF = b.dataset.c; chips.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); applyFilterAndRender(true); };
 applyFilterAndRender = function (resetPage = true) {
   if (resetPage) currentPage = 1;
@@ -2162,7 +2164,7 @@ const qz=document.createElement('div');qz.className='overlay';qz.id='qzM';
 qz.innerHTML='<div class="modal qv-modal" style="max-width:680px;flex-direction:column;padding:30px;max-height:92vh;overflow:auto"><button class="close-modal" id="qzX" aria-label="Đóng">✕</button><div id="qzB"></div></div>';
 document.body.appendChild(qz);
 const QS=[
- {t:'Bạn đang tìm sản phẩm gì?',o:Object.keys(cats).map(k=>[k,cats[k][0]+' '+cats[k][1]])},
+ {t:'Bạn đang tìm sản phẩm gì?',o:Object.keys(cats).map(k=>[k,cats[k][1]])},
  {t:'Ngân sách của bạn?',o:[['0-5','Dưới 5 triệu'],['5-15','5 – 15 triệu'],['15-30','15 – 30 triệu'],['30-999','Trên 30 triệu']]},
  {t:'Bạn ưu tiên điều gì nhất?',o:[['best','🏆 Nhiều người chọn'],['sale','💸 Giảm giá sâu'],['pro','💎 Cao cấp nhất trong tầm giá']]}
 ];

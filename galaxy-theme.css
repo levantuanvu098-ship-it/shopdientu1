@@ -797,3 +797,48 @@ html[data-theme="dark"] #page-brands .brand-facts::before {
 @media (min-width: 901px) {
   .v24-cat .v24-side { position: sticky; top: calc(96px + env(safe-area-inset-top, 0px)); }
 }
+
+/* Category pictograms use the same navy outlined tile and fine-stroke vector
+   language as the header controls, instead of platform-dependent emoji. */
+.category-icon {
+  display: inline-grid; place-items: center; flex: none;
+  width: 46px; height: 46px; border: 1px solid rgba(164,183,250,.34);
+  border-radius: 12px; color: #e3eaff;
+  background: linear-gradient(150deg,#263261,#171d3f 75%);
+  box-shadow: inset 0 1px rgba(255,255,255,.12),0 6px 18px -12px rgba(7,11,34,.7);
+}
+.category-icon .ui-icon { width: 23px; height: 23px; stroke-width: 1.85; }
+.v24-cat .page-title .category-heading {
+  display: inline-flex; align-items: center; gap: 11px;
+  min-width: 0; line-height: 1.2;
+}
+.v24-cat .page-title .category-name { min-width: 0; }
+/* The card itself is the tile: avoid a second nested outline inside it. */
+#homeCats .cc-i,#allCats .cc-i {
+  display: grid; place-items: center;
+  border: 1px solid rgba(164,183,250,.34) !important;
+  background: linear-gradient(150deg,#263261,#171d3f 75%) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.12),0 6px 18px -12px rgba(7,11,34,.7);
+}
+#homeCats .cc-i .category-icon,#allCats .cc-i .category-icon {
+  width: 100%; height: 100%; border: 0; border-radius: inherit;
+  background: none; box-shadow: none; color: #e3eaff !important;
+}
+#homeCats .cc-i .ui-icon,#allCats .cc-i .ui-icon {
+  width: 55%; height: 55%;
+}
+/* Retire the earlier solid-mask headphone glyph, not the entire card. */
+#homeCats .cc[data-route="audio"] .cc-i::before { content: none !important; display: none !important; }
+.cat-chips button .category-icon {
+  width: 25px; height: 25px; margin-right: 5px;
+  border-radius: 7px; vertical-align: middle;
+}
+.cat-chips button .category-icon .ui-icon { width: 14px; height: 14px; }
+@media (max-width: 520px) {
+  .v24-cat .page-title .category-heading { display: inline-flex; gap: 8px; }
+  .v24-cat .page-title .category-icon { width: 32px; height: 32px; border-radius: 9px; }
+  .v24-cat .page-title .category-icon .ui-icon { width: 17px; height: 17px; }
+  #homeCats .cc-i .ui-icon,#allCats .cc-i .ui-icon { width: 58%; height: 58%; }
+  .cat-chips button .category-icon { width: 20px; height: 20px; margin-right: 2px; }
+  .cat-chips button .category-icon .ui-icon { width: 12px; height: 12px; }
+}
