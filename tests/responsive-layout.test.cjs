@@ -85,7 +85,7 @@ test('phone home skips the hero and video while header controls retain visible i
 
 test('search bar omits microphone controls and Ctrl K badge while retaining search', () => {
   assert.match(html, /<input id="si"[^>]*><button>Tìm<\/button>/);
-  assert.match(html, /bai\.js\?v=42/);
+  assert.match(html, /bai\.js\?v=43/);
   assert.doesNotMatch(js, /className:'pk-mic'|m\.id='micB'|k\.textContent='Ctrl K'/);
   assert.match(js, /si\.focus\(\)/);
 });
@@ -119,7 +119,7 @@ test('home category cards use ad-inspired tones and reliable vector icons withou
 
 test('home category mini-stages show catalog cutouts on larger screens without breaking phone density', () => {
   assert.match(html, /responsive\.css\?v=24/);
-  assert.match(html, /bai\.js\?v=42/);
+  assert.match(html, /bai\.js\?v=43/);
   assert.match(js, /class="cat-stage"/);
   assert.match(css, /#homeCats \.cat-stage \{ position: absolute/);
   assert.match(css, /#homeCats \.cc \{\s*height: 342px; min-height: 342px/);
@@ -132,7 +132,7 @@ test('home category mini-stages show catalog cutouts on larger screens without b
 
 test('home category detail chips and stage grid stay off the four-column phone cards', () => {
   assert.match(html, /responsive\.css\?v=24/);
-  assert.match(html, /bai\.js\?v=42/);
+  assert.match(html, /bai\.js\?v=43/);
   assert.match(js, /var categoryDetails=\{phone:\['Smartphone','Tablet'\]/);
   assert.match(js, /c\.querySelector\('p'\)\.after\(detail\)/);
   assert.match(css, /#homeCats \.cat-stage::before \{ content: ''; position: absolute/);
@@ -146,7 +146,7 @@ test('category advertisement uses all supplied scenes in the title-side slot', (
   assert.match(html, /category-promo\.js\?v=4" defer/);
   assert.match(promo, /\['monitor',0\],\['phone',8\],\['laptop',5\],\['component',4\],\['audio',7\]/);
   assert.match(promo, /page\.classList\.add\('v24-promo-page'\)/);
-  assert.match(html, /bai\.js\?v=42/);
+  assert.match(html, /bai\.js\?v=43/);
   assert.match(fs.readFileSync(path.join(root, 'bai.js'), 'utf8'), /k === 'phone' \? 'Điện thoại' : k === 'audio' \? 'Âm thanh' : cats\[k\]\[1\]/);
   assert.match(promo, /title\.insertAdjacentElement\('afterend', banner\)/);
   assert.match(promo, /setInterval\(advance, 6000\)/);
@@ -191,7 +191,7 @@ test('galaxy palette loads after the existing responsive layout', () => {
   assert.match(html, /<html lang="vi" data-theme="dark">/);
   assert.match(html, /name="color-scheme" content="dark"/);
   assert.match(html, /name="theme-color" content="#090b25"/);
-  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=14"/);
+  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=15"/);
   assert.match(js, /document\.documentElement\.dataset\.theme='dark'/);
   assert.match(palette, /--bg: #090b25; --card: #151934/);
   assert.match(palette, /--p: #72dafa; --pd: #5535ab;[\s\S]*?--acc: #ffb35f; --burnt: #ff6fae/);
@@ -360,4 +360,29 @@ test('demo shopping makes its limits explicit without invented rating or order c
   assert.doesNotMatch(js, /trk\('Purchase'/);
   assert.doesNotMatch(js, /aggregateRating:|availability: 'https:\/\/schema.org\/InStock'/);
   assert.match(shipping, /ĐƠN THỬ TRÊN TRÌNH DUYỆT/);
+});
+
+
+test('product gallery replaces speculative widgets with a focused accessible lightbox', () => {
+  const theme = fs.readFileSync(path.join(root, 'galaxy-theme.css'), 'utf8');
+  assert.match(js, /gallery-guide/);
+  assert.match(js, /aria-current/);
+  assert.match(js, /aria-modal','true'/);
+  assert.match(js, /touchend/);
+  assert.match(js, /closeGallery\(\)/);
+  assert.doesNotMatch(js, /id="pkEta"|id="pkAl"|id="pkGb"/);
+  assert.match(theme, /#page-product \.zoomwrap::after/);
+  assert.match(theme, /#pkLb2 \{ z-index: 13000/);
+});
+
+
+test('home discovery reports real catalog counts without invented testimonials', () => {
+  const theme = fs.readFileSync(path.join(root, 'galaxy-theme.css'), 'utf8');
+  assert.match(html, /id="browseStatus" role="status" aria-live="polite"/);
+  assert.doesNotMatch(html, /class="cnt-sec"|class="testiS"/);
+  assert.match(js, /document\.getElementById\('browseStatus'\)\.textContent/);
+  assert.match(js, /Math\.min\(end,filteredProducts\.length\)/);
+  assert.match(js, /btn\.setAttribute\('aria-pressed'/);
+  assert.match(js, /saleFilter\.disabled = true/);
+  assert.match(theme, /#page-home \.browse-status/);
 });

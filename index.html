@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%23f43f5e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M36 8 18 36h11l-3 20 20-30H34z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="bai.css?v=13">
 <link rel="stylesheet" href="responsive.css?v=24">
-<link rel="stylesheet" href="galaxy-theme.css?v=14">
+<link rel="stylesheet" href="galaxy-theme.css?v=15">
 <title>TechMart – Siêu thị công nghệ chính hãng | Giá tốt mỗi ngày</title>
 </head>
 <body>
@@ -150,16 +150,11 @@
   </div>
 </div>
 <div class="cat-chips" id="catChips"></div>
+<p class="browse-status" id="browseStatus" role="status" aria-live="polite"></p>
 <div class="product-grid" id="allProductsGrid"></div>
 <button id="loadMoreBtn">Xem thêm sản phẩm</button>
 <section id="recentSec" style="display:none"><h2 class="h2">🕘 Bạn vừa xem</h2><div class="flash-row rec-row" id="recentRow"></div></section>
 
-<section class="cnt-sec" style="margin-top:70px"><div class="stats">
-<div><b data-n="2000" data-s="+">0</b><span>Sản phẩm chính hãng</span></div><div><b data-n="70" data-s="+">0</b><span>Thương hiệu đối tác</span></div><div><b data-n="150000" data-s="+">0</b><span>Khách hàng tin dùng</span></div><div><b data-n="49" data-s="★" data-d="1">0</b><span>Điểm đánh giá trung bình</span></div></div></section>
-<section class="testiS"><div class="sec-h"><h2>💬 Khách hàng nói gì về TechMart</h2><p>Hơn 150.000 khách hàng đã tin tưởng mua sắm mỗi năm</p></div><div class="testi">
-<div class="tcard"><span class="st">★★★★★</span><p>Mua laptop gaming ở đây giá tốt hơn hẳn chỗ khác, giao trong ngày và còn tặng kèm chuột. Nhân viên tư vấn rất nhiệt tình.</p><div class="who"><i>M</i><div><b>Minh Quân</b><span>TP.HCM · Mua Laptop ASUS ROG</span></div></div></div>
-<div class="tcard"><span class="st">★★★★★</span><p>Đặt iPhone trả góp 0% duyệt chỉ vài phút. Máy nguyên seal, bảo hành chính hãng đầy đủ. Sẽ ủng hộ lâu dài.</p><div class="who"><i>H</i><div><b>Thu Hà</b><span>Hà Nội · Mua iPhone 15</span></div></div></div>
-<div class="tcard"><span class="st">★★★★☆</span><p>Build PC từ linh kiện ở đây rất ổn, được tư vấn cấu hình hợp túi tiền. Đổi trả dễ dàng khi có lỗi nhỏ.</p><div class="who"><i>L</i><div><b>Văn Long</b><span>Đà Nẵng · Mua VGA RTX 4070</span></div></div></div></div></section>
 <section class="shipS" aria-label="Vận chuyển đơn hàng">
   <div class="shipS-copy"><span class="ship-eyebrow">📦 THEO DÕI HÀNH TRÌNH</span><h2>Đơn hàng đang ở đâu?</h2><p>Xem các bước đóng gói, trung chuyển, giao nhận và thời điểm cập nhật trên bản đồ tương tác.</p><button type="button" class="ship-go" data-route="track">Theo dõi vận chuyển <span aria-hidden="true">→</span></button><small>Đơn thật chỉ hiển thị mốc đã lưu; các chặng mẫu là minh họa, không phải GPS của hãng giao hàng.</small></div>
   <div class="shipS-visual" aria-hidden="true"><div class="ship-path"></div><span>📦<b>Đóng gói</b></span><span>🏢<b>Kho trung chuyển</b></span><span>🚚<b>Đang di chuyển</b></span><span>📍<b>Điểm giao</b></span></div>
@@ -335,7 +330,7 @@
 <div id="bgx"></div>
 <script src="real-products.js?v=29"></script>
 <script src="pinterest-products.js?v=4"></script>
-<script src="bai.js?v=42" defer></script>
+<script src="bai.js?v=43" defer></script>
 <script src="category-promo.js?v=4" defer></script>
 <script src="featured-video.js?v=1" defer></script>
 <script src="shipping.js?v=2" defer></script>
