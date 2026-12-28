@@ -1372,7 +1372,7 @@ function navigate(r) {
       current.removeAttribute('aria-hidden');
       destination.classList.remove('route-entering');
       stage.classList.remove('route-switching');
-    }, 520);
+    }, 650);
   }
   window.scrollTo({ top: 0, behavior: current === destination && !reduceMotion ? 'smooth' : 'instant' });
   if (destination.id === 'page-promotions') countdown();
