@@ -12,7 +12,7 @@
     return new Intl.DateTimeFormat('vi-VN', {dateStyle:'short', timeStyle:'short'}).format(new Date(value));
   };
   const steps = [
-    ['01', 'Đã tạo đơn', 'Đơn hàng đã được ghi nhận trên thiết bị này.'],
+    ['01', 'Đã tạo đơn', 'Đơn thử chỉ được lưu trên trình duyệt này; không gửi đến cửa hàng.'],
     ['02', 'Đóng gói', 'Chưa có xác nhận từ kho.'],
     ['03', 'Đến trạm trung chuyển', 'Chưa có dữ liệu trạm.'],
     ['04', 'Đang vận chuyển', 'Chưa có vị trí từ đơn vị vận chuyển.'],
@@ -33,15 +33,15 @@
   }
   function recent() {
     const orders = readOrders().filter(o => o && typeof o.code === 'string');
-    $('shipRecent').innerHTML = orders.length ? `<span>Đơn đã lưu trên thiết bị:</span>${orders.slice(0, 5).map(o => `<button type="button" data-ship-code="${clean(o.code)}">${clean(o.code)}</button>`).join('')}` : '<span>Chưa có đơn hàng trên trình duyệt này. Bạn có thể xem đơn mẫu.</span>';
+    $('shipRecent').innerHTML = orders.length ? `<span>Đơn thử trên thiết bị:</span>${orders.slice(0, 5).map(o => `<button type="button" data-ship-code="${clean(o.code)}">${clean(o.code)}</button>`).join('')}` : '<span>Chưa có đơn hàng trên trình duyệt này. Bạn có thể xem đơn mẫu.</span>';
   }
   function showOrder(order) {
     const date = fmtTime(order.createdAt);
     const legacy = !date && order.date ? clean(order.date) + ' · không lưu giờ' : 'Chưa có thời điểm lưu';
     const items = Array.isArray(order.items) ? order.items.map(clean).join(' · ') : '';
-    $('trkRes').innerHTML = `<div class="ship-result-head"><div><span class="ship-eyebrow">ĐƠN HÀNG ĐÃ LƯU</span><h2>${clean(order.code)}</h2><p>${items || 'Không có chi tiết sản phẩm.'}</p></div><span class="ship-pill">● Đã tạo đơn · chưa có dữ liệu vận chuyển</span></div>
-      <div class="ship-layout"><div class="ship-panel"><h3>Hành trình đơn hàng</h3><p class="ship-muted">Chỉ hiển thị mốc có dữ liệu thực sự được lưu. Các bước còn lại đang chờ đơn vị vận chuyển cập nhật.</p><ol class="ship-timeline">${steps.map(([number, title, detail], i) => `<li class="${i ? 'pending' : 'done'}"><span class="ship-dot">${number}</span><div><strong>${title}</strong><p>${i ? detail : steps[0][2]}</p><time>${i ? 'Chưa có thời gian' : date || legacy}</time></div></li>`).join('')}</ol></div>
-      <div class="ship-side"><div class="ship-panel ship-notice"><h3>🔔 Thông báo</h3><p>Đã ghi nhận mã đơn ${clean(order.code)}${date ? ' lúc ' + date : ''}.</p><small>Chưa có thông báo đến trạm. Website không thể tự gửi thông báo từ hãng vận chuyển khi chưa được kết nối API.</small></div><div class="ship-panel ship-map">${map('Việt Nam')}</div></div></div>`;
+    $('trkRes').innerHTML = `<div class="ship-result-head"><div><span class="ship-eyebrow">ĐƠN THỬ TRÊN TRÌNH DUYỆT</span><h2>${clean(order.code)}</h2><p>${items || 'Không có chi tiết sản phẩm.'}</p></div><span class="ship-pill">● Đơn thử · không có vận chuyển thật</span></div>
+      <div class="ship-layout"><div class="ship-panel"><h3>Hành trình đơn hàng</h3><p class="ship-muted">Chỉ hiển thị mốc có dữ liệu thực sự được lưu. Không có kết nối đến đơn vị vận chuyển.</p><ol class="ship-timeline">${steps.map(([number, title, detail], i) => `<li class="${i ? 'pending' : 'done'}"><span class="ship-dot">${number}</span><div><strong>${title}</strong><p>${i ? detail : steps[0][2]}</p><time>${i ? 'Chưa có thời gian' : date || legacy}</time></div></li>`).join('')}</ol></div>
+      <div class="ship-side"><div class="ship-panel ship-notice"><h3>🔔 Thông báo</h3><p>Đã lưu mã đơn thử ${clean(order.code)}${date ? ' lúc ' + date : ''}.</p><small>Chưa có thông báo đến trạm. Website không thể tự gửi thông báo từ hãng vận chuyển khi chưa được kết nối API.</small></div><div class="ship-panel ship-map">${map('Việt Nam')}</div></div></div>`;
   }
   function showExample() {
     $('trkRes').innerHTML = `<div class="ship-result-head"><div><span class="ship-eyebrow">CHẾ ĐỘ XEM THỬ · DỮ LIỆU MINH HỌA</span><h2>Hành trình mẫu</h2><p>Đây không phải đơn hàng thật. Mốc thời gian và địa điểm bên dưới chỉ để xem cách giao diện hoạt động.</p></div><span class="ship-pill">Mẫu minh họa · không cập nhật trực tiếp</span></div>
