@@ -191,7 +191,7 @@ test('galaxy palette loads after the existing responsive layout', () => {
   assert.match(html, /<html lang="vi" data-theme="dark">/);
   assert.match(html, /name="color-scheme" content="dark"/);
   assert.match(html, /name="theme-color" content="#090b25"/);
-  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=16"/);
+  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=17"/);
   assert.match(js, /document\.documentElement\.dataset\.theme='dark'/);
   assert.match(palette, /--bg: #090b25; --card: #151934/);
   assert.match(palette, /--p: #72dafa; --pd: #5535ab;[\s\S]*?--acc: #ffb35f; --burnt: #ff6fae/);
@@ -397,4 +397,13 @@ test('category headers use real catalog counts with compact phone fallback', () 
   assert.match(theme, /@media \(max-width: 520px\) \{[\s\S]*?\.page-title \.category-facts \{ display: none;/);
   assert.match(theme, /#page-home \.perk \{/);
   assert.match(theme, /#page-product \.pd-total \{ box-shadow: inset 3px 0/);
+});
+
+
+test('desktop brand filters stick while product results scroll without trapping body overflow', () => {
+  const theme = fs.readFileSync(path.join(root, 'galaxy-theme.css'), 'utf8');
+  assert.match(theme, /@supports \(overflow: clip\) \{[\s\S]*?body \{ overflow-x: clip; \}/);
+  assert.match(theme, /@media \(min-width: 901px\) \{[\s\S]*?\.v24-cat \.v24-side \{ position: sticky;/);
+  const legacy = fs.readFileSync(path.join(root, 'bai.css'), 'utf8');
+  assert.match(legacy, /@media\(max-width:900px\)[\s\S]*?\.v24-side\{display:none;position:static/);
 });

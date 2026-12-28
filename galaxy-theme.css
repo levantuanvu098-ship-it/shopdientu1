@@ -786,3 +786,14 @@ html[data-theme="dark"] #page-brands .brand-facts::before {
 @media (max-width: 520px) {
   html[data-theme="dark"] #page-brands .brand-facts { font-size: .7rem; margin: -4px 0 11px; }
 }
+
+/* Keep the category brand filters anchored while products scroll past.
+   overflow-x:hidden on body creates a non-scrolling overflow container and
+   silently disables position:sticky on descendants. clip avoids that while
+   retaining the horizontal-bleed guard. Phone filters remain in normal flow. */
+@supports (overflow: clip) {
+  body { overflow-x: clip; }
+}
+@media (min-width: 901px) {
+  .v24-cat .v24-side { position: sticky; top: calc(96px + env(safe-area-inset-top, 0px)); }
+}
