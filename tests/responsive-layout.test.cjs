@@ -191,13 +191,15 @@ test('galaxy palette loads after the existing responsive layout', () => {
   assert.match(html, /<html lang="vi" data-theme="dark">/);
   assert.match(html, /name="color-scheme" content="dark"/);
   assert.match(html, /name="theme-color" content="#090b25"/);
-  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=1"/);
+  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=2"/);
   assert.match(js, /document\.documentElement\.dataset\.theme='dark'/);
   assert.match(palette, /--bg: #090b25; --card: #151934/);
   assert.match(palette, /--p: #72dafa; --pd: #5535ab;[\s\S]*?--acc: #ffb35f; --burnt: #ff6fae/);
   assert.match(palette, /#homeCats \.cc:nth-child\(4\)/);
   assert.match(palette, /@keyframes galaxyAurora[\s\S]*hue-rotate\(360deg\)/);
   assert.match(palette, /body::after \{[\s\S]*?galaxyAurora 32s/);
+  assert.match(palette, /background-image: url\('assets\/flow-ribbons\.svg'\), url\('assets\/flow-ribbons\.svg'\)/);
+  assert.match(palette, /linear-gradient\(125deg,#392470,#1d407f 30%,#166b70 52%,#764477 75%,#804250\)/);
   assert.match(palette, /prefers-reduced-motion: reduce[\s\S]*body::after \{ animation: none !important/);
 });
 
