@@ -85,7 +85,7 @@ test('phone home skips the hero and video while header controls retain visible i
 
 test('search bar omits microphone controls and Ctrl K badge while retaining search', () => {
   assert.match(html, /<input id="si"[^>]*><button>Tìm<\/button>/);
-  assert.match(html, /bai\.js\?v=33/);
+  assert.match(html, /bai\.js\?v=34/);
   assert.doesNotMatch(js, /className:'pk-mic'|m\.id='micB'|k\.textContent='Ctrl K'/);
   assert.match(js, /si\.focus\(\)/);
 });
@@ -119,7 +119,7 @@ test('home category cards use ad-inspired tones and reliable vector icons withou
 
 test('home category mini-stages show catalog cutouts on larger screens without breaking phone density', () => {
   assert.match(html, /responsive\.css\?v=24/);
-  assert.match(html, /bai\.js\?v=33/);
+  assert.match(html, /bai\.js\?v=34/);
   assert.match(js, /class="cat-stage"/);
   assert.match(css, /#homeCats \.cat-stage \{ position: absolute/);
   assert.match(css, /#homeCats \.cc \{\s*height: 342px; min-height: 342px/);
@@ -132,7 +132,7 @@ test('home category mini-stages show catalog cutouts on larger screens without b
 
 test('home category detail chips and stage grid stay off the four-column phone cards', () => {
   assert.match(html, /responsive\.css\?v=24/);
-  assert.match(html, /bai\.js\?v=33/);
+  assert.match(html, /bai\.js\?v=34/);
   assert.match(js, /var categoryDetails=\{phone:\['Smartphone','Tablet'\]/);
   assert.match(js, /c\.querySelector\('p'\)\.after\(detail\)/);
   assert.match(css, /#homeCats \.cat-stage::before \{ content: ''; position: absolute/);
@@ -146,7 +146,7 @@ test('category advertisement uses all supplied scenes in the title-side slot', (
   assert.match(html, /category-promo\.js\?v=4" defer/);
   assert.match(promo, /\['monitor',0\],\['phone',8\],\['laptop',5\],\['component',4\],\['audio',7\]/);
   assert.match(promo, /page\.classList\.add\('v24-promo-page'\)/);
-  assert.match(html, /bai\.js\?v=33/);
+  assert.match(html, /bai\.js\?v=34/);
   assert.match(fs.readFileSync(path.join(root, 'bai.js'), 'utf8'), /k === 'phone' \? 'Điện thoại' : k === 'audio' \? 'Âm thanh' : cats\[k\]\[1\]/);
   assert.match(promo, /title\.insertAdjacentElement\('afterend', banner\)/);
   assert.match(promo, /setInterval\(advance, 6000\)/);
@@ -186,15 +186,15 @@ test('featured product hero plays the supplied-image edit without hiding its hea
 });
 
 
-test('black and electric-lime palette loads after the existing responsive layout', () => {
-  const neon = fs.readFileSync(path.join(root, 'neon-theme.css'), 'utf8');
+test('emerald and citrus palette loads after the existing responsive layout', () => {
+  const palette = fs.readFileSync(path.join(root, 'citrus-theme.css'), 'utf8');
   assert.match(html, /<html lang="vi" data-theme="dark">/);
   assert.match(html, /name="color-scheme" content="dark"/);
-  assert.match(html, /name="theme-color" content="#090a08"/);
-  assert.match(html, /responsive\.css\?v=24"[\s\S]*neon-theme\.css\?v=1"/);
+  assert.match(html, /name="theme-color" content="#012619"/);
+  assert.match(html, /responsive\.css\?v=24"[\s\S]*citrus-theme\.css\?v=1"/);
   assert.match(js, /document\.documentElement\.dataset\.theme='dark'/);
-  assert.match(neon, /--bg: #090b08; --card: #151812/);
-  assert.match(neon, /--p: #bfff18/);
-  assert.match(neon, /#homeCats \.cc:nth-child\(4\)/);
-  assert.match(neon, /prefers-reduced-motion: reduce/);
+  assert.match(palette, /--bg: #012619; --card: #073627/);
+  assert.match(palette, /--p: #03a688; --pd: #025940;[\s\S]*?--acc: #f29f05; --burnt: #d96704/);
+  assert.match(palette, /#homeCats \.cc:nth-child\(4\)/);
+  assert.match(palette, /prefers-reduced-motion: reduce/);
 });
