@@ -600,3 +600,58 @@ html[data-theme="dark"] .v24-cat .v24-more:focus-visible { outline: 2px solid va
 @media print {
   html[data-theme="dark"] .v24-cat.v24-promo-page > .page-title { background: none; box-shadow: none; }
 }
+
+/* Purchase focus: keep the galaxy in the surroundings, not over the item
+   being evaluated. Product cards appear immediately without repeated blur,
+   lift, shine or image scaling; hover/focus gets a quiet outline instead. */
+html[data-theme="dark"] .product-card .product-image img {
+  animation: none !important; filter: none; will-change: auto;
+}
+html[data-theme="dark"] .product-card,
+html[data-theme="dark"] .product-card:hover {
+  transform: none !important; box-shadow: none !important;
+}
+html[data-theme="dark"] .product-card:hover,
+html[data-theme="dark"] .product-card:focus-within {
+  border-color: rgba(114,218,250,.55) !important;
+}
+html[data-theme="dark"] .product-card:hover::before,
+html[data-theme="dark"] .product-card::before { display: none !important; }
+html[data-theme="dark"] .product-card:hover .product-image {
+  box-shadow: none; }
+html[data-theme="dark"] .product-card:hover .product-image img {
+  transform: none !important; filter: none !important;
+}
+html[data-theme="dark"] .product-card .product-image {
+  background: #1b2043 !important;
+}
+html[data-theme="dark"] .product-card .product-title {
+  color: #f5f6ff; font-weight: 650 !important; line-height: 1.38;
+}
+html[data-theme="dark"] .product-card .product-brand { color: #c7d4f5 !important; }
+html[data-theme="dark"] .product-card .product-price {
+  color: #ffcd91 !important; font-weight: 800 !important;
+}
+html[data-theme="dark"] .product-card .add-cart:hover,
+html[data-theme="dark"] .product-card .cart-add:hover {
+  transform: none; box-shadow: none !important;
+}
+/* The detail page has a clear reading order: name, price, options and total. */
+html[data-theme="dark"] #page-product .pt { color: #f5f6ff; line-height: 1.3; }
+html[data-theme="dark"] #page-product .pbox {
+  border-color: rgba(255,205,145,.4);
+  background: rgba(255,205,145,.075);
+}
+html[data-theme="dark"] #page-product .pbox .pr,
+html[data-theme="dark"] #page-product .pd-total strong { color: #ffcd91 !important; }
+html[data-theme="dark"] #page-product .pd-total {
+  border-color: rgba(114,218,250,.38); background: rgba(114,218,250,.055);
+}
+@media (min-width: 521px) {
+  html[data-theme="dark"] .product-grid .product-card .product-title { font-size: max(.95rem, 14px); }
+  html[data-theme="dark"] .product-grid .product-card .product-price { font-size: max(1.12rem, 17px); }
+}
+@media (max-width: 520px) {
+  /* Preserve the requested four-up grid and its existing compact geometry. */
+  html[data-theme="dark"] .product-grid .product-card .product-title { font-weight: 700 !important; }
+}

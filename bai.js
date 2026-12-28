@@ -1983,14 +1983,6 @@ document.addEventListener('mousemove', e => {
 document.addEventListener('mouseout', e => { const t = e.target.closest('.hero-card:not(.hero-video-card),.tcard'); if (t && !t.contains(e.relatedTarget)) t.style.transform = ''; });
 window.addEventListener('scroll', () => { const d = document.querySelector('.hero-deco'); if (d) d.style.backgroundPosition = `${scrollY * .15}px ${scrollY * .25}px`; }, { passive: true });
 
-function flyToCart(from) {
-  const img = from && from.querySelector('img'), cb = document.getElementById('openCart'); if (!img || !cb) return;
-  const a = img.getBoundingClientRect(), b = cb.getBoundingClientRect(), c = document.createElement('img'); c.src = img.src; c.className = 'fly';
-  Object.assign(c.style, { left: a.left + 'px', top: a.top + 'px', width: Math.min(a.width, 160) + 'px', height: Math.min(a.height, 160) + 'px' }); document.body.appendChild(c);
-  requestAnimationFrame(() => { c.style.transform = `translate(${b.left + b.width / 2 - a.left - Math.min(a.width, 160) / 2}px,${b.top + b.height / 2 - a.top - Math.min(a.height, 160) / 2}px) scale(.12)`; c.style.opacity = '.45'; });
-  setTimeout(() => { c.remove(); cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump'); }, 780);
-}
-const _atc3 = addToCart; addToCart = function (id, e, q) { const n = cart.reduce((a, c) => a + c.qty, 0); _atc3(id, e, q); if (e && e.target && cart.reduce((a, c) => a + c.qty, 0) > n) flyToCart(e.target.closest('.product-card,.qv-modal,#page-product,#stk,.fl-card')); };
 const _uc = updateCart; updateCart = function () { _uc(); const em = document.getElementById('cartCount'); em.classList.remove('pop'); void em.offsetWidth; em.classList.add('pop'); };
 function confetti(n) { for (let i = 0; i < n; i++) { const c = document.createElement('span'); c.className = 'cf'; c.textContent = ['🎉', '✨', '🎊', '💜', '⭐'][i % 5]; c.style.left = Math.random() * 100 + 'vw'; c.style.animationDelay = Math.random() * .6 + 's'; document.body.appendChild(c); setTimeout(() => c.remove(), 3600); } }
 const _ac = applyCoupon; applyCoupon = function () { _ac(); if (coupon) confetti(22); };
@@ -2654,15 +2646,14 @@ d.innerHTML='<div class="sec-h" style="margin:0 0 18px"><h2>🍩 Cơ cấu doanh
 new IntersectionObserver(function(e,ob){if(e[0].isIntersecting){d.querySelectorAll('circle').forEach(function(c){c.style.strokeDasharray=c.dataset.d});ob.disconnect()}}).observe(d);
 d.addEventListener('mouseover',function(e){var t=e.target.closest('[data-i]');d.querySelectorAll('circle').forEach(function(c){c.style.opacity=t&&c.dataset.i!=t.dataset.i?.25:1;c.style.strokeWidth=t&&c.dataset.i==t.dataset.i?32:26});if(t){var x=D[t.dataset.i];$('#dnV').textContent=x[1]+'%';$('#dnL').textContent=x[0]}else{$('#dnV').textContent='2,4 tỷ';$('#dnL').textContent='Tổng doanh thu'}});d.addEventListener('mouseleave',function(){d.dispatchEvent(new Event('mouseover'))})}
 /* 4. Stories kiểu Instagram / TikTok Shop */
-/* 5. Hiệu ứng bay vào giỏ hàng (kiểu AliExpress / Amazon) */
-var _a=window.addToCart;if(_a&&!rm)window.addToCart=function(id,e,q){try{var t=e&&e.target&&e.target.closest?e.target.closest('[class*=card],.qv-modal,#page-product'):null,im=t&&t.querySelector('img'),c=$('#openCart');if(im&&c){var r=im.getBoundingClientRect(),k=c.getBoundingClientRect(),f=document.createElement('img');f.src=im.src;f.className='fly';f.style.left=r.left+r.width/2-35+'px';f.style.top=r.top+r.height/2-35+'px';document.body.appendChild(f);f.animate([{transform:'scale(1)',opacity:1},{transform:'translate('+(k.left-r.left-r.width/2+20)+'px,'+(k.top-r.top-r.height/2+20)+'px) scale(.15) rotate(300deg)',opacity:.4}],{duration:750,easing:'cubic-bezier(.5,-0.3,.7,.5)'}).onfinish=function(){f.remove();c.animate([{transform:'scale(1)'},{transform:'scale(1.35)'},{transform:'scale(1)'}],300)}}}catch(x){}return _a.apply(this,arguments)}
+
 })();
 
 
 // Script block 13
 (function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;var $=function(s){return document.querySelector(s)},hv=matchMedia('(hover:hover)').matches;
 /* 1. Hiện dần theo cuộn, so le (stagger) */
-var SEL='.product-card,.cc,.tcard,.perk,.mk-c,.c2,.sec-h,.h2,.tb,.stats>div,.shipS-visual>span,.flash-row>*,.rec-row>*,.live,.sty,.ref,.news';
+var SEL='.cc,.tcard,.perk,.mk-c,.c2,.sec-h,.h2,.tb,.stats>div,.shipS-visual>span,.flash-row>*,.rec-row>*,.live,.sty,.ref,.news';
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.style.transitionDelay=(el._d||0)+'ms';el.classList.remove('fx-h');io.unobserve(el);setTimeout(function(){el.classList.remove('fx');el.style.transitionDelay=''},1000+(el._d||0))})},{threshold:.06,rootMargin:'0px 0px -30px 0px'});
 function scan(){document.querySelectorAll(SEL).forEach(function(el){if(el._fx)return;el._fx=1;var r=el.getBoundingClientRect();if(r.top<innerHeight||r.bottom<0)return;el._d=(el.parentNode?Array.prototype.indexOf.call(el.parentNode.children,el)%6:0)*80;el.classList.add('fx','fx-h');io.observe(el)})}
 var pend=0,mo=new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;scan()})});var mn=$('#main');mo.observe(mn||document.body,{childList:true,subtree:true});setTimeout(scan,500);
