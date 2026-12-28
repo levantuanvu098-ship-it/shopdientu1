@@ -23,21 +23,6 @@
 <noscript><div class="nojs">Trang cần bật JavaScript để hiển thị sản phẩm và giỏ hàng. Vui lòng bật JavaScript hoặc gọi 1900 1234 để được hỗ trợ.</div></noscript>
 <div id="splash"><div class="sl">⚡</div><b>TechMart</b><div class="sb"><i></i></div></div>
 <div id="bgfx"><i></i><i></i><i></i></div>
-<button id="aiChatBtn" type="button" aria-label="Mở trợ lý TechMart AI" aria-controls="aiChatBox">🤖</button>
-<div id="aiChatBox" role="dialog" aria-label="Trợ lý TechMart AI">
-  <div class="ai-header">
-    <span>🤖 TechMart AI</span>
-    <button id="closeAi" type="button" aria-label="Đóng trợ lý AI" style="color:white;font-size:1.2rem;background:none;border:none;cursor:pointer;">✕</button>
-  </div>
-  <div class="ai-messages" id="aiMessages">
-    <div class="ai-msg bot">Xin Chào bạn cần tôi giúp điều gì?</div>
-  </div>
-  <div class="ai-input-area">
-    <input type="text" id="aiInput" aria-label="Nhập câu hỏi cho trợ lý" placeholder="Nhập câu hỏi..." onkeypress="if(event.key==='Enter') sendAiMessage()">
-    <button onclick="sendAiMessage()">➤</button>
-  </div>
-</div>
-
 <!-- MODAL ĐĂNG NHẬP -->
 <div class="overlay" id="ov"><div class="modal auth" role="dialog" aria-modal="true">
 <button class="close-modal" id="closeM" aria-label="Đóng">✕</button>
@@ -319,8 +304,6 @@
 <div class="overlay" id="exitM"><div class="modal qv-modal" style="max-width:480px;flex-direction:column;align-items:center;padding:40px 30px;text-align:center;background:linear-gradient(160deg,var(--card),rgba(244,63,94,.08))"><button class="close-modal" id="closeExit">✕</button><div style="font-size:3.4rem">🎁</div><h3 style="font-size:1.6rem;font-weight:800;margin:8px 0">Khoan đã! Đừng bỏ lỡ ưu đãi</h3><p style="color:var(--mut);margin-bottom:18px">Nhận ngay mã giảm <b style="color:var(--acc)">15%</b> cho đơn hôm nay. Chỉ dành riêng cho bạn.</p><button class="submit" id="exitGo" style="max-width:280px">Nhận mã EXIT15</button></div></div>
 <div id="cmpBar"><span id="cmpImgs" style="display:flex;gap:6px"></span><button class="go" id="cmpGo" onclick="openCmp()">So sánh</button><button class="clr" onclick="clearCmp()">Xóa</button></div>
 <div class="overlay" id="cmpM"><div class="modal cmp-modal"><button class="close-modal" id="closeCmp">✕</button><h3 style="font-size:1.4rem;font-weight:800">⚖️ So sánh sản phẩm</h3><div id="cmpBody"></div></div></div>
-<button id="wheelBtn" title="Vòng quay may mắn">🎁</button>
-<div class="overlay" id="wheelM"><div class="modal qv-modal" style="max-width:460px;flex-direction:column;align-items:center;padding:34px 28px;text-align:center"><button class="close-modal" id="closeWheel">✕</button><h3 style="font-size:1.5rem;font-weight:800">🎡 Vòng quay may mắn</h3><p style="color:var(--mut);margin:6px 0 22px;font-size:.9rem">Quay để nhận mã giảm giá cho đơn hàng của bạn!</p><div class="wh-wrap"><div class="wh-ptr">▼</div><div class="wh" id="wh"></div></div><button class="submit" id="spinBtn" style="margin-top:22px;max-width:260px">QUAY NGAY</button><div id="whRes" style="margin-top:14px;font-weight:700;min-height:1.4em"></div></div></div>
 <nav id="mbNav"><a data-route="home">🏠<small>Trang chủ</small></a><a data-route="categories">☰<small>Danh mục</small></a><a id="mbCart">🛒<small>Giỏ hàng</small></a><a id="mbWish">♡<small>Yêu thích</small></a><a id="mbAcc">👤<small>Tài khoản</small></a></nav>
 <div class="overlay" id="qv"><div class="modal qv-modal"><button class="close-modal" id="closeQv">✕</button><div id="qvBody" style="display:flex;width:100%"></div></div></div>
 <div id="sp"></div>
@@ -350,7 +333,7 @@
 <div id="bgx"></div>
 <script src="real-products.js?v=29"></script>
 <script src="pinterest-products.js?v=4"></script>
-<script src="bai.js?v=34" defer></script>
+<script src="bai.js?v=35" defer></script>
 <script src="category-promo.js?v=4" defer></script>
 <script src="featured-video.js?v=1" defer></script>
 <script src="shipping.js?v=1" defer></script>

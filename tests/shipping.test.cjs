@@ -26,7 +26,7 @@ test('navigation and local tracking replace Blog and hashed pseudo-status', () =
   assert.match(html, /data-route="track">Vận chuyển<\/a>/);
   assert.doesNotMatch(html, /data-route="blog"|id="page-blog"|id="blogP"/);
   assert.match(html, /shipping\.js\?v=1/);
-  assert.doesNotMatch(app.slice(app.indexOf('function trackOrder()'), app.indexOf('const PR =')), /stringToHash|Math\.random|statuses/);
+  assert.doesNotMatch(app.slice(app.indexOf('function trackOrder()'), app.indexOf("document.getElementById('mbCart')")), /stringToHash|Math\.random|statuses/);
   assert.match(app, /createdAt: new Date\(\)\.toISOString\(\)/);
 });
 

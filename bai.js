@@ -1390,171 +1390,6 @@ function countdown() {
 }
 
 // ============================================================
-// 9. AI HỖ TRỢ KHÁCH HÀNG
-// ============================================================
-const aiChatBtn = document.getElementById('aiChatBtn');
-const aiChatBox = document.getElementById('aiChatBox');
-const aiMessages = document.getElementById('aiMessages');
-const aiInput = document.getElementById('aiInput');
-
-aiChatBtn.onclick = () => { aiChatBox.classList.toggle('active'); };
-document.getElementById('closeAi').onclick = () => { aiChatBox.classList.remove('active'); };
-
-function normalizeText(text) {
-  return text.toLowerCase()
-    .replace(/[.,!?;:()"']/g, '')
-    .replace(/\b(ko|k|hok|khong|khum)\b/g, 'không')
-    .replace(/\b(mik|mình|tôi|tớ|em|anh|chi|chị)\b/g, 'tôi')
-    .replace(/\b(nhé|ạ|ơi|với|giúp|dùm|hộ|đc|được|cần|muốn)\b/g, '')
-    .replace(/\s+/g, ' ').trim();
-}
-
-function extractPrice(text) {
-  const priceKeywords = { 'triệu': 1000000, 'củ': 1000000, 'tr': 1000000, 'nghìn': 1000, 'k': 1000, 'ngàn': 1000, 'tỷ': 1000000000 };
-  let priceLimit = null, isAbove = false;
-  const match = text.match(/(\d+)\s*(triệu|củ|tr|nghìn|k|ngàn|tỷ)/);
-  if (match) {
-    const num = parseInt(match[1]);
-    const unit = match[2];
-    priceLimit = num * (priceKeywords[unit] || 1);
-    if (text.includes('trên') || text.includes('hơn') || text.includes('cao hơn')) isAbove = true;
-  }
-  return { limit: priceLimit, isAbove };
-}
-
-function findProductsByIntent(text) {
-  const cleanText = normalizeText(text);
-  let results = [...products];
-  let intentMsg = "Dưới đây là các sản phẩm phù hợp với nhu cầu của bạn:";
-  
-  const matchedBrand = Object.keys(BRAND_DEFS).find(brand => cleanText.includes(brand.toLowerCase()));
-  if (matchedBrand) {
-    results = results.filter(p => p.brand === matchedBrand);
-    intentMsg = `Các sản phẩm của thương hiệu ${matchedBrand} tại TechMart:`;
-  }
-
-  const catKeywords = {
-    'laptop': ['laptop', 'máy tính', 'pc', 'macbook'],
-    'phone': ['điện thoại', 'smartphone', 'iphone', 'samsung', 'phone'],
-    'audio': ['tai nghe', 'loa', 'âm thanh', 'headphone', 'earbuds'],
-    'component': ['linh kiện', 'vga', 'card', 'cpu', 'ram', 'ssd', 'mainboard'],
-    'monitor': ['màn hình', 'monitor', 'display']
-  };
-  
-  for (const [cat, keywords] of Object.entries(catKeywords)) {
-    if (keywords.some(kw => cleanText.includes(kw))) {
-      results = results.filter(p => p.cat === cat);
-      if (!matchedBrand) intentMsg = `Các sản phẩm ${cats[cat][1]} nổi bật:`;
-      break;
-    }
-  }
-
-  const priceData = extractPrice(cleanText);
-  if (priceData.limit) {
-    if (priceData.isAbove) {
-      results = results.filter(p => p.priceVal >= priceData.limit);
-      intentMsg = `Các sản phẩm có giá trên ${priceData.limit.toLocaleString('vi-VN')}đ:`;
-    } else {
-      results = results.filter(p => p.priceVal <= priceData.limit);
-      intentMsg = `Các sản phẩm có giá dưới ${priceData.limit.toLocaleString('vi-VN')}đ:`;
-    }
-  }
-
-  if (results.length === 0) {
-    results = products.filter(p => p.hot || p.best).slice(0, 4);
-    intentMsg = "Tôi không tìm thấy sản phẩm chính xác, nhưng đây là các mẫu HOT/BEST đang bán chạy:";
-  } else {
-    results.sort((a, b) => (b.best - a.best) || (b.hot - a.hot));
-  }
-
-  return { results: results.slice(0, 3), intentMsg };
-}
-
-function compareProducts(text) {
-  const cleanText = normalizeText(text);
-  const matchedProducts = products.filter(p => cleanText.includes(p.name.toLowerCase()));
-  
-  if (matchedProducts.length < 2) {
-    const keywords = ['iphone', 'samsung', 'macbook', 'asus', 'dell', 'sony', 'xiaomi'];
-    const foundBrands = keywords.filter(k => cleanText.includes(k));
-    if (foundBrands.length >= 2) {
-      const p1 = products.find(p => p.brand.toLowerCase().includes(foundBrands[0]));
-      const p2 = products.find(p => p.brand.toLowerCase().includes(foundBrands[1]));
-      if (p1 && p2) return { p1, p2 };
-    }
-  }
-  
-  if (matchedProducts.length >= 2) return { p1: matchedProducts[0], p2: matchedProducts[1] };
-  return null;
-}
-
-window.sendAiMessage = function() {
-  const text = aiInput.value.trim();
-  if (!text) return;
-  
-  aiMessages.innerHTML += `<div class="ai-msg user">${esc(text)}</div>`;
-  aiInput.value = '';
-  aiMessages.scrollTop = aiMessages.scrollHeight;
-  
-  setTimeout(() => {
-    let reply = "";
-    let results = [];
-    const lower = normalizeText(text);
-    
-    if (lower.includes('chào') || lower.includes('hello') || lower.includes('hi') || lower.includes('alo')) {
-      reply = "Xin Chào bạn cần tôi giúp điều gì?";
-    }
-    else if (lower.includes('so sánh') || lower.includes(' vs ') || lower.includes(' với ')) {
-      const comp = compareProducts(text);
-      if (comp) {
-        const { p1, p2 } = comp;
-        reply = `<b>⚖️ So sánh nhanh:</b><br><br>
-        <b>1. ${p1.name} (${p1.brand})</b><br>
-        - Giá: <span style="color:var(--acc);font-weight:800">${p1.price}</span><br>
-        - Đánh giá: ★ ${pMeta(p1).r}<br><br>
-        <b>2. ${p2.name} (${p2.brand})</b><br>
-        - Giá: <span style="color:var(--acc);font-weight:800">${p2.price}</span><br>
-        - Đánh giá: ★ ${pMeta(p2).r}<br><br>
-        <i>* Gợi ý: ${p1.priceVal < p2.priceVal ? `${p1.name} có giá tốt hơn.` : `${p2.name} có giá tốt hơn.`}</i>`;
-        results = [p1, p2];
-      } else {
-        reply = "Bạn muốn so sánh 2 sản phẩm nào? Vui lòng ghi rõ tên (VD: 'so sánh iPhone 15 và Samsung S24').";
-      }
-    }
-    else if (lower.includes('tư vấn') || lower.includes('gợi ý') || lower.includes('tốt hơn') || lower.includes('cao cấp')) {
-      results = products.filter(p => p.priceVal > 25000000).slice(0, 3);
-      reply = "Nếu bạn muốn một sản phẩm cao cấp hơn, tôi gợi ý các mẫu Flagship sau:";
-    }
-    else if (products.some(p => lower.includes(p.name.toLowerCase()))) {
-      const p = products.find(p => lower.includes(p.name.toLowerCase()));
-      results = [p];
-      reply = `<b>📱 ${p.name}</b><br>- Danh mục: ${cats[p.cat][1]}<br>- Thương hiệu: ${p.brand}<br>- Bảo hành: 12 tháng<br>- Giá: <span style="color:var(--acc);font-weight:800">${p.price}</span><br><br><i>Bạn có muốn mua sản phẩm này không?</i>`;
-    }
-    else {
-      const found = findProductsByIntent(text);
-      results = found.results;
-      reply = found.intentMsg;
-    }
-    
-    let html = `<div class="ai-msg bot">${reply}`;
-    if (results.length > 0) {
-      html += `<div style="margin-top:8px; display:flex; flex-direction:column; gap:8px">`;
-      results.forEach(p => {
-        html += `<div style="background:var(--card); padding:8px; border-radius:8px; display:flex; gap:8px; align-items:center; cursor:pointer; border:1px solid var(--line)" onclick="openProduct(${p.id})">
-          <img src="${getProductImage(p, 50)}" alt="" style="width:40px;height:40px;border-radius:4px;object-fit:contain">
-          <div style="font-size:0.8rem;font-weight:700">${p.name}<br><span style="color:var(--acc)">${p.price}</span></div>
-        </div>`;
-      });
-      html += `</div>`;
-    }
-    html += `</div>`;
-    
-    aiMessages.innerHTML += html;
-    aiMessages.scrollTop = aiMessages.scrollHeight;
-  }, 800);
-};
-
-// ============================================================
 // 10. TÍNH NĂNG THANH TOÁN (CHECKOUT)
 // ============================================================
 let checkoutItems = [];
@@ -1736,22 +1571,6 @@ function trackOrder() {
   if (window.shippingView) window.shippingView.lookup();
 }
 document.getElementById('trkIn').addEventListener('keydown', e => { if (e.key === 'Enter') trackOrder(); });
-
-const PR = [{ t: '50K', c: 'TECH50' }, { t: '10%', c: 'GIAM10' }, { t: '5%', c: 'TECHMART' }, { t: '🍀', c: null }, { t: '100K', c: 'LUCKY100' }, { t: '🚚', c: 'FREESHIP' }];
-COUPONS.LUCKY100 = { t: 'f', v: 100000 }; COUPONS.FREESHIP = { t: 'f', v: 30000 };
-const wh = document.getElementById('wh'); let spun = false, rot = 0;
-wh.innerHTML = PR.map((x, i) => `<span style="transform:translate(-50%,-50%) rotate(${i * 60 + 30}deg) translateY(-88px)">${x.t}</span>`).join('');
-document.getElementById('wheelBtn').onclick = () => document.getElementById('wheelM').classList.add('active');
-document.getElementById('closeWheel').onclick = () => document.getElementById('wheelM').classList.remove('active');
-document.getElementById('wheelM').onclick = e => { if (e.target.id === 'wheelM') e.target.classList.remove('active'); };
-document.getElementById('spinBtn').onclick = function () {
-  if (spun) return; spun = true; this.disabled = true; this.style.opacity = .5;
-  const i = Math.floor(Math.random() * 6); rot += 360 * 5 + (360 - (i * 60 + 30)) + (Math.random() * 30 - 15) - (rot % 360);
-  wh.style.transform = `rotate(${rot}deg)`;
-  setTimeout(() => { const r = PR[i], el = document.getElementById('whRes');
-    if (r.c) { el.innerHTML = `🎉 Chúc mừng! Mã của bạn: <span style="color:var(--acc)">${r.c}</span><br><small style="color:var(--mut)">Đã điền sẵn vào giỏ hàng</small>`; document.getElementById('cpnIn').value = r.c; toast('🎁 Bạn nhận được mã ' + r.c); }
-    else el.textContent = 'Chúc bạn may mắn lần sau! 🍀'; }, 4400);
-};
 
 document.getElementById('mbCart').onclick = () => toggleCart(true);
 document.getElementById('mbWish').onclick = () => document.getElementById('openWish').onclick();
@@ -2458,26 +2277,6 @@ function drawFY(){
 }
 const _rr=renderRecent;renderRecent=function(){_rr();drawFY()};drawFY();
 
-/* ---------- 9. Trợ lý AI: gợi ý nhanh, FAQ, thêm vào giỏ ngay trong chat ---------- */
-const FAQ=[[/đổi trả|hoàn tiền|trả hàng/,'🔄 TechMart đổi trả trong 30 ngày nếu lỗi nhà sản xuất, miễn phí vận chuyển hai chiều. Sản phẩm cần còn đủ phụ kiện và hóa đơn.'],[/bảo hành/,'🛡️ Bảo hành chính hãng: điện thoại 12 tháng, laptop 24 tháng, linh kiện 12–36 tháng tùy hãng.'],[/trả góp/,'💳 Trả góp 0% qua thẻ tín dụng hoặc công ty tài chính, trả trước từ 30%, duyệt trong 5 phút. Bạn có thể xem ước tính ngay trên trang sản phẩm.'],[/giao hàng|vận chuyển|ship|freeship/,'🚚 Miễn phí vận chuyển đơn từ 500.000đ. Giao tiêu chuẩn 2–4 ngày, hỏa tốc 2 giờ nội thành.'],[/mã giảm|voucher|khuyến mãi|coupon/,'🎟️ Bạn có thể thử mã TECH50, GIAM10, TECHMART trong giỏ hàng, hoặc quay Vòng quay may mắn 🎁 để nhận thêm mã.'],[/tra cứu|đơn hàng|theo dõi đơn/,'📦 Vào mục “Tra cứu đơn hàng” trên thanh đầu trang và nhập mã đơn (dạng TM123456).']];
-const _sam=window.sendAiMessage;
-window.sendAiMessage=function(){
-  const t=aiInput.value.trim();if(!t)return;
-  const f=FAQ.find(x=>x[0].test(normalizeText(t)));if(!f)return _sam();
-  aiMessages.insertAdjacentHTML('beforeend',`<div class="ai-msg user">${esc(t)}</div>`);aiInput.value='';aiMessages.scrollTop=aiMessages.scrollHeight;
-  setTimeout(()=>{aiMessages.insertAdjacentHTML('beforeend',`<div class="ai-msg bot">${f[1]}</div>`);aiMessages.scrollTop=aiMessages.scrollHeight},500);
-};
-const chipsBox=document.createElement('div');chipsBox.className='ai-chips';
-chipsBox.innerHTML=['📱 Điện thoại dưới 15 triệu','🎮 Laptop gaming','🎧 Tai nghe chống ồn','💳 Trả góp','🔄 Đổi trả','📦 Tra cứu đơn'].map(t=>`<button type="button">${t}</button>`).join('');
-Q('.ai-input-area').before(chipsBox);
-chipsBox.onclick=e=>{const b=e.target.closest('button');if(!b)return;aiInput.value=b.textContent.replace(/^\S+\s/,'');sendAiMessage()};
-new MutationObserver(()=>{
-  aiMessages.querySelectorAll('div[onclick^="openProduct("]:not([data-x])').forEach(d=>{
-    d.dataset.x=1;const id=d.getAttribute('onclick').match(/\d+/)[0];
-    d.insertAdjacentHTML('beforeend',`<button class="ai-add" aria-label="Thêm vào giỏ" onclick="event.stopPropagation();addToCart(${id},event)">🛒</button>`);
-  });
-}).observe(aiMessages,{childList:true,subtree:true});
-
 /* ---------- 10. Tiện ích: phím Esc, nhãn trợ năng ---------- */
 addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
@@ -3073,7 +2872,7 @@ scan(document);
 new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){n.tagName==='IMG'?fixImg(n):scan(n)}})})}).observe(document.body,{childList:true,subtree:true});
 
 /* 2. Nhãn truy cập cho nút chỉ có icon (kể cả nút render động) */
-var L={'✕':'Đóng','↑':'Lên đầu trang','♡':'Yêu thích','♥':'Bỏ yêu thích','➤':'Gửi','‹':'Trước','›':'Sau','🌙':'Chuyển giao diện sáng/tối','☀️':'Chuyển giao diện sáng/tối','🛒':'Giỏ hàng','🎁':'Vòng quay may mắn'};
+var L={'✕':'Đóng','↑':'Lên đầu trang','♡':'Yêu thích','♥':'Bỏ yêu thích','➤':'Gửi','‹':'Trước','›':'Sau','🌙':'Chuyển giao diện sáng/tối','☀️':'Chuyển giao diện sáng/tối','🛒':'Giỏ hàng'};
 function label(r){(r.querySelectorAll?r.querySelectorAll('button:not([aria-label])'):[]).forEach(function(b){
  var k=(b.firstChild&&b.firstChild.nodeType===3?b.firstChild.nodeValue:b.textContent).trim().slice(0,2).trim();
  if(L[k]&&!b.title)b.setAttribute('aria-label',L[k]);else if(L[k]&&b.title)b.setAttribute('aria-label',b.title);
@@ -3093,10 +2892,10 @@ var ob=document.createElement('div');ob.id='offlineBar';ob.setAttribute('role','
 function net(){ob.classList.toggle('show',!navigator.onLine);if(navigator.onLine&&window.toast&&net.was===false)toast('✅ Đã kết nối lại');net.was=navigator.onLine}
 addEventListener('online',net);addEventListener('offline',net);net();
 
-/* 5. Esc đóng hộp thoại đang mở (modal, giỏ hàng, chatbot) */
+/* 5. Esc đóng hộp thoại đang mở */
 document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;
  var o=document.querySelector('.overlay.active');if(o){var c=o.querySelector('.close-modal');if(c){c.click();return}}
- var ai=document.getElementById('aiChatBox');if(ai&&ai.classList.contains('active')){var x=document.getElementById('closeAi');x&&x.click()}});
+});
 
 /* 6. Tiêu đề tab theo trang đang xem */
 var base=document.title;new MutationObserver(function(){var v=document.querySelector('.page-view.active .page-title');
