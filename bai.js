@@ -1055,6 +1055,7 @@ applyFilterAndRender(true);
 // 4. TRANG THƯƠNG HIỆU (LOGO THẬT)
 // ============================================================
 const allBrands = Object.keys(BRAND_DEFS).filter(b => products.some(p => p.brand === b));
+document.querySelector('#page-brands > .page-title').insertAdjacentHTML('afterend', '<p class="brand-facts">'+allBrands.length+' thương hiệu trong danh mục · '+products.length+' mẫu sản phẩm tham khảo</p>');
 document.getElementById('brandList').innerHTML = allBrands.map(b => {
   const logoUrl = brandLogo(b);
   return `<div class="cc" data-brand="${b}" style="text-align:center">
@@ -2743,6 +2744,7 @@ Object.keys(cats).forEach(function(k){
   var S={brands:{},pr:-1,sale:false,sort:'pop',shown:PAGE};
 
   var title=pg.querySelector('.page-title');
+  title.insertAdjacentHTML('beforeend','<small class="category-facts">'+all.length+' mẫu · '+brands.length+' thương hiệu</small>');
   var name=cats[k][1];
   var bcrumb='<nav class="v24-bc" aria-label="Đường dẫn"><a data-route="home">Trang chủ</a><span aria-hidden="true">›</span><b>'+esc(name)+'</b></nav>';
   pg.insertAdjacentHTML('afterbegin',bcrumb);
