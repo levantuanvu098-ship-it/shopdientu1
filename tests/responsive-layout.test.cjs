@@ -191,7 +191,7 @@ test('galaxy palette loads after the existing responsive layout', () => {
   assert.match(html, /<html lang="vi" data-theme="dark">/);
   assert.match(html, /name="color-scheme" content="dark"/);
   assert.match(html, /name="theme-color" content="#090b25"/);
-  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=11"/);
+  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=12"/);
   assert.match(js, /document\.documentElement\.dataset\.theme='dark'/);
   assert.match(palette, /--bg: #090b25; --card: #151934/);
   assert.match(palette, /--p: #72dafa; --pd: #5535ab;[\s\S]*?--acc: #ffb35f; --burnt: #ff6fae/);
@@ -322,4 +322,15 @@ test('destination-specific transitions replace the old click ripple', () => {
   assert.match(js, /stage\.dataset\.routeStyle = page === 'home'/);
   assert.doesNotMatch(js, /className = 'ripple'|className='rip'|classList\.add\('rp'\)/);
   assert.doesNotMatch(legacy, /\.add-cart:active,\.hero-btn:active|\.ripple \{|\.rip\{/);
+});
+
+
+test('category mastheads share one layout with distinct accessible accents', () => {
+  const theme = fs.readFileSync(path.join(root, 'galaxy-theme.css'), 'utf8');
+  for (const route of ['phone', 'laptop', 'component', 'audio', 'monitor']) {
+    assert.match(theme, new RegExp(`#page-${route}\\s*\\{ --category-accent:`));
+  }
+  assert.match(theme, /\.v24-cat\.v24-promo-page > \.page-title \{/);
+  assert.match(theme, /\.v24-cat\.v24-promo-page \.v24-promo \{/);
+  assert.match(theme, /@media \(max-width: 520px\) \{[\s\S]*?phone layout remains compact/);
 });

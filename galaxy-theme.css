@@ -544,3 +544,59 @@ html[data-theme="dark"] #main[data-route-style="utility"] .page-view.active.rout
   html[data-theme="dark"] #main .page-view.route-leaving { display: none !important; }
   html[data-theme="dark"] #main .page-view.active.route-entering { animation: none !important; }
 }
+
+/* Category identity: one masthead system, five distinct galaxy accents.
+   Reuse the existing customer-supplied imagery in the adjacent promo banner. */
+html[data-theme="dark"] #page-phone     { --category-accent: #78d9f5; --category-rgb: 120,217,245; }
+html[data-theme="dark"] #page-laptop    { --category-accent: #c6a5ff; --category-rgb: 198,165,255; }
+html[data-theme="dark"] #page-component { --category-accent: #ffc28d; --category-rgb: 255,194,141; }
+html[data-theme="dark"] #page-audio     { --category-accent: #ffa8cb; --category-rgb: 255,168,203; }
+html[data-theme="dark"] #page-monitor   { --category-accent: #85e4c8; --category-rgb: 133,228,200; }
+html[data-theme="dark"] .v24-cat.v24-promo-page > .page-title {
+  box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;
+  width: 235px; min-height: 155px; margin: 0 0 20px !important;
+  padding: 38px 17px 22px; border: 1px solid rgba(var(--category-rgb),.28);
+  border-radius: 18px; color: #f5f6ff; font-size: clamp(1.32rem,1.8vw,1.7rem);
+  line-height: 1.2; background: radial-gradient(circle at 90% 5%,rgba(var(--category-rgb),.18),transparent 72%),rgba(19,24,54,.86);
+  box-shadow: inset 0 1px rgba(255,255,255,.09),0 19px 42px -27px rgba(0,0,0,.8);
+  -webkit-text-fill-color: currentColor; background-clip: border-box;
+}
+html[data-theme="dark"] .v24-cat.v24-promo-page > .page-title::before {
+  content: 'KHÁM PHÁ / DANH MỤC'; position: absolute; top: 18px; left: 17px;
+  color: var(--category-accent); font: 750 .59rem/1.3 'Be Vietnam Pro',sans-serif;
+  letter-spacing: .11em;
+}
+html[data-theme="dark"] .v24-cat.v24-promo-page > .page-title::after {
+  content: ''; position: absolute; left: 17px; bottom: 15px; top: auto;
+  width: 42px; height: 3px; margin: 0; border: 0; border-radius: 3px;
+  background: var(--category-accent); animation: none;
+}
+html[data-theme="dark"] .v24-cat.v24-promo-page .v24-promo {
+  border-color: rgba(var(--category-rgb),.35);
+  box-shadow: 0 19px 42px -27px rgba(var(--category-rgb),.35),inset 0 1px rgba(255,255,255,.13);
+}
+html[data-theme="dark"] .v24-cat .v24-bc b,
+html[data-theme="dark"] .v24-cat .v24-cnt b { color: var(--category-accent); }
+html[data-theme="dark"] .v24-cat .v24-opt input { accent-color: var(--category-accent); }
+html[data-theme="dark"] .v24-cat .v24-sort select:focus-visible,
+html[data-theme="dark"] .v24-cat .v24-ftog:focus-visible,
+html[data-theme="dark"] .v24-cat .v24-more:focus-visible { outline: 2px solid var(--category-accent); outline-offset: 2px; }
+@media (max-width: 950px) {
+  html[data-theme="dark"] .v24-cat.v24-promo-page > .page-title {
+    width: 100%; min-height: 0; padding: 30px 18px 18px; margin: 8px 0 12px !important;
+  }
+  html[data-theme="dark"] .v24-cat.v24-promo-page > .page-title::after { bottom: 9px; }
+}
+@media (max-width: 520px) {
+  /* The phone layout remains compact; only a small color cue is added. */
+  html[data-theme="dark"] .v24-cat.v24-promo-page > .page-title {
+    width: 100%; min-height: 0; margin: 2px 0 8px !important;
+    padding: 7px 12px; border-radius: 10px; border-left: 3px solid var(--category-accent);
+    font-size: 1.16rem; background: rgba(var(--category-rgb),.07); box-shadow: none;
+  }
+  html[data-theme="dark"] .v24-cat.v24-promo-page > .page-title::before,
+  html[data-theme="dark"] .v24-cat.v24-promo-page > .page-title::after { display: none !important; }
+}
+@media print {
+  html[data-theme="dark"] .v24-cat.v24-promo-page > .page-title { background: none; box-shadow: none; }
+}
