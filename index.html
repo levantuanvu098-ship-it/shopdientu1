@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%23f43f5e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M36 8 18 36h11l-3 20 20-30H34z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="bai.css?v=12">
 <link rel="stylesheet" href="responsive.css?v=24">
-<link rel="stylesheet" href="galaxy-theme.css?v=6">
+<link rel="stylesheet" href="galaxy-theme.css?v=7">
 <title>TechMart – Siêu thị công nghệ chính hãng | Giá tốt mỗi ngày</title>
 </head>
 <body>
@@ -27,7 +27,7 @@
 <div class="overlay" id="ov"><div class="modal auth" role="dialog" aria-modal="true">
 <button class="close-modal" id="closeM" aria-label="Đóng">✕</button>
 <div class="au-l"><div class="au-bg"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="au-fx" id="auFx"></div>
-<div class="au-brand"><span class="logo-icon">⚡</span>TechMart</div>
+<div class="au-brand"><span class="logo-icon"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/ui-icons.svg#zap"></use></svg></span>TechMart</div>
 <div class="au-trust"><span>Ưu đãi thành viên</span><b>Miễn phí giao hàng</b></div>
 <div class="au-hero"><h3 id="auH"></h3><p id="auP"></p></div>
 <div class="au-perks-title">Quyền lợi dành cho bạn</div>
@@ -66,9 +66,9 @@
 <div class="top-links"><select id="cityS" aria-label="Khu vực giao hàng"><option>📍 TP.HCM</option><option>📍 Hà Nội</option><option>📍 Đà Nẵng</option><option>📍 Cần Thơ</option><option>📍 Biên Hòa</option></select><a data-route="track">📦 Tra cứu đơn hàng</a><a data-route="stores">Cửa hàng</a><a data-route="support">Hỗ trợ 24/7</a></div></div></div>
 
 <header class="main-header"><div class="container header-inner">
-<div class="logo" data-route="home"><div class="logo-icon">⚡</div>TechMart</div>
+<div class="logo" data-route="home"><div class="logo-icon"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/ui-icons.svg#zap"></use></svg></div>TechMart</div>
 <div class="search-wrapper">
-<div class="search-bar"><span>🔍</span><input id="si" type="search" aria-label="Tìm kiếm sản phẩm" enterkeyhint="search" placeholder="Tìm kiếm sản phẩm, thương hiệu..." autocomplete="off"><button>Tìm</button></div>
+<div class="search-bar"><span class="search-symbol"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/ui-icons.svg#search"></use></svg></span><input id="si" type="search" aria-label="Tìm kiếm sản phẩm" enterkeyhint="search" placeholder="Tìm kiếm sản phẩm, thương hiệu..." autocomplete="off"><button>Tìm</button></div>
 <div class="search-dropdown" id="sd">
 <div class="search-section"><div class="search-title">🔥 Danh mục hot</div><div class="search-chips">
 <div class="search-chip" data-route="phone">iPhone 15</div><div class="search-chip" data-route="laptop">MacBook M3</div><div class="search-chip" data-route="component">VGA RTX 4090</div><div class="search-chip" data-route="audio">Tai nghe Sony</div></div></div>
@@ -78,7 +78,7 @@
 <div class="search-section" id="s3" style="display:none"><div class="search-title">Kết quả tìm kiếm</div><div id="sr"></div></div>
 <div class="search-section" id="s4" style="display:none;text-align:center;color:var(--mut)">Không tìm thấy sản phẩm nào phù hợp.</div>
 </div></div>
-<div class="header-actions"><button class="cart-btn" id="openWish" title="Yêu thích">♡<em id="wishCount">0</em></button><button class="cart-btn" id="openCart" title="Giỏ hàng">🛒<em id="cartCount">0</em></button><button class="login-btn" id="openL">👤 Đăng nhập</button></div>
+<div class="header-actions"><button class="cart-btn" id="openWish" title="Yêu thích" aria-label="Yêu thích"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/ui-icons.svg#heart"></use></svg><em id="wishCount">0</em></button><button class="cart-btn" id="openCart" title="Giỏ hàng" aria-label="Giỏ hàng"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/ui-icons.svg#shopping-cart"></use></svg><em id="cartCount">0</em></button><button class="login-btn" id="openL"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/ui-icons.svg#user-round"></use></svg><span class="login-label">Đăng nhập</span></button></div>
 </div></header>
 
 <nav class="main-nav"><div class="container"><button class="nav-all" data-route="categories">☰ Tất cả danh mục</button>
@@ -105,10 +105,10 @@
   </div>
 </div>
 <div class="perks">
-  <div class="perk"><i>🚚</i><div><b>Giao hàng nhanh</b><span>Miễn phí từ 500k</span></div></div>
-  <div class="perk"><i>🛡️</i><div><b>Chính hãng 100%</b><span>Bảo hành tới 24 tháng</span></div></div>
-  <div class="perk"><i>🔄</i><div><b>Đổi trả 30 ngày</b><span>Lỗi là đổi, không lo</span></div></div>
-  <div class="perk"><i>💳</i><div><b>Trả góp 0%</b><span>Duyệt nhanh trong 5 phút</span></div></div>
+  <div class="perk"><i aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/ui-icons.svg#truck"></use></svg></i><div><b>Giao hàng nhanh</b><span>Miễn phí từ 500k</span></div></div>
+  <div class="perk"><i aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/ui-icons.svg#badge-check"></use></svg></i><div><b>Chính hãng 100%</b><span>Bảo hành tới 24 tháng</span></div></div>
+  <div class="perk"><i aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/ui-icons.svg#rotate-ccw"></use></svg></i><div><b>Đổi trả 30 ngày</b><span>Lỗi là đổi, không lo</span></div></div>
+  <div class="perk"><i aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/ui-icons.svg#credit-card"></use></svg></i><div><b>Trả góp 0%</b><span>Duyệt nhanh trong 5 phút</span></div></div>
 </div>
 <div class="marquee"><div class="marquee-track" id="brandMarquee"></div></div>
 <h2 class="h2">✨ Khám phá danh mục</h2><div class="cards" id="homeCats"></div>
@@ -333,7 +333,7 @@
 <div id="bgx"></div>
 <script src="real-products.js?v=29"></script>
 <script src="pinterest-products.js?v=4"></script>
-<script src="bai.js?v=35" defer></script>
+<script src="bai.js?v=36" defer></script>
 <script src="category-promo.js?v=4" defer></script>
 <script src="featured-video.js?v=1" defer></script>
 <script src="shipping.js?v=1" defer></script>
