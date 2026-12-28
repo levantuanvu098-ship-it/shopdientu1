@@ -3551,7 +3551,7 @@ main.container {
 
 html,
 body {
-  background: var(--bg) !important;
+  background-color: var(--bg) !important;
 }
 
 body {

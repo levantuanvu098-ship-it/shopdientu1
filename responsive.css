@@ -792,3 +792,37 @@ html { overflow-x: clip; }
   #page-promotions .featured-video-frame video { display: none; }
   #page-promotions .featured-video-still { display: block; }
 }
+
+/* Slowly cycling pastel canvas with restrained accent shifts. Content surfaces
+   stay neutral so text contrast and product photography are not affected. */
+:root[data-theme="light"] body {
+  background-color: #f5f7fc !important;
+  background-image: linear-gradient(115deg,
+    #e9f3ff 0%, #f4e8fa 25%, #e6f8f1 50%, #fff0e4 75%, #e9f3ff 100%) !important;
+  background-size: 320% 320% !important;
+  background-attachment: fixed !important;
+  animation: v24CanvasColors 24s ease-in-out infinite alternate;
+}
+:root[data-theme="light"] .nav-all,
+:root[data-theme="light"] .search-bar button,
+:root[data-theme="light"] .logo-icon {
+  background-image: linear-gradient(115deg,#b91c50,#6d28d9,#0e7490,#b91c50) !important;
+  background-size: 320% 320% !important;
+  animation: v24AccentColors 18s ease-in-out infinite alternate;
+  color: #fff;
+}
+@keyframes v24CanvasColors {
+  0% { background-position: 0% 40%; }
+  50% { background-position: 58% 65%; }
+  100% { background-position: 100% 30%; }
+}
+@keyframes v24AccentColors {
+  from { filter: hue-rotate(0deg); }
+  to { filter: hue-rotate(90deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="light"] body,
+  :root[data-theme="light"] .nav-all,
+  :root[data-theme="light"] .search-bar button,
+  :root[data-theme="light"] .logo-icon { animation: none !important; }
+}
