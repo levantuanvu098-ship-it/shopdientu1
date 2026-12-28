@@ -191,7 +191,7 @@ test('galaxy palette loads after the existing responsive layout', () => {
   assert.match(html, /<html lang="vi" data-theme="dark">/);
   assert.match(html, /name="color-scheme" content="dark"/);
   assert.match(html, /name="theme-color" content="#090b25"/);
-  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=21"/);
+  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=22"/);
   assert.match(js, /document\.documentElement\.dataset\.theme='dark'/);
   assert.match(palette, /--bg: #090b25; --card: #151934/);
   assert.match(palette, /--p: #72dafa; --pd: #5535ab;[\s\S]*?--acc: #ffb35f; --burnt: #ff6fae/);
@@ -447,4 +447,26 @@ test('active login modal hides only the outer page scrollbar', () => {
   assert.match(theme, /scrollbar-gutter: stable/);
   assert.match(theme, /@media \(max-width: 820px\) \{\n  html:has\(#ov\.active\) \{ scrollbar-gutter: auto/);
   assert.doesNotMatch(theme, /\.modal\.auth \.au-r \{[^}]*overflow-y: hidden/);
+});
+
+
+test('cinematic galaxy wallpaper runs behind glass navigation with a still fallback', () => {
+  const theme = fs.readFileSync(path.join(root, 'galaxy-theme.css'), 'utf8');
+  const motion = fs.readFileSync(path.join(root, 'galaxy-motion.js'), 'utf8');
+  const builder = fs.readFileSync(path.join(root, 'scripts/build-galaxy-motion.py'), 'utf8');
+  assert.match(html, /id="galaxyFilm" aria-hidden="true"/);
+  assert.match(html, /id="galaxyMotionVideo" muted autoplay loop playsinline preload="metadata"/);
+  assert.match(html, /assets\/galaxy-motion\.mp4/);
+  assert.match(html, /galaxy-motion\.js\?v=1/);
+  assert.ok(fs.statSync(path.join(root, 'assets/galaxy-motion.mp4')).size > 100_000);
+  assert.ok(fs.existsSync(path.join(root, 'assets/galaxy-motion-poster.jpg')));
+  assert.match(builder, /W, H, FPS, SCENE = 960, 540, 15, 75/);
+  for (const file of ['painted-glyphs.jpg','lime-sculpture.jpg','rose-coil.jpg','aqua-coil.jpg']) assert.ok(fs.existsSync(path.join(root, 'assets/galaxy-source', file)));
+  assert.match(theme, /#galaxyFilm video \{/);
+  assert.match(theme, /\.main-header \{\n  background: rgba\(11,14,38,\.72\) !important/);
+  assert.match(motion, /prefers-reduced-motion: reduce/);
+  assert.match(theme, /#galaxyFilm video\[hidden\] \{ display: none !important/);
+  assert.match(builder, /outgoing = frame\(index, local, sources\)/);
+  assert.match(builder, /incoming = frame\(\(index\+1\) % len\(sources\), local-duration, sources\)/);
+  assert.match(motion, /document\.addEventListener\('visibilitychange', update\)/);
 });
