@@ -792,24 +792,3 @@ html { overflow-x: clip; }
   #page-promotions .featured-video-frame video { display: none; }
   #page-promotions .featured-video-still { display: block; }
 }
-
-/* Always-on black storefront: neutral charcoal surfaces, legible controls,
-   and saturated accent colors reserved for interactive elements and artwork. */
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #07080b; --card: #121419; --soft: #1c1f26; --ink: #f5f6f9;
-  --line: #30343e; --mut: #abb3c3;
-  --hdr: rgba(12,13,17,.94); --top-bg: #090a0d; --top-ink: #c4cada;
-  --foot-bg: #090a0e; --foot-ink: #c6ccda; --foot-line: #30343e;
-  --sh: 0 12px 30px -18px rgba(0,0,0,.8);
-  --sh-hover: 0 20px 45px -18px rgba(0,0,0,.85);
-  --glow1: rgba(255,45,85,.035); --glow2: rgba(34,211,238,.025); --glow3: transparent;
-}
-:root[data-theme="dark"] body { background-color: var(--bg); }
-:root[data-theme="dark"] .main-header { background: var(--hdr) !important; }
-:root[data-theme="dark"] .main-nav { background: #101116 !important; }
-:root[data-theme="dark"] .product-card,
-:root[data-theme="dark"] .cc,
-:root[data-theme="dark"] .v24-side,
-:root[data-theme="dark"] .v24-res,
-:root[data-theme="dark"] .box { border-color: var(--line); }
