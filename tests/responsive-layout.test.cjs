@@ -191,7 +191,7 @@ test('galaxy palette loads after the existing responsive layout', () => {
   assert.match(html, /<html lang="vi" data-theme="dark">/);
   assert.match(html, /name="color-scheme" content="dark"/);
   assert.match(html, /name="theme-color" content="#090b25"/);
-  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=23"/);
+  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=24"/);
   assert.match(js, /document\.documentElement\.dataset\.theme='dark'/);
   assert.match(palette, /--bg: #090b25; --card: #151934/);
   assert.match(palette, /--p: #72dafa; --pd: #5535ab;[\s\S]*?--acc: #ffb35f; --burnt: #ff6fae/);
@@ -463,7 +463,7 @@ test('cinematic galaxy wallpaper runs behind glass navigation with a still fallb
   assert.match(builder, /W, H, FPS, SCENE = 960, 540, 15, 75/);
   for (const file of ['painted-glyphs.jpg','lime-sculpture.jpg','rose-coil.jpg','aqua-coil.jpg']) assert.ok(fs.existsSync(path.join(root, 'assets/galaxy-source', file)));
   assert.match(theme, /#galaxyFilm video \{/);
-  assert.match(theme, /\.main-header \{\n  background: rgba\(11,14,38,\.72\) !important/);
+  assert.match(theme, /\.main-header \{\n  background: rgba\(11,14,38,\.53\) !important/);
   assert.match(motion, /prefers-reduced-motion: reduce/);
   assert.match(theme, /#galaxyFilm video\[hidden\] \{ display: none !important/);
   assert.match(builder, /outgoing = frame\(index, local, sources\)/);
@@ -491,4 +491,14 @@ test('abstract film is confined to the masthead and restores the galaxy below', 
   assert.match(motion, /window\.addEventListener\('resize', fitMasthead/);
   assert.doesNotMatch(theme, /body::after \{ z-index: -3; opacity: \.25; \}/);
   assert.doesNotMatch(theme, /#bgfx \{ opacity: \.35; \}/);
+});
+
+
+test('masthead film keeps its saturated detail visible without changing page wallpaper', () => {
+  const theme = fs.readFileSync(path.join(root, 'galaxy-theme.css'), 'utf8');
+  assert.match(theme, /#galaxyFilm video \{[\s\S]*?opacity: \.94; filter: saturate\(1\.36\) contrast\(1\.12\)/);
+  assert.match(theme, /\.main-header \{\n  background: rgba\(11,14,38,\.53\) !important;\n  -webkit-backdrop-filter: blur\(7px\)/);
+  assert.match(theme, /\.main-nav \{\n  background: rgba\(14,17,44,\.58\) !important/);
+  assert.match(theme, /@media \(max-width: 520px\) \{\n  html\[data-theme="dark"\] #galaxyFilm video \{ opacity: \.86;/);
+  assert.match(theme, /body::after \{\n  content: ''; position: fixed; z-index: -2;/);
 });
