@@ -171,6 +171,14 @@ let isLoggedIn = false;
 const ov = document.getElementById('ov');
 const openL = document.getElementById('openL');
 const closeM = document.getElementById('closeM');
+// A fresh guest visit opens with the login choices, but browsing remains
+// available through the existing guest/close controls. Returning users skip it.
+let showWelcomeLogin = true;
+try { showWelcomeLogin = !JSON.parse(localStorage.getItem('tm_user') || 'null')?.u; } catch (e) {}
+if (showWelcomeLogin) {
+  document.getElementById('splash').style.display = 'none';
+  ov.classList.add('active');
+}
 
 window.handleLogin = function(platform) {
   isLoggedIn = true; ov.classList.remove('active'); openL.querySelector('.login-label').textContent = 'Tài khoản';
@@ -1956,7 +1964,7 @@ $a('fForgot').addEventListener('submit', e => { e.preventDefault(); const id = $
   setTimeout(() => { btnLoad(b, false); toast('📨 Đã gửi hướng dẫn đặt lại mật khẩu tới ' + id.trim()); auGo('pLogin'); }, 800); });
 
 window.addEventListener('load', () => { let r = null; try { r = JSON.parse(localStorage.getItem('tm_user') || 'null'); } catch (e) {}
-  if (r && r.u) { window.__user = r.u; handleLogin(r.via); openL.querySelector('.login-label').textContent = r.u.name.split(' ').slice(-1)[0]; toast('👋 Chào mừng bạn quay lại, ' + r.u.name); } else if (!cart.length && !utm.src && !utm.ref) setTimeout(() => bar('🎁 Đăng ký tài khoản nhận ngay voucher 100.000đ cho đơn đầu tiên!', 'Đăng ký ngay', () => { ov.classList.add('active'); auGo('pReg'); document.getElementById('campX').click(); }), 3500); });
+  if (r && r.u) { window.__user = r.u; handleLogin(r.via); openL.querySelector('.login-label').textContent = r.u.name.split(' ').slice(-1)[0]; toast('👋 Chào mừng bạn quay lại, ' + r.u.name); } });
 
 // ===== HIỆU ỨNG ĐỘNG: SPLASH, GÕ CHỮ, SPOTLIGHT, TILT, RIPPLE, BAY VÀO GIỎ, TIM, TICKER =====
 setTimeout(() => { const sp = document.getElementById('splash'); sp.classList.add('out'); setTimeout(() => sp.remove(), 700); }, 1300);
