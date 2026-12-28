@@ -842,3 +842,23 @@ html[data-theme="dark"] #page-brands .brand-facts::before {
   .cat-chips button .category-icon { width: 20px; height: 20px; margin-right: 2px; }
   .cat-chips button .category-icon .ui-icon { width: 12px; height: 12px; }
 }
+
+/* Keep the real vertical document scrollbar visible instead of a floating
+   back-to-top bubble. Inner drawers retain their existing scrollbar behavior. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #8595d6 #121631;
+}
+body { scrollbar-width: auto; }
+html::-webkit-scrollbar,body::-webkit-scrollbar {
+  display: block;
+  width: 10px;
+  height: 10px;
+}
+html::-webkit-scrollbar-track,body::-webkit-scrollbar-track { background: #121631; }
+html::-webkit-scrollbar-thumb,body::-webkit-scrollbar-thumb {
+  background: #8595d6;
+  border: 2px solid #121631;
+  border-radius: 10px;
+}
+html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover { background: #b0bdf3; }

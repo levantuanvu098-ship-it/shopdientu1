@@ -9,7 +9,7 @@ const js = fs.readFileSync(path.join(root, 'bai.js'), 'utf8');
 
 test('responsive stylesheet loads after the legacy rules with a mobile viewport', () => {
   assert.match(html, /name="viewport" content="width=device-width, initial-scale=1/);
-  assert.match(html, /bai\.css\?v=13"[\s\S]*responsive\.css\?v=24"/);
+  assert.match(html, /bai\.css\?v=14"[\s\S]*responsive\.css\?v=24"/);
   assert.match(css, /html \{ overflow-x: clip; \}/);
   for (const width of [1100, 950, 768, 520, 360]) assert.match(css, new RegExp(`max-width: ${width}px`));
 });
@@ -85,7 +85,7 @@ test('phone home skips the hero and video while header controls retain visible i
 
 test('search bar omits microphone controls and Ctrl K badge while retaining search', () => {
   assert.match(html, /<input id="si"[^>]*><button>Tìm<\/button>/);
-  assert.match(html, /bai\.js\?v=45/);
+  assert.match(html, /bai\.js\?v=46/);
   assert.doesNotMatch(js, /className:'pk-mic'|m\.id='micB'|k\.textContent='Ctrl K'/);
   assert.match(js, /si\.focus\(\)/);
 });
@@ -119,7 +119,7 @@ test('home category cards use ad-inspired tones and reliable vector icons withou
 
 test('home category mini-stages show catalog cutouts on larger screens without breaking phone density', () => {
   assert.match(html, /responsive\.css\?v=24/);
-  assert.match(html, /bai\.js\?v=45/);
+  assert.match(html, /bai\.js\?v=46/);
   assert.match(js, /class="cat-stage"/);
   assert.match(css, /#homeCats \.cat-stage \{ position: absolute/);
   assert.match(css, /#homeCats \.cc \{\s*height: 342px; min-height: 342px/);
@@ -132,7 +132,7 @@ test('home category mini-stages show catalog cutouts on larger screens without b
 
 test('home category detail chips and stage grid stay off the four-column phone cards', () => {
   assert.match(html, /responsive\.css\?v=24/);
-  assert.match(html, /bai\.js\?v=45/);
+  assert.match(html, /bai\.js\?v=46/);
   assert.match(js, /var categoryDetails=\{phone:\['Smartphone','Tablet'\]/);
   assert.match(js, /c\.querySelector\('p'\)\.after\(detail\)/);
   assert.match(css, /#homeCats \.cat-stage::before \{ content: ''; position: absolute/);
@@ -146,7 +146,7 @@ test('category advertisement uses all supplied scenes in the title-side slot', (
   assert.match(html, /category-promo\.js\?v=4" defer/);
   assert.match(promo, /\['monitor',0\],\['phone',8\],\['laptop',5\],\['component',4\],\['audio',7\]/);
   assert.match(promo, /page\.classList\.add\('v24-promo-page'\)/);
-  assert.match(html, /bai\.js\?v=45/);
+  assert.match(html, /bai\.js\?v=46/);
   assert.match(fs.readFileSync(path.join(root, 'bai.js'), 'utf8'), /k === 'phone' \? 'Điện thoại' : k === 'audio' \? 'Âm thanh' : cats\[k\]\[1\]/);
   assert.match(promo, /title\.insertAdjacentElement\('afterend', banner\)/);
   assert.match(promo, /setInterval\(advance, 6000\)/);
@@ -191,7 +191,7 @@ test('galaxy palette loads after the existing responsive layout', () => {
   assert.match(html, /<html lang="vi" data-theme="dark">/);
   assert.match(html, /name="color-scheme" content="dark"/);
   assert.match(html, /name="theme-color" content="#090b25"/);
-  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=18"/);
+  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=19"/);
   assert.match(js, /document\.documentElement\.dataset\.theme='dark'/);
   assert.match(palette, /--bg: #090b25; --card: #151934/);
   assert.match(palette, /--p: #72dafa; --pd: #5535ab;[\s\S]*?--acc: #ffb35f; --burnt: #ff6fae/);
@@ -423,4 +423,16 @@ test('all category entry points use matching outlined vector pictograms', () => 
   assert.match(theme, /\.category-icon \{/);
   assert.match(theme, /#homeCats \.cc\[data-route="audio"\] \.cc-i::before \{ content: none !important/);
   assert.doesNotMatch(js, /<h1 class="page-title">\$\{cats\[k\]\[0\]\}/);
+});
+
+
+test('page shows a vertical native scrollbar instead of floating scroll-to-top buttons', () => {
+  const theme = fs.readFileSync(path.join(root, 'galaxy-theme.css'), 'utf8');
+  assert.doesNotMatch(html, /id="toTop"|id="luxTop"/);
+  assert.doesNotMatch(fs.readFileSync(path.join(root, 'bai.html'), 'utf8'), /id="toTop"|id="luxTop"/);
+  assert.doesNotMatch(fs.readFileSync(path.join(root, 'bai.css'), 'utf8'), /html,\r?\nbody,\r?\n#cartDrawer/);
+  assert.doesNotMatch(js, /getElementById\('toTop'\)|tb\.id='topB'|\$\('#luxTop'\)/);
+  assert.match(theme, /html \{\n  scrollbar-width: thin;/);
+  assert.match(theme, /html::-webkit-scrollbar,body::-webkit-scrollbar \{\n  display: block;/);
+  assert.match(theme, /html::-webkit-scrollbar-thumb,body::-webkit-scrollbar-thumb \{/);
 });
