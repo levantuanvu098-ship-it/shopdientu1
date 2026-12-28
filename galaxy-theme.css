@@ -444,3 +444,33 @@ html[data-theme="dark"] #page-home .perk:nth-child(4) > i {
   .main-header .header-actions .pk-btn,
   .main-header .header-actions #openWish { display: none !important; }
 }
+
+/* Route changes keep their familiar synchronous navigation while the outgoing
+   page briefly dissolves above the incoming page. No delays for taps or cart. */
+html[data-theme="dark"] #main { position: relative; }
+html[data-theme="dark"] #main .page-view.route-leaving {
+  display: block !important;
+  position: absolute; inset: 0 0 auto;
+  max-height: min(900px, 100dvh); overflow: hidden;
+  pointer-events: none; z-index: 2;
+  animation: routeOut .32s cubic-bezier(.4,0,.8,1) both !important;
+}
+html[data-theme="dark"] #main .page-view.active.route-entering {
+  animation: routeIn .4s cubic-bezier(.22,1,.36,1) both !important;
+}
+@keyframes routeOut {
+  from { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+  to { opacity: 0; transform: translate3d(0,-12px,0) scale(.985); }
+}
+@keyframes routeIn {
+  from { opacity: 0; transform: translate3d(0,16px,0) scale(.992); }
+  to { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="dark"] #main .page-view.route-leaving { display: none !important; animation: none !important; }
+  html[data-theme="dark"] #main .page-view.active.route-entering { animation: none !important; }
+}
+@media print {
+  html[data-theme="dark"] #main .page-view.route-leaving { display: none !important; }
+  html[data-theme="dark"] #main .page-view.active.route-entering { animation: none !important; }
+}
