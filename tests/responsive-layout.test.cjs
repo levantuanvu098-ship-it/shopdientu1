@@ -191,7 +191,7 @@ test('galaxy palette loads after the existing responsive layout', () => {
   assert.match(html, /<html lang="vi" data-theme="dark">/);
   assert.match(html, /name="color-scheme" content="dark"/);
   assert.match(html, /name="theme-color" content="#090b25"/);
-  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=22"/);
+  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=23"/);
   assert.match(js, /document\.documentElement\.dataset\.theme='dark'/);
   assert.match(palette, /--bg: #090b25; --card: #151934/);
   assert.match(palette, /--p: #72dafa; --pd: #5535ab;[\s\S]*?--acc: #ffb35f; --burnt: #ff6fae/);
@@ -457,7 +457,7 @@ test('cinematic galaxy wallpaper runs behind glass navigation with a still fallb
   assert.match(html, /id="galaxyFilm" aria-hidden="true"/);
   assert.match(html, /id="galaxyMotionVideo" muted autoplay loop playsinline preload="metadata"/);
   assert.match(html, /assets\/galaxy-motion\.mp4/);
-  assert.match(html, /galaxy-motion\.js\?v=1/);
+  assert.match(html, /galaxy-motion\.js\?v=2/);
   assert.ok(fs.statSync(path.join(root, 'assets/galaxy-motion.mp4')).size > 100_000);
   assert.ok(fs.existsSync(path.join(root, 'assets/galaxy-motion-poster.jpg')));
   assert.match(builder, /W, H, FPS, SCENE = 960, 540, 15, 75/);
@@ -479,4 +479,16 @@ test('first guest visit opens login before the storefront without trapping shopp
   assert.match(js, /function guestLogin\(\) \{ doLogin/);
   assert.match(js, /closeM\.onclick = \(\) => ov\.classList\.remove\('active'\)/);
   assert.doesNotMatch(js, /else if \(!cart\.length && !utm\.src && !utm\.ref\) setTimeout/);
+});
+
+
+test('abstract film is confined to the masthead and restores the galaxy below', () => {
+  const theme = fs.readFileSync(path.join(root, 'galaxy-theme.css'), 'utf8');
+  const motion = fs.readFileSync(path.join(root, 'galaxy-motion.js'), 'utf8');
+  assert.match(theme, /#galaxyFilm \{\n  position: absolute; inset: 0 0 auto; z-index: 0;/);
+  assert.match(theme, /height: var\(--masthead-film-height, 200px\)/);
+  assert.match(motion, /nav\.getBoundingClientRect\(\)\.bottom \+ window\.scrollY/);
+  assert.match(motion, /window\.addEventListener\('resize', fitMasthead/);
+  assert.doesNotMatch(theme, /body::after \{ z-index: -3; opacity: \.25; \}/);
+  assert.doesNotMatch(theme, /#bgfx \{ opacity: \.35; \}/);
 });

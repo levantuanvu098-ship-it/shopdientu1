@@ -886,11 +886,11 @@ html:has(#ov.active) {
   html:has(#ov.active) { scrollbar-gutter: auto; }
 }
 
-/* Original cinematic abstract wallpaper: four flowing color chapters loop
-   behind the layout. The former galaxy layers stay as faint depth planes and
-   as a fallback; glass header surfaces keep the navigation readable. */
+/* The cinematic film belongs only to the masthead (top bar, search and nav).
+   The rest of the site keeps its original full-depth galaxy canvas. */
 html[data-theme="dark"] #galaxyFilm {
-  position: fixed; inset: 0; z-index: -2;
+  position: absolute; inset: 0 0 auto; z-index: 0;
+  height: var(--masthead-film-height, 200px);
   overflow: hidden; pointer-events: none;
   background: #0a0d20 url('assets/galaxy-motion-poster.jpg') center / cover no-repeat;
 }
@@ -898,9 +898,6 @@ html[data-theme="dark"] #galaxyFilm video {
   width: 100%; height: 100%; object-fit: cover; display: block;
   opacity: .60; filter: saturate(.96);
 }
-html[data-theme="dark"] body::after { z-index: -3; opacity: .25; }
-html[data-theme="dark"] body::before { opacity: .12; }
-html[data-theme="dark"] #bgfx { opacity: .35; }
 html[data-theme="dark"] .top-bar {
   background: rgba(8,10,29,.75) !important;
   -webkit-backdrop-filter: blur(17px); backdrop-filter: blur(17px);
