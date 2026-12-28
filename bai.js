@@ -173,7 +173,7 @@ const openL = document.getElementById('openL');
 const closeM = document.getElementById('closeM');
 
 window.handleLogin = function(platform) {
-  isLoggedIn = true; ov.classList.remove('active'); openL.textContent = '👤 Tài khoản';
+  isLoggedIn = true; ov.classList.remove('active'); openL.querySelector('.login-label').textContent = 'Tài khoản';
 };
 openL.onclick = () => { if (!isLoggedIn) ov.classList.add('active'); };
 closeM.onclick = () => { if (isLoggedIn) ov.classList.remove('active'); };
@@ -1875,7 +1875,7 @@ $a('rPw').addEventListener('input', e => { const n = strength(e.target.value), C
   document.querySelectorAll('.meter i').forEach((b, i) => b.style.background = i < n ? C[n] : ''); $a('mTx').textContent = T[n]; $a('mTx').style.color = C[n] || ''; });
 
 function doLogin(u, via, remember, isNew) {
-  window.__user = u; handleLogin(via); openL.textContent = '👤 ' + u.name.split(' ').slice(-1)[0];
+  window.__user = u; handleLogin(via); openL.querySelector('.login-label').textContent = u.name.split(' ').slice(-1)[0];
   try { if (remember) localStorage.setItem('tm_user', JSON.stringify({ u, via })); else localStorage.removeItem('tm_user'); } catch (e) {}
   if (isNew && !coupon) { coupon = { ...COUPONS.WELCOME100, code: 'WELCOME100' }; updateCart(); }
   ov.classList.add('active'); auGo('pOk'); document.querySelector('.au-tabs').style.display = 'none';
@@ -1887,7 +1887,7 @@ function doLogin(u, via, remember, isNew) {
 $a('okGo').onclick = () => ov.classList.remove('active');
 function socialLogin(v, b) { btnLoad(b, true); setTimeout(() => { btnLoad(b, false); doLogin({ name: 'Khách ' + v, id: v.toLowerCase() }, v, true, false); }, 900); }
 function guestLogin() { doLogin({ name: 'Khách', id: 'guest' }, 'Khách', false, false); }
-function logout() { isLoggedIn = false; window.__user = null; try { localStorage.removeItem('tm_user'); } catch (e) {} openL.textContent = '👤 Đăng nhập'; navigate('home'); toast('👋 Bạn đã đăng xuất'); auGo('pLogin'); ov.classList.add('active'); }
+function logout() { isLoggedIn = false; window.__user = null; try { localStorage.removeItem('tm_user'); } catch (e) {} openL.querySelector('.login-label').textContent = 'Đăng nhập'; navigate('home'); toast('👋 Bạn đã đăng xuất'); auGo('pLogin'); ov.classList.add('active'); }
 
 $a('fLogin').addEventListener('submit', e => {
   e.preventDefault(); const id = $a('lId').value, pw = $a('lPw').value, b = e.target.querySelector('.au-btn'); let bad = 0;
@@ -1927,7 +1927,7 @@ $a('fForgot').addEventListener('submit', e => { e.preventDefault(); const id = $
   setTimeout(() => { btnLoad(b, false); toast('📨 Đã gửi hướng dẫn đặt lại mật khẩu tới ' + id.trim()); auGo('pLogin'); }, 800); });
 
 window.addEventListener('load', () => { let r = null; try { r = JSON.parse(localStorage.getItem('tm_user') || 'null'); } catch (e) {}
-  if (r && r.u) { window.__user = r.u; handleLogin(r.via); openL.textContent = '👤 ' + r.u.name.split(' ').slice(-1)[0]; toast('👋 Chào mừng bạn quay lại, ' + r.u.name); } else if (!cart.length && !utm.src && !utm.ref) setTimeout(() => bar('🎁 Đăng ký tài khoản nhận ngay voucher 100.000đ cho đơn đầu tiên!', 'Đăng ký ngay', () => { ov.classList.add('active'); auGo('pReg'); document.getElementById('campX').click(); }), 3500); });
+  if (r && r.u) { window.__user = r.u; handleLogin(r.via); openL.querySelector('.login-label').textContent = r.u.name.split(' ').slice(-1)[0]; toast('👋 Chào mừng bạn quay lại, ' + r.u.name); } else if (!cart.length && !utm.src && !utm.ref) setTimeout(() => bar('🎁 Đăng ký tài khoản nhận ngay voucher 100.000đ cho đơn đầu tiên!', 'Đăng ký ngay', () => { ov.classList.add('active'); auGo('pReg'); document.getElementById('campX').click(); }), 3500); });
 
 // ===== HIỆU ỨNG ĐỘNG: SPLASH, GÕ CHỮ, SPOTLIGHT, TILT, RIPPLE, BAY VÀO GIỎ, TIM, TICKER =====
 setTimeout(() => { const sp = document.getElementById('splash'); sp.classList.add('out'); setTimeout(() => sp.remove(), 700); }, 1300);
@@ -1981,8 +1981,8 @@ const today=()=>new Date().toDateString(), yest=()=>new Date(Date.now()-864e5).t
 addEventListener('scroll',()=>{$('#spBar').style.width=scrollY/Math.max(1,document.body.scrollHeight-innerHeight)*100+'%'},{passive:true});
 // 2. nút Xu + Voucher trên header
 const ha=$('.header-actions'),wb=$('#openWish');
-ha.insertBefore(Object.assign(document.createElement('button'),{className:'cart-btn pk-btn',id:'pkXu',title:'Xu & điểm danh',innerHTML:'🪙<em id="pkXn">0</em>'}),wb);
-ha.insertBefore(Object.assign(document.createElement('button'),{className:'cart-btn pk-btn',id:'pkVc',title:'Kho voucher',innerHTML:'🎟️<em>'+Object.keys(COUPONS).length+'</em>'}),wb);
+ha.insertBefore(Object.assign(document.createElement('button'),{className:'cart-btn pk-btn',id:'pkXu',title:'Xu & điểm danh',innerHTML:'<svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/ui-icons.svg#coins"></use></svg><em id="pkXn">0</em>'}),wb);
+ha.insertBefore(Object.assign(document.createElement('button'),{className:'cart-btn pk-btn',id:'pkVc',title:'Kho voucher',innerHTML:'<svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/ui-icons.svg#ticket"></use></svg><em>'+Object.keys(COUPONS).length+'</em>'}),wb);
 const modal=h=>{$('#pkB').innerHTML=h;$('#pkM').classList.add('on')},close=()=>$('#pkM').classList.remove('on');
 $('#pkM').onclick=e=>{if(e.target.id==='pkM'||e.target.closest('.pk-x'))close()};
 const R=[100,200,300,500,700,1000,2000],xn=()=>$('#pkXn').textContent=S.xu>=1e3?(S.xu/1e3).toFixed(1)+'k':S.xu;xn();
@@ -2066,7 +2066,7 @@ document.addEventListener('click',e=>{if(e.target.id==='mainImg'&&G.list.length)
 LB.onclick=e=>{const b=e.target.closest('[data-d]');if(b)setMain(G.i+ +b.dataset.d);else if(e.target===LB||e.target.closest('.c'))LB.classList.remove('on')};
 // 3. TRUNG TÂM THÔNG BÁO (chuông)
 const N=[['🚚','Miễn phí vận chuyển','Đơn từ 500.000đ được freeship toàn quốc'],['⚡','Flash sale bắt đầu','Giảm đến 40% cho điện thoại & laptop']];let unread=N.length;
-const bell=Object.assign(document.createElement('button'),{className:'cart-btn pk-btn',title:'Thông báo',innerHTML:'🔔<em id="pkBn">'+unread+'</em>'});
+const bell=Object.assign(document.createElement('button'),{className:'cart-btn pk-btn',title:'Thông báo',innerHTML:'<svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/ui-icons.svg#bell"></use></svg><em id="pkBn">'+unread+'</em>'});
 $('.header-actions').insertBefore(bell,$('#pkXu')||$('#openWish'));
 function push(i,t,d){N.unshift([i,t,d,1]);unread++;$('#pkBn').textContent=unread;toast(i+' '+t)}
 bell.onclick=()=>{$('#pkB').innerHTML='<h3>🔔 Thông báo</h3><p>Cập nhật đơn hàng, giá và khuyến mãi.</p>'+N.map((n,k)=>`<div class="pk-n${k<unread?' new':''}"><span>${n[0]}</span><div><b>${n[1]}</b><small>${n[2]}</small></div></div>`).join('');

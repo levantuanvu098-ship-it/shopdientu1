@@ -387,3 +387,60 @@ html[data-theme="dark"] .main-nav .nav-all:hover {
   filter: brightness(1.13);
   border-color: rgba(239,218,255,.66);
 }
+
+/* Consistent, real vector pictograms (Lucide) replace the mismatched emoji in
+   the logo, header controls and the four service assurances. */
+.ui-icon {
+  display: block; width: 20px; height: 20px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.main-header .logo-icon .ui-icon,
+.modal.auth .logo-icon .ui-icon { width: 23px; height: 23px; }
+.search-bar .search-symbol { display: grid; place-items: center; color: #c6b5f5; }
+.search-bar .search-symbol .ui-icon { width: 19px; height: 19px; }
+.main-header .header-actions .cart-btn { display: inline-grid; place-items: center; }
+.main-header .header-actions .cart-btn .ui-icon { width: 20px; height: 20px; }
+.main-header .header-actions .login-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+.main-header .header-actions .login-btn .ui-icon { width: 18px; height: 18px; }
+html[data-theme="dark"] .main-header .header-actions .cart-btn .ui-icon { color: #d9d9fa; }
+html[data-theme="dark"] .main-header .header-actions .cart-btn:hover .ui-icon { color: #fbdaff; }
+html[data-theme="dark"] #page-home .perk > i {
+  display: grid; place-items: center; flex: none;
+  color: #8ddde8 !important;
+  background: linear-gradient(145deg,rgba(36,155,190,.2),rgba(69,71,164,.14)) !important;
+  border: 1px solid rgba(120,210,229,.24);
+  filter: none;
+}
+html[data-theme="dark"] #page-home .perk:nth-child(2) > i {
+  color: #c5a9ff !important;
+  background: linear-gradient(145deg,rgba(124,84,201,.22),rgba(80,69,158,.13)) !important;
+  border-color: rgba(190,161,255,.24);
+}
+html[data-theme="dark"] #page-home .perk:nth-child(3) > i {
+  color: #ffaccd !important;
+  background: linear-gradient(145deg,rgba(217,91,157,.2),rgba(118,69,149,.14)) !important;
+  border-color: rgba(249,151,202,.23);
+}
+html[data-theme="dark"] #page-home .perk:nth-child(4) > i {
+  color: #ffd297 !important;
+  background: linear-gradient(145deg,rgba(231,153,84,.19),rgba(131,93,162,.12)) !important;
+  border-color: rgba(255,204,137,.24);
+}
+#page-home .perk > i .ui-icon { width: 25px; height: 25px; }
+#page-home .perk:hover > i { transform: translateY(-2px) !important; }
+@media (max-width: 520px) {
+  .header-inner .logo-icon::before,
+  #openCart::before,#openL::before { content: none !important; display: none !important; }
+  .header-inner .logo-icon .ui-icon { width: 20px; height: 20px; }
+  #openL .ui-icon,#openCart .ui-icon { width: 19px; height: 19px; }
+  #page-home .perk > i .ui-icon { width: 18px; height: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #page-home .perk:hover > i { transform: none !important; }
+}
+@media (max-width: 768px) {
+  /* Preserve the compact phone/tablet header: only cart and account remain. */
+  .main-header .header-actions .pk-btn,
+  .main-header .header-actions #openWish { display: none !important; }
+}
