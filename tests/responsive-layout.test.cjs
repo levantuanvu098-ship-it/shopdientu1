@@ -9,7 +9,7 @@ const js = fs.readFileSync(path.join(root, 'bai.js'), 'utf8');
 
 test('responsive stylesheet loads after the legacy rules with a mobile viewport', () => {
   assert.match(html, /name="viewport" content="width=device-width, initial-scale=1/);
-  assert.match(html, /bai\.css\?v=11"[\s\S]*responsive\.css\?v=22"/);
+  assert.match(html, /bai\.css\?v=12"[\s\S]*responsive\.css\?v=23"/);
   assert.match(css, /html \{ overflow-x: clip; \}/);
   for (const width of [1100, 950, 768, 520, 360]) assert.match(css, new RegExp(`max-width: ${width}px`));
 });
@@ -107,7 +107,7 @@ test('the six supplied product ads play as a looping video in the desktop hero',
 });
 
 test('home category cards use ad-inspired tones and reliable vector icons without disturbing phone grid', () => {
-  assert.match(html, /responsive\.css\?v=22/);
+  assert.match(html, /responsive\.css\?v=23/);
   for (const category of ['phone', 'laptop', 'component', 'audio']) {
     assert.match(css, new RegExp(`#homeCats \\.cc\\[data-route="${category}"\\] \\{ --cat-icon: url`));
   }
@@ -118,7 +118,7 @@ test('home category cards use ad-inspired tones and reliable vector icons withou
 });
 
 test('home category mini-stages show catalog cutouts on larger screens without breaking phone density', () => {
-  assert.match(html, /responsive\.css\?v=22/);
+  assert.match(html, /responsive\.css\?v=23/);
   assert.match(html, /bai\.js\?v=32/);
   assert.match(js, /class="cat-stage"/);
   assert.match(css, /#homeCats \.cat-stage \{ position: absolute/);
@@ -131,7 +131,7 @@ test('home category mini-stages show catalog cutouts on larger screens without b
 });
 
 test('home category detail chips and stage grid stay off the four-column phone cards', () => {
-  assert.match(html, /responsive\.css\?v=22/);
+  assert.match(html, /responsive\.css\?v=23/);
   assert.match(html, /bai\.js\?v=32/);
   assert.match(js, /var categoryDetails=\{phone:\['Smartphone','Tablet'\]/);
   assert.match(js, /c\.querySelector\('p'\)\.after\(detail\)/);
@@ -142,7 +142,7 @@ test('home category detail chips and stage grid stay off the four-column phone c
 
 test('category advertisement uses all supplied scenes in the title-side slot', () => {
   const promo = fs.readFileSync(path.join(root, 'category-promo.js'), 'utf8');
-  assert.match(html, /responsive\.css\?v=22/);
+  assert.match(html, /responsive\.css\?v=23/);
   assert.match(html, /category-promo\.js\?v=4" defer/);
   assert.match(promo, /\['monitor',0\],\['phone',8\],\['laptop',5\],\['component',4\],\['audio',7\]/);
   assert.match(promo, /page\.classList\.add\('v24-promo-page'\)/);
@@ -192,4 +192,13 @@ test('the storefront defaults to the light theme on every route', () => {
   assert.match(html, /name="theme-color" content="#f5f4ef"/);
   assert.match(js, /document\.documentElement\.dataset\.theme='light'/);
   assert.doesNotMatch(css, /Always-on black storefront/);
+});
+
+
+test('light storefront cycles pastel background and accent colors without sacrificing reduced motion', () => {
+  assert.match(css, /:root\[data-theme="light"\] body \{/);
+  assert.match(css, /background-image: linear-gradient\(115deg,[\s\S]*?animation: v24CanvasColors 24s/);
+  assert.match(css, /@keyframes v24AccentColors/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{[\s\S]*?:root\[data-theme="light"\] body,[\s\S]*?animation: none !important/);
+  assert.doesNotMatch(js, /dataset\.theme\s*=\s*'dark'/);
 });
