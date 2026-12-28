@@ -445,40 +445,51 @@ html[data-theme="dark"] #page-home .perk:nth-child(4) > i {
   .main-header .header-actions #openWish { display: none !important; }
 }
 
-/* A restrained editorial transition: the next view rises into focus as the
-   previous view recedes. A short aurora glint ties the cut to the galaxy sky.
-   Only opacity and transform move on the large page surfaces. */
+/* A short glass veil creates genuine depth-of-field during navigation.
+   The veil blurs only the visible stage; the large product pages themselves
+   animate with inexpensive opacity/transform so scrolling stays responsive. */
 html[data-theme="dark"] #main { position: relative; }
 html[data-theme="dark"] #main.route-switching::before {
   content: ''; position: absolute; z-index: 3; pointer-events: none;
-  top: 0; left: 0; right: 0; height: min(210px,30vh);
-  background: linear-gradient(100deg,transparent 22%,rgba(162,131,255,.09) 45%,rgba(105,211,243,.13) 54%,transparent 78%);
-  -webkit-mask-image: linear-gradient(180deg,#000,transparent);
-  mask-image: linear-gradient(180deg,#000,transparent);
-  animation: routeGlint .5s cubic-bezier(.16,1,.3,1) both;
+  top: 0; left: 0; right: 0; height: min(780px,100dvh);
+  background:
+    radial-gradient(ellipse 68% 65% at 52% 22%,rgba(151,113,231,.22),transparent 75%),
+    linear-gradient(110deg,rgba(14,28,73,.18),rgba(74,48,125,.2),rgba(21,76,110,.17));
+  -webkit-backdrop-filter: blur(12px) saturate(1.16);
+  backdrop-filter: blur(12px) saturate(1.16);
+  -webkit-mask-image: linear-gradient(180deg,#000 0%,#000 68%,transparent 100%);
+  mask-image: linear-gradient(180deg,#000 0%,#000 68%,transparent 100%);
+  animation: routeVeil .62s cubic-bezier(.22,1,.36,1) both;
 }
 html[data-theme="dark"] #main .page-view.route-leaving {
   display: block !important;
   position: absolute; inset: 0 0 auto;
   max-height: min(780px,100dvh); overflow: hidden;
   pointer-events: none; z-index: 2;
-  animation: routeOut .26s cubic-bezier(.4,0,1,1) both !important;
+  animation: routeOut .32s cubic-bezier(.4,0,.65,1) both !important;
 }
 html[data-theme="dark"] #main .page-view.active.route-entering {
-  animation: routeIn .46s cubic-bezier(.16,1,.3,1) both !important;
+  animation: routeIn .56s cubic-bezier(.16,1,.3,1) both !important;
 }
 @keyframes routeOut {
   from { opacity: 1; transform: translate3d(0,0,0); }
-  to { opacity: 0; transform: translate3d(0,-7px,0); }
+  to { opacity: 0; transform: translate3d(0,-9px,0); }
 }
 @keyframes routeIn {
-  from { opacity: .12; transform: translate3d(0,12px,0); }
+  from { opacity: .22; transform: translate3d(0,14px,0); }
   to { opacity: 1; transform: translate3d(0,0,0); }
 }
-@keyframes routeGlint {
-  from { opacity: 0; transform: translate3d(-18%,0,0); }
-  48% { opacity: 1; }
-  to { opacity: 0; transform: translate3d(18%,0,0); }
+@keyframes routeVeil {
+  0% { opacity: 0; }
+  25% { opacity: .82; }
+  65% { opacity: .38; }
+  100% { opacity: 0; }
+}
+@media (max-width: 520px) {
+  html[data-theme="dark"] #main.route-switching::before {
+    -webkit-backdrop-filter: blur(7px) saturate(1.12);
+    backdrop-filter: blur(7px) saturate(1.12);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-theme="dark"] #main.route-switching::before { display: none !important; animation: none !important; }
