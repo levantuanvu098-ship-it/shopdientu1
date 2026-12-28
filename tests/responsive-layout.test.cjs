@@ -191,10 +191,21 @@ test('emerald and citrus palette loads after the existing responsive layout', ()
   assert.match(html, /<html lang="vi" data-theme="dark">/);
   assert.match(html, /name="color-scheme" content="dark"/);
   assert.match(html, /name="theme-color" content="#012619"/);
-  assert.match(html, /responsive\.css\?v=24"[\s\S]*citrus-theme\.css\?v=1"/);
+  assert.match(html, /responsive\.css\?v=24"[\s\S]*citrus-theme\.css\?v=2"/);
   assert.match(js, /document\.documentElement\.dataset\.theme='dark'/);
   assert.match(palette, /--bg: #012619; --card: #073627/);
   assert.match(palette, /--p: #03a688; --pd: #025940;[\s\S]*?--acc: #f29f05; --burnt: #d96704/);
   assert.match(palette, /#homeCats \.cc:nth-child\(4\)/);
   assert.match(palette, /prefers-reduced-motion: reduce/);
+});
+
+
+test('abstract ribbons animate behind content but hold still for reduced motion', () => {
+  const theme = fs.readFileSync(path.join(root, 'citrus-theme.css'), 'utf8');
+  const ribbons = fs.readFileSync(path.join(root, 'assets/flow-ribbons.svg'), 'utf8');
+  assert.match(theme, /body::before \{[\s\S]*?flow-ribbons\.svg/);
+  assert.match(theme, /\.hero-main::before \{[\s\S]*?flow-ribbons\.svg/);
+  assert.match(theme, /@keyframes flowRibbons/);
+  assert.match(theme, /prefers-reduced-motion: reduce/);
+  assert.match(ribbons, /<svg[\s\S]*<linearGradient[\s\S]*<path/);
 });
