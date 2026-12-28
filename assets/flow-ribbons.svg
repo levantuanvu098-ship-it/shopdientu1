@@ -1,37 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none" aria-hidden="true">
   <defs>
     <linearGradient id="coil" x1="120" y1="100" x2="1010" y2="740" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#091911"/><stop offset=".16" stop-color="#025940"/>
-      <stop offset=".38" stop-color="#03a688"/><stop offset=".53" stop-color="#8ae8bf"/>
-      <stop offset=".64" stop-color="#025940"/><stop offset=".83" stop-color="#0b3726"/><stop offset="1" stop-color="#03a688"/>
+      <stop stop-color="#090b25"/><stop offset=".16" stop-color="#493eb5"/>
+      <stop offset=".38" stop-color="#65d7fb"/><stop offset=".53" stop-color="#e4a9ff"/>
+      <stop offset=".64" stop-color="#493eb5"/><stop offset=".83" stop-color="#22165a"/><stop offset="1" stop-color="#65d7fb"/>
     </linearGradient>
     <linearGradient id="coil2" x1="950" y1="-60" x2="245" y2="780" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#001a20"/><stop offset=".2" stop-color="#044f59"/><stop offset=".42" stop-color="#06a995"/>
-      <stop offset=".54" stop-color="#b4f6ce"/><stop offset=".7" stop-color="#025940"/><stop offset="1" stop-color="#061e18"/>
+      <stop stop-color="#0b1033"/><stop offset=".2" stop-color="#263ba7"/><stop offset=".42" stop-color="#60d9f5"/>
+      <stop offset=".54" stop-color="#f4bbff"/><stop offset=".7" stop-color="#493eb5"/><stop offset="1" stop-color="#100e35"/>
     </linearGradient>
     <linearGradient id="coil3" x1="90" y1="690" x2="1170" y2="120" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#091c16"/><stop offset=".3" stop-color="#045948"/><stop offset=".5" stop-color="#f29f05"/><stop offset=".64" stop-color="#d96704"/><stop offset=".85" stop-color="#074333"/><stop offset="1" stop-color="#012619"/>
+      <stop stop-color="#0c1134"/><stop offset=".3" stop-color="#5746ca"/><stop offset=".5" stop-color="#ffc36c"/><stop offset=".64" stop-color="#ff70af"/><stop offset=".85" stop-color="#5138ae"/><stop offset="1" stop-color="#0b102d"/>
     </linearGradient>
     <filter id="shadow" x="-30%" y="-50%" width="160%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
-    <radialGradient id="glow"><stop stop-color="#03a688" stop-opacity=".32"/><stop offset="1" stop-color="#03a688" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow"><stop stop-color="#65d7fb" stop-opacity=".32"/><stop offset="1" stop-color="#65d7fb" stop-opacity="0"/></radialGradient>
   </defs>
   <ellipse cx="910" cy="400" rx="450" ry="370" fill="url(#glow)"/>
   <!-- Each broad rim, sculpted core and narrow specular edge form a single tube. -->
   <g stroke-linecap="round" stroke-linejoin="round">
-    <path d="M-180 625C95 517 75 164 351 115C615 70 763 300 642 463C517 636 257 458 322 294C407 90 932 58 1033 301C1125 524 857 684 617 758" stroke="#000c0a" stroke-width="156" opacity=".75" filter="url(#shadow)"/>
-    <path d="M-180 625C95 517 75 164 351 115C615 70 763 300 642 463C517 636 257 458 322 294C407 90 932 58 1033 301C1125 524 857 684 617 758" stroke="#031911" stroke-width="135"/>
+    <path d="M-180 625C95 517 75 164 351 115C615 70 763 300 642 463C517 636 257 458 322 294C407 90 932 58 1033 301C1125 524 857 684 617 758" stroke="#07091e" stroke-width="156" opacity=".75" filter="url(#shadow)"/>
+    <path d="M-180 625C95 517 75 164 351 115C615 70 763 300 642 463C517 636 257 458 322 294C407 90 932 58 1033 301C1125 524 857 684 617 758" stroke="#12152f" stroke-width="135"/>
     <path d="M-180 625C95 517 75 164 351 115C615 70 763 300 642 463C517 636 257 458 322 294C407 90 932 58 1033 301C1125 524 857 684 617 758" stroke="url(#coil)" stroke-width="116"/>
-    <path d="M-180 625C95 517 75 164 351 115C615 70 763 300 642 463C517 636 257 458 322 294C407 90 932 58 1033 301C1125 524 857 684 617 758" stroke="#d6ffe3" stroke-opacity=".16" stroke-width="11"/>
+    <path d="M-180 625C95 517 75 164 351 115C615 70 763 300 642 463C517 636 257 458 322 294C407 90 932 58 1033 301C1125 524 857 684 617 758" stroke="#f6e8ff" stroke-opacity=".16" stroke-width="11"/>
   </g>
   <g stroke-linecap="round" stroke-linejoin="round">
-    <path d="M911-144C1032 135 861 293 681 207C458 102 468-86 226-48C-71 2-85 380 117 520C325 663 475 505 582 408C766 254 1049 475 1272 584" stroke="#001311" stroke-width="151" opacity=".8" filter="url(#shadow)"/>
-    <path d="M911-144C1032 135 861 293 681 207C458 102 468-86 226-48C-71 2-85 380 117 520C325 663 475 505 582 408C766 254 1049 475 1272 584" stroke="#031813" stroke-width="136"/>
+    <path d="M911-144C1032 135 861 293 681 207C458 102 468-86 226-48C-71 2-85 380 117 520C325 663 475 505 582 408C766 254 1049 475 1272 584" stroke="#080921" stroke-width="151" opacity=".8" filter="url(#shadow)"/>
+    <path d="M911-144C1032 135 861 293 681 207C458 102 468-86 226-48C-71 2-85 380 117 520C325 663 475 505 582 408C766 254 1049 475 1272 584" stroke="#141531" stroke-width="136"/>
     <path d="M911-144C1032 135 861 293 681 207C458 102 468-86 226-48C-71 2-85 380 117 520C325 663 475 505 582 408C766 254 1049 475 1272 584" stroke="url(#coil2)" stroke-width="112"/>
-    <path d="M911-144C1032 135 861 293 681 207C458 102 468-86 226-48C-71 2-85 380 117 520C325 663 475 505 582 408C766 254 1049 475 1272 584" stroke="#e4ffee" stroke-opacity=".12" stroke-width="8"/>
+    <path d="M911-144C1032 135 861 293 681 207C458 102 468-86 226-48C-71 2-85 380 117 520C325 663 475 505 582 408C766 254 1049 475 1272 584" stroke="#eef8ff" stroke-opacity=".12" stroke-width="8"/>
   </g>
   <g stroke-linecap="round" stroke-linejoin="round" opacity=".94">
-    <path d="M69 929C174 726 320 720 403 756C624 854 820 780 856 590C890 398 1050 351 1229 328" stroke="#001510" stroke-width="132" opacity=".7" filter="url(#shadow)"/>
-    <path d="M69 929C174 726 320 720 403 756C624 854 820 780 856 590C890 398 1050 351 1229 328" stroke="#041a12" stroke-width="118"/>
+    <path d="M69 929C174 726 320 720 403 756C624 854 820 780 856 590C890 398 1050 351 1229 328" stroke="#07091e" stroke-width="132" opacity=".7" filter="url(#shadow)"/>
+    <path d="M69 929C174 726 320 720 403 756C624 854 820 780 856 590C890 398 1050 351 1229 328" stroke="#14152f" stroke-width="118"/>
     <path d="M69 929C174 726 320 720 403 756C624 854 820 780 856 590C890 398 1050 351 1229 328" stroke="url(#coil3)" stroke-width="98"/>
     <path d="M69 929C174 726 320 720 403 756C624 854 820 780 856 590C890 398 1050 351 1229 328" stroke="#fff1bc" stroke-opacity=".16" stroke-width="8"/>
   </g>
