@@ -191,7 +191,7 @@ test('galaxy palette loads after the existing responsive layout', () => {
   assert.match(html, /<html lang="vi" data-theme="dark">/);
   assert.match(html, /name="color-scheme" content="dark"/);
   assert.match(html, /name="theme-color" content="#090b25"/);
-  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=20"/);
+  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=21"/);
   assert.match(js, /document\.documentElement\.dataset\.theme='dark'/);
   assert.match(palette, /--bg: #090b25; --card: #151934/);
   assert.match(palette, /--p: #72dafa; --pd: #5535ab;[\s\S]*?--acc: #ffb35f; --burnt: #ff6fae/);
@@ -438,4 +438,13 @@ test('page shows a vertical native scrollbar instead of floating scroll-to-top b
   assert.match(theme, /@supports \(-moz-appearance: none\)/);
   assert.match(theme, /html::-webkit-scrollbar,body::-webkit-scrollbar \{\n  display: block;/);
   assert.match(theme, /html::-webkit-scrollbar-thumb,body::-webkit-scrollbar-thumb \{/);
+});
+
+
+test('active login modal hides only the outer page scrollbar', () => {
+  const theme = fs.readFileSync(path.join(root, 'galaxy-theme.css'), 'utf8');
+  assert.match(theme, /html:has\(#ov\.active\) \{\n  overflow-y: hidden;/);
+  assert.match(theme, /scrollbar-gutter: stable/);
+  assert.match(theme, /@media \(max-width: 820px\) \{\n  html:has\(#ov\.active\) \{ scrollbar-gutter: auto/);
+  assert.doesNotMatch(theme, /\.modal\.auth \.au-r \{[^}]*overflow-y: hidden/);
 });
