@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="TechMart – siêu thị công nghệ chính hãng: điện thoại, laptop, linh kiện PC, âm thanh, thiết bị thông minh. Giá tốt, trả góp 0%, giao nhanh, đổi trả 30 ngày.">
+<meta name="description" content="TechMart – bản giới thiệu giao diện mua sắm công nghệ. Giá và ưu đãi tham khảo; chưa nhận đơn hàng hoặc thanh toán thật.">
 <meta name="theme-color" content="#090b25">
-<meta property="og:title" content="TechMart – Siêu thị công nghệ chính hãng"><meta property="og:description" content="Hơn 300 sản phẩm công nghệ có ảnh riêng; giá minh họa."><meta property="og:type" content="website">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"TechMart","description":"Hệ thống bán lẻ công nghệ chính hãng","telephone":"1900 1234","email":"cskh@techmart.vn","address":{"@type":"PostalAddress","streetAddress":"123 Nguyễn Văn Linh","addressLocality":"TP.HCM","addressCountry":"VN"}}</script>
+<meta property="og:title" content="TechMart – Siêu thị công nghệ chính hãng"><meta property="og:description" content="Bản giới thiệu giao diện sản phẩm công nghệ; giá minh họa, không nhận thanh toán thật."><meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"TechMart","description":"Bản giới thiệu giao diện, không tiếp nhận giao dịch thật"}</script>
 
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:locale" content="vi_VN"><meta property="og:site_name" content="TechMart">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="TechMart – Siêu thị công nghệ chính hãng"><meta name="twitter:description" content="Hơn 300 sản phẩm công nghệ có ảnh riêng; giá minh họa.">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="TechMart – Siêu thị công nghệ chính hãng"><meta name="twitter:description" content="Bản giới thiệu giao diện sản phẩm công nghệ; giá minh họa, không nhận thanh toán thật.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%23f43f5e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M36 8 18 36h11l-3 20 20-30H34z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%23f43f5e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M36 8 18 36h11l-3 20 20-30H34z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="bai.css?v=13">
 <link rel="stylesheet" href="responsive.css?v=24">
-<link rel="stylesheet" href="galaxy-theme.css?v=13">
+<link rel="stylesheet" href="galaxy-theme.css?v=14">
 <title>TechMart – Siêu thị công nghệ chính hãng | Giá tốt mỗi ngày</title>
 </head>
 <body>
@@ -86,6 +86,7 @@
 <div class="tick"><div class="tick-t" id="tickT"></div></div>
 
 <main class="container" id="main">
+<div class="demo-notice" role="note">Bản giới thiệu giao diện · Giá và ưu đãi chỉ để tham khảo. Website chưa tiếp nhận đơn hàng hoặc thanh toán thật.</div>
 <div class="page-view active" id="page-home">
 <div class="adc" id="adc"><video class="adc-bg-video" id="adcBgVideo" muted autoplay loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"><source src="assets/banner-ad.mp4" type="video/mp4"></video><div class="adc-track" id="adcTrack"></div><button type="button" class="adc-n p" aria-label="Quảng cáo trước" onclick="adGo(-1)">‹</button><button type="button" class="adc-n n" aria-label="Quảng cáo tiếp theo" onclick="adGo(1)">›</button><div class="adc-dots" id="adcDots"></div></div>
 <div class="hero-grid">
@@ -193,7 +194,8 @@
 <!-- TRANG THANH TOÁN (CHECKOUT) -->
 <div class="page-view" id="page-checkout">
   <button class="back-btn" data-route="home">← Tiếp tục mua sắm</button>
-  <h1 class="page-title">Thanh toán đơn hàng</h1>
+  <h1 class="page-title">Mô phỏng thanh toán</h1>
+  <p class="demo-checkout-note" role="note">Đây là quy trình xem thử. Hãy dùng thông tin mẫu; không nhập dữ liệu cá nhân hoặc chuyển tiền. Đơn thử chỉ lưu trong trình duyệt của bạn, không gửi đến cửa hàng.</p>
   <div class="checkout-grid">
     <div class="checkout-left">
       <div class="checkout-section">
@@ -222,22 +224,22 @@
           <label class="payment-option selected">
             <input type="radio" name="payment" value="cod" checked>
             <div>
-              <div style="font-weight:700">Thanh toán khi nhận hàng (COD)</div>
+              <div style="font-weight:700">Mô phỏng thanh toán khi nhận hàng (COD)</div>
               <div class="p-desc">Thanh toán bằng tiền mặt khi shipper giao hàng</div>
             </div>
           </label>
           <label class="payment-option">
-            <input type="radio" name="payment" value="bank">
+            <input type="radio" name="payment" value="bank" disabled>
             <div>
               <div style="font-weight:700">Chuyển khoản ngân hàng</div>
-              <div class="p-desc">Chuyển khoản qua số tài khoản TechMart</div>
+              <div class="p-desc">Chưa hỗ trợ trong bản xem thử</div>
             </div>
           </label>
           <label class="payment-option">
-            <input type="radio" name="payment" value="momo">
+            <input type="radio" name="payment" value="momo" disabled>
             <div>
               <div style="font-weight:700">Ví điện tử MoMo / ZaloPay</div>
-              <div class="p-desc">Thanh toán online qua cổng ví điện tử</div>
+              <div class="p-desc">Chưa hỗ trợ trong bản xem thử</div>
             </div>
           </label>
         </div>
@@ -254,7 +256,7 @@
           <span>Tổng cộng:</span>
           <span id="checkoutTotal" style="color:var(--acc)">0đ</span>
         </div>
-        <button class="place-order-btn" onclick="placeOrder()">Xác nhận đặt hàng</button>
+        <button class="place-order-btn" onclick="placeOrder()">Tạo đơn thử (không gửi)</button>
       </div>
     </div>
   </div>
@@ -333,10 +335,10 @@
 <div id="bgx"></div>
 <script src="real-products.js?v=29"></script>
 <script src="pinterest-products.js?v=4"></script>
-<script src="bai.js?v=41" defer></script>
+<script src="bai.js?v=42" defer></script>
 <script src="category-promo.js?v=4" defer></script>
 <script src="featured-video.js?v=1" defer></script>
-<script src="shipping.js?v=1" defer></script>
+<script src="shipping.js?v=2" defer></script>
 <script src="spotlight.js?v=3" defer></script>
 </body>
 </html>

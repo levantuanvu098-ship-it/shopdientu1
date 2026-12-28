@@ -655,3 +655,21 @@ html[data-theme="dark"] #page-product .pd-total {
   /* Preserve the requested four-up grid and its existing compact geometry. */
   html[data-theme="dark"] .product-grid .product-card .product-title { font-weight: 700 !important; }
 }
+
+/* Transparent demonstration status at the point of shopping and checkout. */
+html[data-theme="dark"] #main > .demo-notice,
+html[data-theme="dark"] #page-checkout .demo-checkout-note,
+html[data-theme="dark"] .demo-order-note {
+  border: 1px solid rgba(255,194,141,.42); border-radius: 12px;
+  padding: 10px 15px; background: rgba(255,194,141,.09);
+  color: #ffe3bf; font-size: .84rem; line-height: 1.5;
+}
+html[data-theme="dark"] #main > .demo-notice { margin: 0 0 14px; }
+html[data-theme="dark"] #page-checkout .demo-checkout-note { margin: 0 0 18px; }
+html[data-theme="dark"] #page-checkout .payment-option:has(input:disabled) {
+  opacity: .52; cursor: not-allowed;
+}
+@media (max-width: 520px) {
+  html[data-theme="dark"] #main > .demo-notice { padding: 7px 10px; font-size: .7rem; }
+  html[data-theme="dark"] #page-checkout .demo-checkout-note { padding: 10px; font-size: .76rem; }
+}

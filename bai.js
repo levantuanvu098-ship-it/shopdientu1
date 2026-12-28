@@ -868,7 +868,7 @@ const card = p => `
     <div class="product-info">
       <div class="product-brand"><img src="${brandLogo(p.brand)}" alt="" onerror="this.style.display='none'" style="width:16px;height:16px;display:inline-block;vertical-align:-3px;margin-right:6px;border-radius:4px;object-fit:contain">${p.brand}</div>
       <div class="product-title">${p.name}</div>
-      <div class="p-meta"><span class="p-star">★ ${pMeta(p).r}</span><span>Đã bán ${pMeta(p).s}</span></div>
+      <div class="p-meta">Giá tham khảo · Chưa có đánh giá xác thực</div>
       <div class="product-price">${p.price}${oldPrice(p)}</div>
       <div class="p-actions"><button class="add-cart" onclick="startCheckout(${p.id}, event)">Mua ngay</button><button class="cart-add" title="Thêm vào giỏ" onclick="addToCart(${p.id}, event)">🛒+</button></div>
     </div>
@@ -901,7 +901,7 @@ const pMeta = p => { const h = (p.id * 2654435761) >>> 0, v = 50 + (h >>> 3) % 4
   return { r: (4.2 + (h % 80) / 100).toFixed(1), v, s: v > 999 ? (v / 1000).toFixed(1).replace('.', ',') + 'k' : v }; };
 const oldPrice = p => { const pc = p.badge && p.badge[0] === '-' ? parseInt(p.badge.slice(1)) : 0;
   return pc ? `<s class="p-old">${(Math.round(p.priceVal / (1 - pc / 100) / 1000) * 1000).toLocaleString('vi-VN')}đ</s>` : ''; };
-const flCard = (p, bar) => `<div class="fl-card" data-product="${p.id}">${bar ? `<span class="product-badge">${p.badge}</span>` : ''}<img src="${getProductImage(p, 200)}" alt="" loading="lazy"><div class="fl-n">${p.name}</div><div class="product-price">${p.price}${oldPrice(p)}</div>${bar ? `<div class="fl-bar"><i style="width:${55 + (p.id * 7) % 40}%"></i><span>Đã bán ${pMeta(p).s}</span></div>` : ''}</div>`;
+const flCard = (p, bar) => `<div class="fl-card" data-product="${p.id}">${bar ? `<span class="product-badge">${p.badge}</span>` : ''}<img src="${getProductImage(p, 200)}" alt="" loading="lazy"><div class="fl-n">${p.name}</div><div class="product-price">${p.price}${oldPrice(p)}</div>${bar ? '<small class="demo-tag">Giá tham khảo</small>' : ''}</div>`;
 let toastT; function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200); }
 let cart = [], fromCart = false, coupon = null;
 const SPON = p => p.id % 29 === 3;
@@ -1224,7 +1224,7 @@ function openProduct(id) {
       
       <div>
         <h1 class="pt"><span class="tag">Yêu thích+</span>${p.name} chính hãng <a data-brand-link="${p.brand}" style="color:var(--p)">${p.brand}</a></h1>
-        <div class="rt"><u>4.9</u> <span class="st">★★★★★</span> | <u>235</u> Đánh giá | <u>1,2k</u> Đã bán</div>
+        <div class="rt">Giá và tình trạng hàng chỉ mang tính minh họa. Chưa có đánh giá xác thực.</div>
         <div class="pbox"><span class="pr" id="detailUnitPrice">${p.price}</span>${old ? `<s id="detailOldPrice">${old}</s> <span class="tag">${p.badge}</span>` : ''}</div>
         
         <div class="row"><span class="lb">Voucher của Shop</span><span class="vc">Giảm 1k</span><span class="vc">Giảm 5%</span><span class="vc">Giảm 5k</span><span class="vc">Giảm 10%</span></div>
@@ -1241,7 +1241,7 @@ function openProduct(id) {
         <div class="row">
           <span class="lb">Số lượng</span>
           <div class="qty"><button data-qty="-1">−</button><b id="qty">1</b><button data-qty="1">+</button></div>
-          <span class="mut">Còn 120 sản phẩm</span>
+          <span class="mut">Tồn kho chưa được xác minh</span>
         </div>
         <div class="pd-total" role="status" aria-live="polite">
           <div><b>Tổng tiền</b><small><span id="detailQty">1</span> sản phẩm × <span id="detailUnitSummary">${p.price}</span></small></div>
@@ -1259,12 +1259,9 @@ function openProduct(id) {
       <div class="shopav">🐼</div>
       <div>
         <b style="font-size:1.1rem">TechMart Official</b>
-        <div class="mut" style="margin-top:4px">Hoạt động 4 phút trước</div>
-        <button class="btn o" style="padding:8px 20px;margin-top:12px; font-size:0.9rem">💬 Chat ngay</button>
+        <div class="mut" style="margin-top:4px">Trang mô phỏng · chưa hỗ trợ trò chuyện</div>
       </div>
-      <div class="shopst">
-        <span class="mut">Đánh giá<b>194,8k</b></span><span class="mut">Tỷ lệ phản hồi<b>100%</b></span><span class="mut">Tham gia<b>3 năm trước</b></span><span class="mut">Sản phẩm<b>1,8k</b></span><span class="mut">Thời gian phản hồi<b>trong vài giờ</b></span><span class="mut">Người theo dõi<b>57,1k</b></span>
-      </div>
+      <div class="shopst"><span class="mut">Bản xem thử · Chưa kết nối cửa hàng thật</span></div>
     </div>
     
     <div class="pg">
@@ -1273,10 +1270,10 @@ function openProduct(id) {
         <div class="sp"><span>Danh mục</span><span style="color:var(--p)">TechMart › ${cats[p.cat][1]}</span></div>
         <div class="sp"><span>Thương hiệu</span><span><a data-brand-link="${p.brand}" style="color:var(--p)">${p.brand}</a></span></div>
         <div class="sp"><span>Nhà sản xuất</span><span>${p.brand} Official</span></div>
-        <div class="sp"><span>Bảo hành</span><span>12 tháng chính hãng</span></div>
-        <div class="sp"><span>Gửi từ</span><span>Thành phố Hà Nội</span></div>
+        <div class="sp"><span>Bảo hành</span><span>Chưa xác minh; tham khảo nhà bán</span></div>
+        <div class="sp"><span>Gửi từ</span><span>Chưa xác minh</span></div>
         <h3 class="hd" style="margin-top:32px">Mô tả sản phẩm</h3>
-        <p style="line-height:2; font-size:0.95rem">THÔNG TIN CHI TIẾT VỀ SẢN PHẨM<br>${p.name} – hàng chính hãng ${p.brand}, mới 100% nguyên seal.<br>- Thiết kế tinh tế, hiệu năng mạnh mẽ, độ bền cao.<br>- Hỗ trợ đổi trả trong 30 ngày nếu lỗi nhà sản xuất.<br>Shop ĐẢM BẢO:<br>- Chất lượng sản phẩm tốt.<br>- Sản phẩm được kiểm tra kỹ càng trước khi giao hàng.</p>
+        <p style="line-height:2; font-size:0.95rem">${p.name} · ${p.brand}. Thông số, tình trạng hàng, bảo hành và chính sách đổi trả chưa được xác minh; đây là giao diện minh họa.</p>
       </div>
       
       <div class="box" style="height:fit-content">
@@ -1287,17 +1284,7 @@ function openProduct(id) {
       </div>
     </div>
     
-    <div class="box" style="margin-top:24px">
-      <h3 class="hd">Đánh giá sản phẩm</h3>
-      <div class="rsum">
-        <div><span class="big">4.9</span> <span style="font-size:1.2rem;font-weight:700">trên 5</span><div class="st" style="font-size:1.8rem; margin-top:4px">★★★★★</div></div>
-        <div class="fl">
-          <button data-star="0" class="sel">Tất cả</button>
-          ${[5,4,3,2,1].map(k => `<button data-star="${k}">${k} Sao (${c(k)})</button>`).join('')}
-        </div>
-      </div>
-      <div id="revList">${revHTML(0)}</div>
-    </div>
+    <div class="box" style="margin-top:24px"><h3 class="hd">Đánh giá sản phẩm</h3><p class="mut">Chưa có đánh giá được xác minh cho sản phẩm này.</p></div>
   `;
   
   navigate('product');
@@ -1514,8 +1501,7 @@ openProduct = function (id) {
   recent = [p.id, ...recent.filter(x => x != p.id)].slice(0, 8); renderRecent();
   const im = document.getElementById('mainImg'); if (im) { const w = document.createElement('div'); w.className = 'zoomwrap'; im.replaceWith(w); w.appendChild(im); }
   const pb = document.querySelector('#page-product .pbox');
-  if (pb) { const d = new Date(Date.now() + (2 + p.id % 3) * 864e5), dn = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'][d.getDay()];
-    pb.insertAdjacentHTML('afterend', `<div class="deliv">🚚 Nhận hàng dự kiến: <b>${dn}, ${d.getDate()}/${d.getMonth() + 1}</b> · Đổi trả miễn phí 30 ngày</div><div class="stock">🔥 Chỉ còn ${3 + p.id % 9} sản phẩm · ${pMeta(p).v} người đã mua</div>${instBox(p)}<div class="live">👀 <b id="liveN">${8 + p.id % 25}</b> người đang xem sản phẩm này</div>`); }
+  if (pb) pb.insertAdjacentHTML('afterend', `<div class="deliv">Thông tin tồn kho và giao hàng chưa được xác minh trong bản xem thử.</div>${instBox(p)}`);
   const bs = document.querySelector('#page-product .btn.s');
   if (bs) bs.insertAdjacentHTML('beforebegin', `<button class="btn o" onclick="addToCart(${p.id}, event, +document.getElementById('qty').textContent)">🛍️ Thêm vào giỏ</button>`);
   const sim = products.filter(x => x.cat === p.cat && x.id !== p.id).slice((p.id * 3) % 40, (p.id * 3) % 40 + 8);
@@ -1533,8 +1519,8 @@ window.placeOrder = function () {
 // ===== XEM NHANH, YÊU THÍCH, LỌC/SẮP XẾP, GIAO DIỆN TỐI, THÔNG BÁO MUA HÀNG =====
 function quickView(id, e) {
   if (e) e.stopPropagation();
-  const p = products[+id], m = pMeta(p);
-  document.getElementById('qvBody').innerHTML = `<div class="qv-img"><img src="${getProductImage(p, 400)}" alt=""></div><div class="qv-info"><div class="product-brand">${p.brand}</div><h3>${p.name}</h3><div class="p-meta" style="justify-content:flex-start;gap:14px"><span class="p-star">★ ${m.r}</span><span>Đã bán ${m.s}</span></div><span class="pr">${p.price}${oldPrice(p)}</span><ul><li>✔ Chính hãng 100%, nguyên seal</li><li>✔ Bảo hành 12 tháng</li><li>✔ Đổi trả miễn phí 30 ngày</li></ul><div class="qv-btns"><button class="btn s" onclick="closeQv();startCheckout(${p.id}, event)">Mua ngay</button><button class="btn o" onclick="addToCart(${p.id}, event)">🛒 Thêm vào giỏ</button><button class="btn o" onclick="qvDetail(${p.id})">Chi tiết</button></div></div>`;
+  const p = products[+id];
+  document.getElementById('qvBody').innerHTML = `<div class="qv-img"><img src="${getProductImage(p, 400)}" alt=""></div><div class="qv-info"><div class="product-brand">${p.brand}</div><h3>${p.name}</h3><div class="p-meta">Giá tham khảo · Chưa có đánh giá xác thực</div><span class="pr">${p.price}${oldPrice(p)}</span><ul><li>Giá và chính sách chỉ để tham khảo; xác nhận với cửa hàng trước khi mua.</li></ul><div class="qv-btns"><button class="btn s" onclick="closeQv();startCheckout(${p.id}, event)">Mua ngay</button><button class="btn o" onclick="addToCart(${p.id}, event)">🛒 Thêm vào giỏ</button><button class="btn o" onclick="qvDetail(${p.id})">Chi tiết</button></div></div>`;
   document.getElementById('qv').classList.add('active');
 }
 const closeQv = () => document.getElementById('qv').classList.remove('active');
@@ -1597,7 +1583,7 @@ function clearCmp() { cmp.length = 0; drawCmp(); }
 function openCmp() {
   const L = cmp.map(id => products[id]), low = Math.min(...L.map(p => p.priceVal));
   const row = (t, f) => `<tr><th>${t}</th>${L.map(p => `<td>${f(p)}</td>`).join('')}</tr>`;
-  document.getElementById('cmpBody').innerHTML = `<table class="cmp-t">${row('Ảnh', p => `<img src="${getProductImage(p, 200)}" alt="">`)}${row('Tên', p => `<b>${p.name}</b>`)}${row('Giá', p => `<span class="pr2">${p.price}</span>${p.priceVal === low ? '<br><span class="cmp-best">✔ Giá tốt nhất</span>' : ''}`)}${row('Thương hiệu', p => p.brand)}${row('Danh mục', p => cats[p.cat][1])}${row('Đánh giá', p => `<span class="p-star">★ ${pMeta(p).r}</span>`)}${row('Đã bán', p => pMeta(p).s)}${row('Bảo hành', p => '12 tháng chính hãng')}${row('Trả góp 12T', p => fmt(Math.round(p.priceVal * .7 / 12)) + 'đ/tháng')}${row('', p => `<button class="btn s" style="padding:10px 18px;font-size:.85rem" onclick="document.getElementById('cmpM').classList.remove('active');startCheckout(${p.id}, event)">Mua ngay</button>`)}</table>`;
+  document.getElementById('cmpBody').innerHTML = `<table class="cmp-t">${row('Ảnh', p => `<img src="${getProductImage(p, 200)}" alt="">`)}${row('Tên', p => `<b>${p.name}</b>`)}${row('Giá', p => `<span class="pr2">${p.price}</span>${p.priceVal === low ? '<br><span class="cmp-best">✔ Giá tốt nhất</span>' : ''}`)}${row('Thương hiệu', p => p.brand)}${row('Danh mục', p => cats[p.cat][1])}${row('Đánh giá', p => 'Chưa xác minh')}${row('Đã bán', p => 'Chưa xác minh')}${row('Bảo hành', p => 'Chưa xác minh')}${row('Trả góp 12T', p => fmt(Math.round(p.priceVal * .7 / 12)) + 'đ/tháng')}${row('', p => `<button class="btn s" style="padding:10px 18px;font-size:.85rem" onclick="document.getElementById('cmpM').classList.remove('active');startCheckout(${p.id}, event)">Mua ngay</button>`)}</table>`;
   document.getElementById('cmpM').classList.add('active');
 }
 document.getElementById('closeCmp').onclick = () => document.getElementById('cmpM').classList.remove('active');
@@ -1634,7 +1620,7 @@ const _atc = addToCart; addToCart = function (id, e, q) { const n = cart.reduce(
 const _opx = openProduct; openProduct = function (id) { _opx(id); if (products[+id]) trk('ViewContent', { name: products[+id].name, value: products[+id].priceVal }); };
 const _scx = window.startCheckout; window.startCheckout = function (id, e) { if (products[+id]) trk('InitiateCheckout', { name: products[+id].name, value: products[+id].priceVal }); _scx(id, e); };
 const _cfc = checkoutFromCart; checkoutFromCart = function () { if (cart.length) trk('InitiateCheckout', { value: cart.reduce((a, c) => a + cartItemUnitPrice(c) * c.qty, 0) }); _cfc(); };
-const _pox = window.placeOrder; window.placeOrder = function () { window.__items = checkoutItems.map(c => ({ ...c })); const v = checkoutItems.reduce((a, c) => a + c.priceVal * c.qty, 0), had = checkoutItems.length; _pox(); if (had && !checkoutItems.length) trk('Purchase', { value: v }); };
+const _pox = window.placeOrder; window.placeOrder = function () { window.__items = checkoutItems.map(c => ({ ...c })); _pox(); };
 
 const ADS = [
   { bg: 'linear-gradient(120deg,#4f46e5,#7c3aed)', t: 'iPhone 15 Series – Trả góp 0%', s: 'Thu cũ đổi mới, trợ giá đến 3 triệu', r: 'phone' },
@@ -1765,14 +1751,14 @@ openProduct = function (id) {
   const inst = pp.querySelector('.inst');
   if (inst && bu.length) inst.insertAdjacentHTML('afterend', `<div class="bundle"><h4>🎁 Mua kèm tiết kiệm – giảm thêm 5%</h4><div class="bd-r">${all.map((x, i) => `${i ? '<span class="bd-p">+</span>' : ''}<div class="bd-i"><img src="${getProductImage(x, 100)}" alt="">${x.name.slice(0, 22)}<br><span style="color:var(--acc)">${x.price}</span></div>`).join('')}<div class="bd-s"><s>${fmt(sum)}đ</s><b>${fmt(Math.round(sum * .95))}đ</b><button class="btn s" style="padding:9px 18px;font-size:.82rem;margin-top:6px" onclick="addBundle([${ids}])">Thêm combo vào giỏ</button></div></div></div>`);
   const sp = SPECS[p.cat] || [];
-  pp.querySelector('.pg').insertAdjacentHTML('afterend', `<div class="box" style="margin-top:24px"><h3 class="hd">⚙️ Thông số kỹ thuật chi tiết</h3><table class="spec-t">${sp.map((r, i) => `<tr><td>${r[0]}</td><td>${r[1][(p.id + i) % r[1].length]}</td></tr>`).join('')}<tr><td>Thương hiệu</td><td>${p.brand}</td></tr><tr><td>Bảo hành</td><td>12 tháng chính hãng</td></tr></table><h3 class="hd" style="margin-top:28px">💬 Hỏi đáp</h3><div class="qa"><b>Sản phẩm có xuất hóa đơn VAT không?</b><span>Có, TechMart xuất hóa đơn VAT đầy đủ khi bạn yêu cầu lúc đặt hàng.</span></div><div class="qa"><b>Có hỗ trợ trả góp không?</b><span>Hỗ trợ trả góp 0% qua thẻ tín dụng và công ty tài chính, duyệt trong 5 phút.</span></div><div class="qa"><b>Đổi trả thế nào nếu lỗi?</b><span>Đổi mới trong 30 ngày nếu lỗi từ nhà sản xuất, miễn phí vận chuyển hai chiều.</span></div></div>`);
+  pp.querySelector('.pg').insertAdjacentHTML('afterend', `<div class="box" style="margin-top:24px"><h3 class="hd">⚙️ Thông số tham khảo (chưa xác minh)</h3><table class="spec-t">${sp.map((r, i) => `<tr><td>${r[0]}</td><td>${r[1][(p.id + i) % r[1].length]}</td></tr>`).join('')}<tr><td>Thương hiệu</td><td>${p.brand}</td></tr></table><h3 class="hd" style="margin-top:28px">💬 Hỏi đáp</h3><div class="qa"><b>Chính sách mua hàng thế nào?</b><span>Bản xem thử chưa kết nối cửa hàng. Vui lòng xác minh bảo hành, thanh toán và giao hàng trước khi mua thực tế.</span></div></div>`);
   const rl = document.getElementById('revList');
   if (rl) rl.insertAdjacentHTML('beforebegin', `<div class="rv-form"><b>✍️ Viết đánh giá của bạn</b><div><span class="rv-st" id="rvSt">${[1, 2, 3, 4, 5].map(n => `<i class="on" data-s="${n}">★</i>`).join('')}</span></div><textarea id="rvTx" rows="2" placeholder="Chia sẻ trải nghiệm của bạn về sản phẩm..."></textarea><button class="btn s" style="padding:10px 22px;font-size:.88rem" onclick="submitReview()">Gửi đánh giá</button></div>`);
   rvStar = 5;
   document.getElementById('stk').innerHTML = `<img src="${getProductImage(p, 100)}" alt=""><div class="n">${p.name}</div><span class="pr">${p.price}</span><button class="btn o" onclick="addToCart(${p.id}, event)">🛒 Thêm vào giỏ</button><button class="btn s" onclick="startCheckout(${p.id}, event)">Mua ngay</button>`;
   const o = document.getElementById('ld-prod'); if (o) o.remove();
   const ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'ld-prod';
-  ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: p.name, brand: { '@type': 'Brand', name: p.brand }, category: cats[p.cat][1], offers: { '@type': 'Offer', price: p.priceVal, priceCurrency: 'VND', availability: 'https://schema.org/InStock' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: pMeta(p).r, reviewCount: 235 } });
+  ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: p.name, brand: { '@type': 'Brand', name: p.brand }, category: cats[p.cat][1], description: 'Bản giới thiệu giao diện, giá tham khảo; chưa tiếp nhận đơn hàng thực tế.' });
   document.head.appendChild(ld);
 };
 document.getElementById('page-product').addEventListener('click', e => {
@@ -1793,15 +1779,15 @@ const getOrders = () => { try { return JSON.parse(localStorage.getItem('tm_order
 function showOrderOK(name, totalStr, address, phone) {
   const code = 'TM' + Date.now().toString().slice(-6); window.__lastCode = code;
   const val = +totalStr.replace(/\D/g, ''), items = (window.__items || []).map(i => i.name + ' ×' + i.qty);
-  const od = getOrders(); od.unshift({ code, date: new Date().toLocaleDateString('vi-VN'), createdAt: new Date().toISOString(), val, items, status: 'Đang xử lý' });
+  const od = getOrders(); od.unshift({ code, date: new Date().toLocaleDateString('vi-VN'), createdAt: new Date().toISOString(), val, items, status: 'Đơn thử · chỉ lưu trên thiết bị' });
   try { localStorage.setItem('tm_orders', JSON.stringify(od.slice(0, 30))); } catch (e) {}
-  document.getElementById('okBody').innerHTML = `<div class="ck">✓</div><h3>Đặt hàng thành công!</h3><p>Cảm ơn <b>${esc(name)}</b>. TechMart sẽ liên hệ xác nhận trong ít phút.</p><div class="code">${code}</div><p>Tổng thanh toán: <b style="color:var(--acc)">${totalStr}</b></p><p>Giao đến: ${esc(address)} · ${esc(phone)}</p><p style="color:var(--ok);font-weight:700;margin-top:6px">🎁 Bạn nhận +${Math.floor(val / 10000)} điểm thưởng</p><div class="qv-btns" style="margin-top:20px;justify-content:center"><button class="btn o" onclick="document.getElementById('okM').classList.remove('active');document.getElementById('trkIn').value='${code}';navigate('track');trackOrder()">📦 Theo dõi đơn</button><button class="btn s" onclick="document.getElementById('okM').classList.remove('active')">Tiếp tục mua sắm</button></div>`;
+  document.getElementById('okBody').innerHTML = `<div class="ck">✓</div><h3>Đã tạo đơn thử</h3><p>Cảm ơn <b>${esc(name)}</b>. Không có đơn hàng thật được gửi đi; cửa hàng sẽ không liên hệ.</p><div class="code">${code}</div><p>Tổng tiền mô phỏng: <b style="color:var(--acc)">${totalStr}</b></p><p>Giao đến: ${esc(address)} · ${esc(phone)}</p><p class="demo-order-note">Mã chỉ có thể tra cứu trên trình duyệt này. Không có vận chuyển hoặc thanh toán thật.</p><div class="qv-btns" style="margin-top:20px;justify-content:center"><button class="btn o" onclick="document.getElementById('okM').classList.remove('active');document.getElementById('trkIn').value='${code}';navigate('track');trackOrder()">📦 Xem đơn thử</button><button class="btn s" onclick="document.getElementById('okM').classList.remove('active')">Tiếp tục mua sắm</button></div>`;
   document.getElementById('okM').classList.add('active');
-  for (let i = 0; i < 36; i++) { const c = document.createElement('span'); c.className = 'cf'; c.textContent = ['🎉', '✨', '🎊', '💜', '⭐'][i % 5]; c.style.left = Math.random() * 100 + 'vw'; c.style.animationDelay = Math.random() * .9 + 's'; document.body.appendChild(c); setTimeout(() => c.remove(), 4000); }
+
 }
 function renderAccount() {
   const od = getOrders(), spent = od.reduce((a, o) => a + o.val, 0), pts = Math.floor(spent / 10000), tier = pts >= 5000 ? '🥇 Vàng' : pts >= 1000 ? '🥈 Bạc' : '🥉 Thành viên';
-  document.getElementById('accBody').innerHTML = `<div class="acc-top"><div class="acc-av">${window.__user ? window.__user.name[0].toUpperCase() : '😊'}</div><div><h2 style="font-weight:800">${esc((window.__user && window.__user.name) || 'Khách hàng TechMart')}</h2><div style="opacity:.9">Đăng nhập bằng ${window.__via || 'tài khoản'} · Hạng ${tier}</div></div><div style="margin-left:auto;text-align:right"><div style="font-size:.8rem;opacity:.85">Mã giới thiệu</div><b style="font-size:1.2rem">${refC}</b><br><button class="au-out" onclick="logout()">⎋ Đăng xuất</button></div></div><div class="acc-st"><div><b>${od.length}</b>Đơn hàng</div><div><b>${fmt(pts)}</b>Điểm thưởng</div><div><b>${wish.size}</b>Sản phẩm yêu thích</div></div><div class="box"><h3 class="hd">📦 Đơn hàng gần đây</h3>${od.length ? od.map(o => `<div class="ord"><b>${o.code}</b><span>${o.date}</span><span style="flex:1;min-width:160px">${o.items.join(', ').slice(0, 70)}</span><b style="color:var(--acc)">${fmt(o.val)}đ</b><button onclick="document.getElementById('trkIn').value='${o.code}';navigate('track');trackOrder()">Theo dõi</button></div>`).join('') : '<p style="color:var(--mut);padding:20px 0">Bạn chưa có đơn hàng nào. Hãy mua sắm và quay lại đây để xem lịch sử!</p>'}</div>`;
+  document.getElementById('accBody').innerHTML = `<div class="acc-top"><div class="acc-av">${window.__user ? window.__user.name[0].toUpperCase() : '😊'}</div><div><h2 style="font-weight:800">${esc((window.__user && window.__user.name) || 'Khách hàng TechMart')}</h2><div style="opacity:.9">Đăng nhập bằng ${window.__via || 'tài khoản'} · Hạng ${tier}</div></div><div style="margin-left:auto;text-align:right"><div style="font-size:.8rem;opacity:.85">Mã giới thiệu</div><b style="font-size:1.2rem">${refC}</b><br><button class="au-out" onclick="logout()">⎋ Đăng xuất</button></div></div><div class="acc-st"><div><b>${od.length}</b>Đơn thử</div><div><b>${fmt(pts)}</b>Điểm thưởng</div><div><b>${wish.size}</b>Sản phẩm yêu thích</div></div><div class="box"><h3 class="hd">📦 Đơn thử trên thiết bị này</h3>${od.length ? od.map(o => `<div class="ord"><b>${o.code}</b><span>${o.date}</span><span style="flex:1;min-width:160px">${o.items.join(', ').slice(0, 70)}</span><b style="color:var(--acc)">${fmt(o.val)}đ</b><button onclick="document.getElementById('trkIn').value='${o.code}';navigate('track');trackOrder()">Theo dõi</button></div>`).join('') : '<p style="color:var(--mut);padding:20px 0">Bạn chưa có đơn hàng nào. Hãy mua sắm và quay lại đây để xem lịch sử!</p>'}</div>`;
 }
 openL.onclick = () => { if (!isLoggedIn) ov.classList.add('active'); else { renderAccount(); navigate('account'); } };
 document.getElementById('mbAcc').onclick = () => openL.onclick();
@@ -2033,12 +2019,12 @@ $('#pkLb').onclick=e=>{addToCart(lp.id,{target:L})};
 L.querySelector('.cl').onclick=()=>L.style.display='none';
 L.querySelector('img').onclick=()=>openProduct(lp.id);
 // 6. Thẻ sản phẩm: tag giao nhanh, thanh "suất còn lại", hiệu ứng xuất hiện
-const dec=c=>{c.dataset.pk=1;c.classList.add('rv-in');const id=+c.dataset.id,p=products[id],a=c.querySelector('.product-price');if(!p||!a)return;const left=3+(id*7)%38,t=document.createElement('div');
-  t.innerHTML=`<div class="pc-tags"><span>🚚 Giao 2h</span>${p.priceVal>=3e6?'<span>💳 Trả góp 0%</span>':'<span>✅ Chính hãng</span>'}</div>`+(p.badge&&p.badge[0]==='-'?`<div class="pc-stock"><i style="width:${100-left*2}%"></i><b>🔥 Chỉ còn ${left} suất</b></div>`:'');a.after(...t.children)};
+const dec=c=>{c.dataset.pk=1;c.classList.add('rv-in');const id=+c.dataset.id,p=products[id],a=c.querySelector('.product-price');if(!p||!a)return;const t=document.createElement('div');
+  t.innerHTML='<div class="pc-tags"><span>Giá tham khảo</span></div>';a.after(...t.children)};
 let q=0;const scan=()=>{q=0;document.querySelectorAll('.product-card:not([data-pk])').forEach(dec)};
 new MutationObserver(()=>{if(!q)q=requestAnimationFrame(scan)}).observe(document.body,{childList:true,subtree:true});scan();
 // 8. Mua hàng nhận xu
-const _pc=window.showOrderOK;if(typeof _pc==='function')window.showOrderOK=function(){const r=_pc.apply(this,arguments);S.xu+=500;save();xn();toast('🪙 Thưởng +500 xu cho đơn hàng!');return r};
+
 })();
 
 
@@ -2350,16 +2336,7 @@ setInterval(()=>{
 const _op4=openProduct;
 openProduct=function(id){
   _op4(id);const p=products[+id];if(!p)return;const pp=$('page-product');
-  const rank=1+products.filter(x=>x.cat===p.cat&&pMeta(x).v>pMeta(p).v).length,pt=pp.querySelector('.pt');
-  if(pt&&rank<=20)pt.insertAdjacentHTML('beforebegin',`<div class="bsl">🏆 Top ${rank} bán chạy · ${cats[p.cat][1]}</div>`);
-  const dv=pp.querySelector('.deliv');
-  if(dv)dv.insertAdjacentHTML('afterend','<div class="cut">⏱️ Đặt trong <b id="cutT">--:--:--</b> để được xử lý và giao nhanh nhất</div>');
-  const lv=pp.querySelector('.live');
-  if(lv){
-    const S=[['TechMart Quận 7','Nhận sau 1 giờ'],['TechMart Hà Nội','Nhận sau 2 giờ']];
-    const st=i=>{const k=(p.id+i*2)%4;return k===0?['no','Hết hàng – có thể đặt chuyển kho']:k===1?['lo','Còn ít · '+S[i][1]]:['ok','Còn hàng · '+S[i][1]]};
-    lv.insertAdjacentHTML('afterend',`<div class="pick"><b class="t">🏬 Nhận tại cửa hàng</b>${S.map((s,i)=>{const x=st(i);return`<div class="r"><span>${s[0]}</span><span class="${x[0]}">${x[1]}</span></div>`}).join('')}</div>`);
-  }
+
   const shop=pp.querySelector('.shop');
   if(shop&&!pp.querySelector('.ptabs'))shop.insertAdjacentHTML('beforebegin','<div class="ptabs"><button data-t="desc">📝 Mô tả</button><button data-t="spec">⚙️ Thông số</button><button data-t="qa">💬 Hỏi đáp</button><button data-t="rev">⭐ Đánh giá</button></div>');
   const lastQa=QA('#page-product .qa').pop();
@@ -2401,7 +2378,7 @@ updateCart();
 
 /* ---------- 5. Thanh toán: gói quà, hóa đơn VAT, lưu địa chỉ ---------- */
 const GIFT=20000;
-Q('#page-checkout .checkout-left').insertAdjacentHTML('beforeend',`<div class="checkout-section"><h3>4. Tùy chọn thêm</h3><label class="chk" style="margin-bottom:14px"><input type="checkbox" id="ckGift"><span>🎁 Gói quà tặng kèm thiệp chúc mừng (+${vnd(GIFT)})</span></label><label class="chk" style="margin-bottom:14px"><input type="checkbox" id="ckVat"><span>🧾 Xuất hóa đơn VAT cho công ty</span></label><div id="ckVatF" style="display:none"><div class="form-group"><label>Tên công ty</label><input id="ckCo" type="text" placeholder="Công ty TNHH ..."></div><div class="form-group"><label>Mã số thuế (10 hoặc 13 số)</label><input id="ckMst" type="text" inputmode="numeric" placeholder="0312345678"></div></div><label class="chk"><input type="checkbox" id="ckSave" checked><span>💾 Lưu thông tin giao hàng cho lần mua sau</span></label></div>`);
+Q('#page-checkout .checkout-left').insertAdjacentHTML('beforeend',`<div class="checkout-section"><h3>4. Tùy chọn thêm</h3><label class="chk" style="margin-bottom:14px"><input type="checkbox" id="ckGift"><span>🎁 Gói quà tặng kèm thiệp chúc mừng (+${vnd(GIFT)})</span></label><label class="chk" style="margin-bottom:14px"><input type="checkbox" id="ckVat"><span>🧾 Xuất hóa đơn VAT cho công ty</span></label><div id="ckVatF" style="display:none"><div class="form-group"><label>Tên công ty</label><input id="ckCo" type="text" placeholder="Công ty TNHH ..."></div><div class="form-group"><label>Mã số thuế (10 hoặc 13 số)</label><input id="ckMst" type="text" inputmode="numeric" placeholder="0312345678"></div></div><label class="chk"><input type="checkbox" id="ckSave"><span>Lưu thông tin mẫu trên thiết bị này (tùy chọn)</span></label></div>`);
 const ct=$('checkoutTotal');
 const obs=new MutationObserver(()=>{
   const g=$('ckGift');if(!g||!g.checked)return;
@@ -2712,13 +2689,12 @@ c.insertAdjacentHTML('afterbegin','<div class="cat-stage" aria-hidden="true"><sp
 var categoryDetails={phone:['Smartphone','Tablet'],laptop:['Văn phòng','Gaming'],component:['CPU / GPU','RAM / SSD'],audio:['Tai nghe','Loa & phụ kiện']};
 var detail=document.createElement('div');detail.className='cat-details';detail.innerHTML=categoryDetails[k].map(function(label){return '<span>'+label+'</span>'}).join('');c.querySelector('p').after(detail);
 var x=document.createElement('div');x.className='ccx';x.innerHTML='<div class="ccx-th">'+L.slice(0,3).map(function(p){return'<img src="'+getProductImage(p,100)+'" alt="" data-id="'+p.id+'" title="'+p.name.replace(/"/g,'')+'">'}).join('')+'</div><span class="ccx-n"><b>'+L.length+'</b> sản phẩm</span><span class="ccx-go">→</span>';
-var h=document.createElement('span');h.className='ccx-hot';h.innerHTML='🔥 <b>'+n+'</b> đơn hôm nay';c.append(x,h);
+c.append(x);
 x.onclick=function(e){var im=e.target.closest('img');if(im){e.stopPropagation();openProduct(+im.dataset.id)}};
-(function t(){setTimeout(function(){n+=1+(R()*3|0);var b=h.querySelector('b');b.textContent=n;h.classList.remove('bump');void h.offsetWidth;rm||h.classList.add('bump');t()},3500+R()*5000)})()});
+});
 /* 3. Thanh "vừa chốt đơn" + chip điều hướng nhanh */
 var kn=$('.kin'),N=['Minh Quân','Thu Hà','Văn Long','Ngọc Anh','Đức Huy','Mai Linh','Quốc Bảo','Thanh Tâm'],PL=['Q.7','Thủ Đức','Hà Nội','Đà Nẵng','Cần Thơ','Biên Hòa','Hải Phòng'];
-if(kn){var hb=document.createElement('div');hb.className='hub';hb.innerHTML='<div class="hub-live"><i class="dt"></i><div class="hub-roll"></div></div><div class="hub-chips"><button data-go=".all-products-header">🛍️ Tất cả sản phẩm</button><button data-route="promotions">🎁 Khuyến mãi</button></div>';kn.after(hb);
-var ro=hb.querySelector('.hub-roll');function show(){var p=products[R()*products.length|0];ro.innerHTML='<div><img src="'+getProductImage(p,100)+'" alt=""><span><b>'+N[R()*N.length|0]+'</b> ('+PL[R()*PL.length|0]+') vừa chốt đơn '+p.name+'</span><small>'+(1+(R()*9|0))+' phút trước</small></div>'}show();setInterval(show,3600);
+if(kn){var hb=document.createElement('div');hb.className='hub';hb.innerHTML='<div class="hub-live"><span>Khám phá các sản phẩm công nghệ trong bản xem thử</span></div><div class="hub-chips"><button data-go=".all-products-header">🛍️ Tất cả sản phẩm</button><button data-route="promotions">🎁 Khuyến mãi</button></div>';kn.after(hb);
 hb.querySelector('.hub-chips').onclick=function(e){var b=e.target.closest('[data-go]');if(b){var t=$(b.dataset.go);t&&t.scrollIntoView({behavior:'smooth',block:'start'})}}}
 })();
 
@@ -2738,7 +2714,7 @@ document.body.insertBefore(sk,document.body.firstChild);
 
 /* ---------- Trang danh mục: bộ lọc + sắp xếp ---------- */
 var PR=[['Dưới 5 triệu',0,5e6],['5 – 15 triệu',5e6,15e6],['15 – 30 triệu',15e6,30e6],['Trên 30 triệu',30e6,Infinity]];
-var SORTS=[['pop','Nổi bật'],['price-asc','Giá thấp đến cao'],['price-desc','Giá cao đến thấp'],['disc','Giảm giá nhiều nhất'],['rate','Đánh giá cao nhất'],['sold','Bán chạy nhất']];
+var SORTS=[['pop','Nổi bật'],['price-asc','Giá thấp đến cao'],['price-desc','Giá cao đến thấp'],['disc','Giảm giá nhiều nhất']];
 var PAGE=24;
 
 Object.keys(cats).forEach(function(k){
