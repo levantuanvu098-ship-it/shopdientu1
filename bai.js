@@ -1347,6 +1347,8 @@ function navigate(r) {
   const animate = current && current !== destination && !reduceMotion;
 
   clearTimeout(routeTransitionTimer);
+  const stage = document.getElementById('main');
+  stage.classList.remove('route-switching');
   document.querySelectorAll('.page-view.route-leaving,.page-view.route-entering').forEach(p => {
     p.classList.remove('route-leaving', 'route-entering');
     p.removeAttribute('inert');
@@ -1362,13 +1364,15 @@ function navigate(r) {
   destination.removeAttribute('inert');
   destination.removeAttribute('aria-hidden');
   if (animate) {
+    stage.classList.add('route-switching');
     destination.classList.add('route-entering');
     routeTransitionTimer = setTimeout(() => {
       current.classList.remove('route-leaving');
       current.removeAttribute('inert');
       current.removeAttribute('aria-hidden');
       destination.classList.remove('route-entering');
-    }, 420);
+      stage.classList.remove('route-switching');
+    }, 520);
   }
   window.scrollTo({ top: 0, behavior: current === destination && !reduceMotion ? 'smooth' : 'instant' });
   if (destination.id === 'page-promotions') countdown();
