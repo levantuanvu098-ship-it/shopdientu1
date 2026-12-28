@@ -191,7 +191,7 @@ test('galaxy palette loads after the existing responsive layout', () => {
   assert.match(html, /<html lang="vi" data-theme="dark">/);
   assert.match(html, /name="color-scheme" content="dark"/);
   assert.match(html, /name="theme-color" content="#090b25"/);
-  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=3"/);
+  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=4"/);
   assert.match(js, /document\.documentElement\.dataset\.theme='dark'/);
   assert.match(palette, /--bg: #090b25; --card: #151934/);
   assert.match(palette, /--p: #72dafa; --pd: #5535ab;[\s\S]*?--acc: #ffb35f; --burnt: #ff6fae/);
@@ -222,4 +222,15 @@ test('desktop category suggestions use a legible frosted panel over the galaxy',
   assert.match(theme, /#mega \.mg-p \.fl-card \{[\s\S]*background: rgba\(24, 29, 67, \.68\) !important/);
   assert.match(theme, /prefers-reduced-transparency: reduce/);
   assert.match(fs.readFileSync(path.join(root, 'bai.css'), 'utf8'), /@media\(max-width:1024px\)\{ #mega \{ display:none !important; \} \}/);
+});
+
+
+test('galaxy backdrop uses three independent depth planes with reduced-motion fallback', () => {
+  const theme = fs.readFileSync(path.join(root, 'galaxy-theme.css'), 'utf8');
+  assert.match(html, /<div id="bgfx"><i><\/i><i><\/i><i><\/i><\/div>/);
+  assert.match(theme, /#bgfx \{[\s\S]*display: block !important;[\s\S]*perspective: 900px/);
+  for (const key of ['galaxyFar', 'galaxyNebula', 'galaxyNear']) {
+    assert.match(theme, new RegExp(`@keyframes ${key} \{`));
+  }
+  assert.match(theme, /prefers-reduced-motion: reduce\) \{\n  html\[data-theme="dark"\] #bgfx i \{ animation: none !important/);
 });

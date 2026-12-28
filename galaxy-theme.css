@@ -274,3 +274,63 @@ html[data-theme="dark"] #mega .mg-b span:focus-visible { background: rgba(139, 1
   html[data-theme="dark"] #mega { background: #151934 !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
   html[data-theme="dark"] #mega .mg-p .fl-card { background: #222954 !important; }
 }
+
+/* Atmospheric depth: quiet distant stars, a broad nebula in the middle and
+   a handful of nearer luminous points. Each plane drifts at its own pace;
+   the glass menu and product cards remain above all three planes. */
+html[data-theme="dark"] #bgfx {
+  display: block !important;
+  position: fixed; inset: 0; z-index: -1;
+  overflow: hidden; pointer-events: none;
+  perspective: 900px;
+}
+html[data-theme="dark"] #bgfx i {
+  position: absolute; inset: -12%; width: auto; height: auto;
+  border-radius: 0; filter: none; pointer-events: none;
+}
+html[data-theme="dark"] #bgfx i:nth-child(1) {
+  background:
+    radial-gradient(circle,rgba(236,239,255,.68) .85px,transparent 1.8px) 18px 29px / 145px 159px,
+    radial-gradient(circle,rgba(183,208,255,.54) .7px,transparent 1.5px) 71px 53px / 237px 211px;
+  opacity: .55;
+  animation: galaxyFar 80s ease-in-out infinite alternate;
+}
+html[data-theme="dark"] #bgfx i:nth-child(2) {
+  background:
+    radial-gradient(ellipse 35% 22% at 35% 67%,rgba(108,115,255,.38),transparent 82%),
+    radial-gradient(ellipse 28% 18% at 73% 32%,rgba(251,114,189,.3),transparent 84%),
+    radial-gradient(ellipse 33% 17% at 64% 79%,rgba(84,224,228,.25),transparent 83%);
+  opacity: .7;
+  transform: perspective(900px) rotateX(17deg) scale(1.14);
+  animation: galaxyNebula 46s ease-in-out infinite alternate;
+}
+html[data-theme="dark"] #bgfx i:nth-child(3) {
+  background:
+    radial-gradient(circle,rgba(244,248,255,.94) 1.2px,rgba(150,204,255,.32) 3px,transparent 7px) 40px 20px / 293px 271px,
+    radial-gradient(circle,rgba(255,217,242,.84) 1px,rgba(244,162,255,.25) 3px,transparent 6px) 131px 102px / 367px 337px;
+  opacity: .5;
+  animation: galaxyNear 28s ease-in-out infinite alternate;
+}
+@keyframes galaxyFar {
+  from { transform: translate3d(-1%,-1%,0) scale(1); }
+  to { transform: translate3d(1%,2%,0) scale(1.03); }
+}
+@keyframes galaxyNebula {
+  from { transform: perspective(900px) rotateX(17deg) translate3d(-2%,1%,0) scale(1.14); }
+  to { transform: perspective(900px) rotateX(13deg) translate3d(2%,-2%,0) scale(1.22); }
+}
+@keyframes galaxyNear {
+  from { transform: translate3d(-2%,2%,0) scale(1.03); }
+  to { transform: translate3d(3%,-2%,0) scale(1.12); }
+}
+@media (max-width: 520px) {
+  html[data-theme="dark"] #bgfx i:nth-child(2) { opacity: .4; }
+  html[data-theme="dark"] #bgfx i:nth-child(3) { opacity: .3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="dark"] #bgfx i { animation: none !important; }
+  html[data-theme="dark"] #bgfx i:nth-child(2) { transform: none; }
+}
+@media print {
+  html[data-theme="dark"] #bgfx { display: none !important; }
+}
