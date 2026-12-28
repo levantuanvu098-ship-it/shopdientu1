@@ -922,3 +922,45 @@ html[data-theme="dark"] .main-nav {
 }
 @media print { html[data-theme="dark"] #galaxyFilm { display: none !important; } }
 html[data-theme="dark"] #galaxyFilm video[hidden] { display: none !important; }
+
+/* A whisper of the supplied abstract wallpaper outside the welcome dialog.
+   Mask both edge planes toward the form; its inputs stay on a quiet solid card. */
+html[data-theme="dark"] #ov {
+  background:
+    radial-gradient(ellipse at 8% 25%,rgba(82,64,150,.23),transparent 48%),
+    radial-gradient(ellipse at 94% 85%,rgba(41,116,159,.15),transparent 44%),
+    #070916;
+}
+html[data-theme="dark"] #ov::before,
+html[data-theme="dark"] #ov::after {
+  width: min(42vw,620px); height: min(110vh,980px);
+  border-radius: 0; filter: none; opacity: .22;
+  background-size: cover; background-repeat: no-repeat;
+  animation: loginWallpaperDrift 34s ease-in-out infinite alternate;
+}
+html[data-theme="dark"] #ov::before {
+  top: -9%; left: -8%;
+  background-image: url('assets/galaxy-source/lavender-fold.jpg');
+  background-position: 50% 34%;
+  -webkit-mask-image: radial-gradient(ellipse 78% 80% at 14% 49%,#000 10%,transparent 100%);
+  mask-image: radial-gradient(ellipse 78% 80% at 14% 49%,#000 10%,transparent 100%);
+}
+html[data-theme="dark"] #ov::after {
+  bottom: -10%; right: -8%; top: auto; left: auto;
+  background-image: url('assets/galaxy-source/cyan-wave.jpg');
+  background-position: 52% 58%; animation-delay: -17s;
+  -webkit-mask-image: radial-gradient(ellipse 78% 80% at 85% 52%,#000 10%,transparent 100%);
+  mask-image: radial-gradient(ellipse 78% 80% at 85% 52%,#000 10%,transparent 100%);
+}
+@keyframes loginWallpaperDrift {
+  from { transform: translate3d(-1%,1%,0) scale(1); }
+  to { transform: translate3d(1%,-1%,0) scale(1.045); }
+}
+@media (max-width: 820px) {
+  html[data-theme="dark"] #ov::before,
+  html[data-theme="dark"] #ov::after { opacity: .12; width: 55vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="dark"] #ov::before,
+  html[data-theme="dark"] #ov::after { animation: none; }
+}
