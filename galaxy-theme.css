@@ -843,22 +843,35 @@ html[data-theme="dark"] #page-brands .brand-facts::before {
   .cat-chips button .category-icon .ui-icon { width: 12px; height: 12px; }
 }
 
-/* Keep the real vertical document scrollbar visible instead of a floating
-   back-to-top bubble. Inner drawers retain their existing scrollbar behavior. */
-html {
-  scrollbar-width: thin;
-  scrollbar-color: #8595d6 #121631;
-}
+/* A translucent galaxy rail replaces the old floating back-to-top button.
+   Keep the browser's native, draggable scrollbar and inner drawers intact. */
+html { scrollbar-width: auto; scrollbar-color: auto; }
 body { scrollbar-width: auto; }
 html::-webkit-scrollbar,body::-webkit-scrollbar {
   display: block;
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
 }
-html::-webkit-scrollbar-track,body::-webkit-scrollbar-track { background: #121631; }
+html::-webkit-scrollbar-track,body::-webkit-scrollbar-track {
+  background: linear-gradient(90deg,rgba(18,22,49,.13),rgba(78,77,145,.22));
+  border-left: 1px solid rgba(197,206,255,.18);
+}
 html::-webkit-scrollbar-thumb,body::-webkit-scrollbar-thumb {
-  background: #8595d6;
-  border: 2px solid #121631;
-  border-radius: 10px;
+  border: 2px solid transparent;
+  border-radius: 99px;
+  background:
+    radial-gradient(circle at 48% 12px,rgba(237,247,255,.85) 0 1px,transparent 2px),
+    radial-gradient(circle at 65% 32px,rgba(255,213,251,.65) 0 1px,transparent 2px),
+    repeating-linear-gradient(155deg,transparent 0 16px,rgba(199,203,255,.22) 17px 18px,transparent 19px 35px),
+    linear-gradient(165deg,rgba(133,217,244,.62),rgba(125,108,210,.56) 52%,rgba(247,178,219,.56));
+  background-clip: padding-box;
+  box-shadow: inset 0 0 0 1px rgba(233,241,255,.38);
 }
-html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover { background: #b0bdf3; }
+html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(194,181,255,.38);
+  box-shadow: inset 0 0 0 1px rgba(245,248,255,.72),0 0 10px rgba(145,185,248,.35);
+}
+/* Firefox supports tinted translucency but not textured scrollbar thumbs. */
+@supports (-moz-appearance: none) {
+  html { scrollbar-width: thin; scrollbar-color: rgba(163,176,235,.7) rgba(30,32,69,.28); }
+}

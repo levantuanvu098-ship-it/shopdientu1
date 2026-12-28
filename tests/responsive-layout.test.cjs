@@ -191,7 +191,7 @@ test('galaxy palette loads after the existing responsive layout', () => {
   assert.match(html, /<html lang="vi" data-theme="dark">/);
   assert.match(html, /name="color-scheme" content="dark"/);
   assert.match(html, /name="theme-color" content="#090b25"/);
-  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=19"/);
+  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=20"/);
   assert.match(js, /document\.documentElement\.dataset\.theme='dark'/);
   assert.match(palette, /--bg: #090b25; --card: #151934/);
   assert.match(palette, /--p: #72dafa; --pd: #5535ab;[\s\S]*?--acc: #ffb35f; --burnt: #ff6fae/);
@@ -432,7 +432,10 @@ test('page shows a vertical native scrollbar instead of floating scroll-to-top b
   assert.doesNotMatch(fs.readFileSync(path.join(root, 'bai.html'), 'utf8'), /id="toTop"|id="luxTop"/);
   assert.doesNotMatch(fs.readFileSync(path.join(root, 'bai.css'), 'utf8'), /html,\r?\nbody,\r?\n#cartDrawer/);
   assert.doesNotMatch(js, /getElementById\('toTop'\)|tb\.id='topB'|\$\('#luxTop'\)/);
-  assert.match(theme, /html \{\n  scrollbar-width: thin;/);
+  assert.match(theme, /html \{ scrollbar-width: auto; scrollbar-color: auto; \}/);
+  assert.match(theme, /repeating-linear-gradient\(155deg/);
+  assert.match(theme, /background-clip: padding-box/);
+  assert.match(theme, /@supports \(-moz-appearance: none\)/);
   assert.match(theme, /html::-webkit-scrollbar,body::-webkit-scrollbar \{\n  display: block;/);
   assert.match(theme, /html::-webkit-scrollbar-thumb,body::-webkit-scrollbar-thumb \{/);
 });
