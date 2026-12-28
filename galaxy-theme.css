@@ -445,32 +445,48 @@ html[data-theme="dark"] #page-home .perk:nth-child(4) > i {
   .main-header .header-actions #openWish { display: none !important; }
 }
 
-/* Route changes keep their familiar synchronous navigation while the outgoing
-   page briefly dissolves above the incoming page. No delays for taps or cart. */
+/* A restrained editorial transition: the next view rises into focus as the
+   previous view recedes. A short aurora glint ties the cut to the galaxy sky.
+   Only opacity and transform move on the large page surfaces. */
 html[data-theme="dark"] #main { position: relative; }
+html[data-theme="dark"] #main.route-switching::before {
+  content: ''; position: absolute; z-index: 3; pointer-events: none;
+  top: 0; left: 0; right: 0; height: min(210px,30vh);
+  background: linear-gradient(100deg,transparent 22%,rgba(162,131,255,.09) 45%,rgba(105,211,243,.13) 54%,transparent 78%);
+  -webkit-mask-image: linear-gradient(180deg,#000,transparent);
+  mask-image: linear-gradient(180deg,#000,transparent);
+  animation: routeGlint .5s cubic-bezier(.16,1,.3,1) both;
+}
 html[data-theme="dark"] #main .page-view.route-leaving {
   display: block !important;
   position: absolute; inset: 0 0 auto;
-  max-height: min(900px, 100dvh); overflow: hidden;
+  max-height: min(780px,100dvh); overflow: hidden;
   pointer-events: none; z-index: 2;
-  animation: routeOut .32s cubic-bezier(.4,0,.8,1) both !important;
+  animation: routeOut .26s cubic-bezier(.4,0,1,1) both !important;
 }
 html[data-theme="dark"] #main .page-view.active.route-entering {
-  animation: routeIn .4s cubic-bezier(.22,1,.36,1) both !important;
+  animation: routeIn .46s cubic-bezier(.16,1,.3,1) both !important;
 }
 @keyframes routeOut {
-  from { opacity: 1; transform: translate3d(0,0,0) scale(1); }
-  to { opacity: 0; transform: translate3d(0,-12px,0) scale(.985); }
+  from { opacity: 1; transform: translate3d(0,0,0); }
+  to { opacity: 0; transform: translate3d(0,-7px,0); }
 }
 @keyframes routeIn {
-  from { opacity: 0; transform: translate3d(0,16px,0) scale(.992); }
-  to { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+  from { opacity: .12; transform: translate3d(0,12px,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@keyframes routeGlint {
+  from { opacity: 0; transform: translate3d(-18%,0,0); }
+  48% { opacity: 1; }
+  to { opacity: 0; transform: translate3d(18%,0,0); }
 }
 @media (prefers-reduced-motion: reduce) {
+  html[data-theme="dark"] #main.route-switching::before { display: none !important; animation: none !important; }
   html[data-theme="dark"] #main .page-view.route-leaving { display: none !important; animation: none !important; }
   html[data-theme="dark"] #main .page-view.active.route-entering { animation: none !important; }
 }
 @media print {
+  html[data-theme="dark"] #main.route-switching::before { display: none !important; }
   html[data-theme="dark"] #main .page-view.route-leaving { display: none !important; }
   html[data-theme="dark"] #main .page-view.active.route-entering { animation: none !important; }
 }
