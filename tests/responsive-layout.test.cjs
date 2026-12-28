@@ -191,7 +191,7 @@ test('galaxy palette loads after the existing responsive layout', () => {
   assert.match(html, /<html lang="vi" data-theme="dark">/);
   assert.match(html, /name="color-scheme" content="dark"/);
   assert.match(html, /name="theme-color" content="#090b25"/);
-  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=24"/);
+  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=25"/);
   assert.match(js, /document\.documentElement\.dataset\.theme='dark'/);
   assert.match(palette, /--bg: #090b25; --card: #151934/);
   assert.match(palette, /--p: #72dafa; --pd: #5535ab;[\s\S]*?--acc: #ffb35f; --burnt: #ff6fae/);
@@ -515,4 +515,14 @@ test('masthead motion holds each of nine unique images for three seconds with sl
   assert.match(html, /galaxy-motion\.mp4\?v=2/);
   assert.match(html, /galaxy-motion-poster\.jpg\?v=2/);
   assert.match(theme, /galaxy-motion-poster\.jpg\?v=2/);
+});
+
+
+test('welcome backdrop gains masked abstract edge details without obscuring the form', () => {
+  const theme = fs.readFileSync(path.join(root, 'galaxy-theme.css'), 'utf8');
+  assert.match(theme, /#ov::before \{\n  top: -9%; left: -8%;\n  background-image: url\('assets\/galaxy-source\/lavender-fold\.jpg'\)/);
+  assert.match(theme, /#ov::after \{[\s\S]*?background-image: url\('assets\/galaxy-source\/cyan-wave\.jpg'\)/);
+  assert.match(theme, /mask-image: radial-gradient\(ellipse 78% 80% at 14% 49%/);
+  assert.match(theme, /@media \(prefers-reduced-motion: reduce\) \{\n  html\[data-theme="dark"\] #ov::before/);
+  assert.match(theme, /#ov::after \{ opacity: \.12; width: 55vw;/);
 });
