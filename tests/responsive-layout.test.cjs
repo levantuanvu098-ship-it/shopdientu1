@@ -191,7 +191,7 @@ test('galaxy palette loads after the existing responsive layout', () => {
   assert.match(html, /<html lang="vi" data-theme="dark">/);
   assert.match(html, /name="color-scheme" content="dark"/);
   assert.match(html, /name="theme-color" content="#090b25"/);
-  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=5"/);
+  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=6"/);
   assert.match(js, /document\.documentElement\.dataset\.theme='dark'/);
   assert.match(palette, /--bg: #090b25; --card: #151934/);
   assert.match(palette, /--p: #72dafa; --pd: #5535ab;[\s\S]*?--acc: #ffb35f; --burnt: #ff6fae/);
@@ -261,4 +261,13 @@ test('floating gift wheel and chat assistant are removed without affecting shopp
   }
   assert.doesNotMatch(js, /aiChatBtn|aiChatBox|sendAiMessage|wheelBtn|wheelM|spinBtn|LUCKY100/);
   assert.match(js, /document\.getElementById\('mbCart'\)\.onclick/);
+});
+
+
+test('header logo and category trigger use galaxy violet accents at every width', () => {
+  const theme = fs.readFileSync(path.join(root, 'galaxy-theme.css'), 'utf8');
+  assert.match(theme, /\.main-header \.logo-icon \{[\s\S]*linear-gradient\(145deg,#5540a7 0%,#7754bb 52%,#a757a8 100%\) !important/);
+  assert.match(theme, /\.main-nav \.nav-all \{[\s\S]*linear-gradient\(110deg,#49368e 0%,#6850aa 52%,#874b94 100%\) !important/);
+  assert.match(theme, /\.main-nav \.nav-all:hover/);
+  assert.match(html, /class="nav-all" data-route="categories"/);
 });
