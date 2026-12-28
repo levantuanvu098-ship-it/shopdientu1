@@ -460,8 +460,9 @@ test('cinematic galaxy wallpaper runs behind glass navigation with a still fallb
   assert.match(html, /galaxy-motion\.js\?v=2/);
   assert.ok(fs.statSync(path.join(root, 'assets/galaxy-motion.mp4')).size > 100_000);
   assert.ok(fs.existsSync(path.join(root, 'assets/galaxy-motion-poster.jpg')));
-  assert.match(builder, /W, H, FPS, SCENE = 960, 540, 15, 75/);
-  for (const file of ['painted-glyphs.jpg','lime-sculpture.jpg','rose-coil.jpg','aqua-coil.jpg']) assert.ok(fs.existsSync(path.join(root, 'assets/galaxy-source', file)));
+  assert.match(builder, /W, H, FPS, HOLD, TRANSITION = 960, 540, 15, 3\.0, 1\.0/);
+  assert.match(builder, /SCENE = round\(FPS \* \(HOLD \+ TRANSITION\)\)/);
+  for (const file of ['painted-glyphs.jpg','lavender-fold.jpg','lime-sculpture.jpg','midnight-blue-arc.jpg','rose-coil.jpg','violet-loop.jpg','aqua-coil.jpg','cyan-wave.jpg','chromatic-coil.jpg']) assert.ok(fs.existsSync(path.join(root, 'assets/galaxy-source', file)));
   assert.match(theme, /#galaxyFilm video \{/);
   assert.match(theme, /\.main-header \{\n  background: rgba\(11,14,38,\.53\) !important/);
   assert.match(motion, /prefers-reduced-motion: reduce/);
@@ -501,4 +502,17 @@ test('masthead film keeps its saturated detail visible without changing page wal
   assert.match(theme, /\.main-nav \{\n  background: rgba\(14,17,44,\.58\) !important/);
   assert.match(theme, /@media \(max-width: 520px\) \{\n  html\[data-theme="dark"\] #galaxyFilm video \{ opacity: \.86;/);
   assert.match(theme, /body::after \{\n  content: ''; position: fixed; z-index: -2;/);
+});
+
+
+test('masthead motion holds each of nine unique images for three seconds with slower camera travel', () => {
+  const builder = fs.readFileSync(path.join(root, 'scripts/build-galaxy-motion.py'), 'utf8');
+  const theme = fs.readFileSync(path.join(root, 'galaxy-theme.css'), 'utf8');
+  assert.match(builder, /HOLD, TRANSITION = 960, 540, 15, 3\.0, 1\.0/);
+  assert.match(builder, /transition = TRANSITION/);
+  assert.match(builder, /\.035 \* math\.sin\(phase \* math\.pi \* \.9/);
+  assert.match(builder, /RANGES = \[\(\.43,\.50\),\(\.31,\.39\)/);
+  assert.match(html, /galaxy-motion\.mp4\?v=2/);
+  assert.match(html, /galaxy-motion-poster\.jpg\?v=2/);
+  assert.match(theme, /galaxy-motion-poster\.jpg\?v=2/);
 });
