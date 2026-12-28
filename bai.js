@@ -988,6 +988,8 @@ let filteredProducts = [...products];
 const allGrid = document.getElementById('allProductsGrid');
 const loadMoreBtn = document.getElementById('loadMoreBtn');
 const filterBar = document.getElementById('filterBar');
+const saleFilter = filterBar.querySelector('[data-filter=sale]');
+if (!products.some(p=>p.badge?.startsWith('-'))) { saleFilter.disabled = true; saleFilter.title = 'Chửa có sản phẩm giảm giá'; }
 
 function applyFilterAndRender(resetPage = true) {
   if (resetPage) currentPage = 1;
@@ -1002,6 +1004,7 @@ function applyFilterAndRender(resetPage = true) {
     filteredProducts = [...products];
   }
 
+  filterBar.querySelectorAll('.filter-btn').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.filter===currentFilter)));
   allGrid.innerHTML = '';
   renderProductsChunk();
 }
@@ -1010,6 +1013,7 @@ function renderProductsChunk() {
   const start = (currentPage - 1) * itemsPerPage;
   const end = start + itemsPerPage;
   const chunk = filteredProducts.slice(start, end);
+  document.getElementById('browseStatus').textContent = 'Hiển thị '+Math.min(end,filteredProducts.length)+' / '+filteredProducts.length+' sản phẩm · Giá tham khảo';
   
   if (chunk.length === 0 && currentPage === 1) {
     allGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:40px;color:var(--mut)">Không tìm thấy sản phẩm nào.</p>';
@@ -1813,7 +1817,10 @@ applyFilterAndRender = function (resetPage = true) {
   if (currentFilter === 'sale') l = l.filter(p => p.badge && p.badge[0] === '-');
   else if (currentFilter === 'price-asc') l.sort((a, b) => a.priceVal - b.priceVal);
   else if (currentFilter === 'price-desc') l.sort((a, b) => b.priceVal - a.priceVal);
-  filteredProducts = l; loadMoreBtn.style.display = ''; allGrid.innerHTML = ''; renderProductsChunk();
+  filteredProducts = l;
+  filterBar.querySelectorAll('.filter-btn').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.filter===currentFilter)));
+  chips.querySelectorAll('[data-c]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.c===catF)));
+  loadMoreBtn.style.display = ''; allGrid.innerHTML = ''; renderProductsChunk();
 };
 
 const ioR = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ioR.unobserve(e.target); } }), { threshold: .12 });
@@ -2046,32 +2053,38 @@ const toast2=m=>toast(m);
 function setMain(i){const m=$('#mainImg');if(!m||!G.list.length)return;G.i=(i+G.list.length)%G.list.length;m.src=G.list[G.i];
   const selected=document.querySelector('#page-product [data-var].sel'),label=selected?selected.textContent.trim():'Mặc định';
   m.alt=(curP?curP.name+' - ':'')+label+' - Ảnh '+(G.i+1);
-  document.querySelectorAll('.ths img').forEach((t,k)=>t.classList.toggle('on',k===G.i));
+  document.querySelectorAll('.ths img').forEach((t,k)=>{t.classList.toggle('on',k===G.i);t.setAttribute('aria-current',k===G.i?'true':'false')});
+  const guide=$('.gallery-guide');if(guide)guide.textContent='Ảnh '+(G.i+1)+' / '+G.list.length+' · Chạm ảnh để xem lớn';
   const lb=$('#pkLb2');if(lb.classList.contains('on')){lb.querySelector('img').src=G.list[G.i];lb.querySelectorAll('.d i').forEach((d,k)=>d.classList.toggle('on',k===G.i))}}
 function renderGallery(p,variant){const m=$('#mainImg'),thumbs=[...document.querySelectorAll('.ths img')];if(!m)return;
   G.variant=Math.max(0,Number(variant)||0);G.list=productGallery(p).map(encodeURI);G.i=0;
   const selected=document.querySelector('#page-product [data-var].sel'),label=selected?selected.textContent.trim():'Mặc định';
   m.dataset.hd=1;m.alt=p.name+' - '+label+' - Ảnh 1';m.src=G.list[0] || 'assets/brands/other.svg';
-  thumbs.forEach((t,i)=>{t.dataset.hd=1;t.alt=p.name+' - '+label+' - góc nhìn '+(i+1);t.src=G.list[i]})}
+  thumbs.forEach((t,i)=>{t.dataset.hd=1;t.alt=p.name+' - '+label+' - góc nhìn '+(i+1);t.src=G.list[i]});
+  const guide=$('.gallery-guide');if(guide)guide.textContent=G.list.length>1?'Ảnh 1 / '+G.list.length+' · Chạm ảnh để xem lớn':'Chạm ảnh để xem lớn'}
 function pageEnh(){const m=$('#mainImg');if(!m||m.dataset.g||typeof curP==='undefined'||!curP)return;m.dataset.g=1;const p=curP;
   renderGallery(p,0);
   const ths=$('.ths');if(!ths||ths.dataset.x)return;ths.dataset.x=1;
-  const dl=n=>{const d=new Date(Date.now()+n*864e5);return d.toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'numeric'})},
-  ex=document.createElement('div');ex.className='pk-ext';
-  ex.innerHTML=`<div class="pk-row">📦 Giao tới <select id="pkCity"><option value="1">TP.HCM</option><option value="1">Hà Nội</option><option value="2">Đà Nẵng</option><option value="3">Tỉnh khác</option></select><b id="pkEta">${dl(1)}</b></div>
-  <div class="pk-row">🔔 Nhận thông báo khi giá giảm <button id="pkAl">Theo dõi giá</button></div>
-  <div class="pk-row">👥 Mua chung với bạn bè, giảm thêm 5% <button id="pkGb">Mời bạn</button></div>`;
-  ths.after(ex);
-  $('#pkCity').onchange=e=>$('#pkEta').textContent=dl(+e.target.value);
-  $('#pkAl').onclick=e=>{e.target.textContent='✓ Đang theo dõi';e.target.disabled=true;toast('🔔 Sẽ báo ngay khi '+p.name+' giảm giá');
-    setTimeout(()=>push('📉','Giá vừa giảm 5%',p.name+' – còn '+Math.round(p.priceVal*.95).toLocaleString('vi-VN')+'đ'),15000)};
-  $('#pkGb').onclick=()=>{try{navigator.clipboard.writeText(location.href.split('#')[0]+'#group-'+p.id)}catch(e){}toast('👥 Đã sao chép link – đủ 2 người sẽ giảm thêm 5%')};
+  const guide=document.createElement('p');guide.className='gallery-guide';guide.setAttribute('aria-live','polite');ths.after(guide);
+  m.tabIndex=0;m.setAttribute('role','button');m.setAttribute('aria-label','Phóng to ảnh sản phẩm');
+  [...ths.querySelectorAll('img')].forEach((thumb,i)=>{thumb.tabIndex=0;thumb.setAttribute('role','button');thumb.setAttribute('aria-label','Xem ảnh '+(i+1)+' của '+p.name)});
+  guide.textContent=G.list.length>1?'Ảnh 1 / '+G.list.length+' · Chạm ảnh để xem lớn':'Chạm ảnh để xem lớn';
 }
 document.addEventListener('tm:product-variant-change',e=>{const d=e.detail;if(!d||!curP||d.productId!==curP.id)return;renderGallery(curP,d.variantIndex);setMain(0)});
 document.addEventListener('click',e=>{const t=e.target.closest('.ths img');if(!t||!G.list.length)return;e.stopPropagation();setMain([...document.querySelectorAll('.ths img')].indexOf(t))},true);
-const LB=$('#pkLb2'),open=()=>{LB.classList.toggle('single',G.list.length<2);LB.classList.add('on');LB.querySelector('.d').innerHTML=G.list.map(()=>'<i></i>').join('');setMain(G.i)};
+const LB=$('#pkLb2');let galleryTrigger=null;
+LB.setAttribute('role','dialog');LB.setAttribute('aria-modal','true');LB.setAttribute('aria-label','Xem ảnh sản phẩm');
+const closeGallery=()=>{LB.classList.remove('on');galleryTrigger?.focus();galleryTrigger=null};
+const open=()=>{galleryTrigger=document.activeElement===document.body?$('#mainImg'):document.activeElement;LB.classList.toggle('single',G.list.length<2);LB.classList.add('on');LB.querySelector('.d').innerHTML=G.list.map(()=>'<i></i>').join('');setMain(G.i);LB.querySelector('.c').focus()};
 document.addEventListener('click',e=>{if(e.target.id==='mainImg'&&G.list.length)open()});
-LB.onclick=e=>{const b=e.target.closest('[data-d]');if(b)setMain(G.i+ +b.dataset.d);else if(e.target===LB||e.target.closest('.c'))LB.classList.remove('on')};
+LB.onclick=e=>{const b=e.target.closest('[data-d]');if(b)setMain(G.i+ +b.dataset.d);else if(e.target===LB||e.target.closest('.c'))closeGallery()};
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;
+  const target=e.target;if(target?.id==='mainImg'){e.preventDefault();open()}
+  else if(target?.matches?.('.ths img')){e.preventDefault();setMain([...document.querySelectorAll('.ths img')].indexOf(target))}
+});
+let swipeStart=null;
+LB.addEventListener('touchstart',e=>{swipeStart=e.touches[0]?.clientX??null},{passive:true});
+LB.addEventListener('touchend',e=>{if(swipeStart===null||G.list.length<2)return;const dx=(e.changedTouches[0]?.clientX??swipeStart)-swipeStart;swipeStart=null;if(Math.abs(dx)>55)setMain(G.i+(dx<0?1:-1))},{passive:true});
 // 3. TRUNG TÂM THÔNG BÁO (chuông)
 const N=[['🚚','Miễn phí vận chuyển','Đơn từ 500.000đ được freeship toàn quốc'],['⚡','Flash sale bắt đầu','Giảm đến 40% cho điện thoại & laptop']];let unread=N.length;
 const bell=Object.assign(document.createElement('button'),{className:'cart-btn pk-btn',title:'Thông báo',innerHTML:'<svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/ui-icons.svg#bell"></use></svg><em id="pkBn">'+unread+'</em>'});
@@ -2083,7 +2096,8 @@ setTimeout(()=>push('🎁','Quà chào mừng','Điểm danh hôm nay để nh�
 // 4. PHÍM TẮT
 addEventListener('keydown',e=>{const t=e.target.tagName,ty=/INPUT|TEXTAREA|SELECT/.test(t);
   if((e.key==='/'&&!ty)||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();$('#si').focus();$('#si').select()}
-  if(LB.classList.contains('on')){if(e.key==='Escape')LB.classList.remove('on');if(e.key==='ArrowRight')setMain(G.i+1);if(e.key==='ArrowLeft')setMain(G.i-1)}});
+  if(LB.classList.contains('on')){if(e.key==='Escape'){e.preventDefault();closeGallery()}if(e.key==='ArrowRight'){e.preventDefault();setMain(G.i+1)}if(e.key==='ArrowLeft'){e.preventDefault();setMain(G.i-1)}
+    if(e.key==='Tab'){const focusables=[...LB.querySelectorAll('button')].filter(b=>b.getClientRects().length);const i=focusables.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();focusables.at(-1).focus()}else if(!e.shiftKey&&i===focusables.length-1){e.preventDefault();focusables[0].focus()}}}});
 $('#si').placeholder='Tìm sản phẩm, thương hiệu...  (nhấn / để tìm nhanh)';
 scan();
 })();

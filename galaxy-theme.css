@@ -673,3 +673,72 @@ html[data-theme="dark"] #page-checkout .payment-option:has(input:disabled) {
   html[data-theme="dark"] #main > .demo-notice { padding: 7px 10px; font-size: .7rem; }
   html[data-theme="dark"] #page-checkout .demo-checkout-note { padding: 10px; font-size: .76rem; }
 }
+
+/* One intentional visual moment: a calm gallery stage for the actual product.
+   Image stays fully visible; the interaction hint lives below the photo. */
+html[data-theme="dark"] #page-product .zoomwrap {
+  position: relative; overflow: hidden; border: 1px solid rgba(162,185,255,.28);
+  border-radius: 20px; background: #edf1fa;
+  box-shadow: 0 18px 45px -30px rgba(89,108,200,.38);
+  transition: border-color .24s ease, box-shadow .24s ease;
+}
+html[data-theme="dark"] #page-product .zoomwrap::after {
+  content: 'TECHMART / GALLERY'; position: absolute; top: 13px; left: 15px;
+  padding: 5px 9px; border-radius: 5px; background: rgba(11,19,46,.76);
+  color: #f4f6ff; font: 700 .57rem/1.2 'Be Vietnam Pro',sans-serif;
+  letter-spacing: .12em; pointer-events: none;
+}
+html[data-theme="dark"] #page-product .zoomwrap:hover,
+html[data-theme="dark"] #page-product .zoomwrap:focus-within {
+  border-color: rgba(114,218,250,.76);
+  box-shadow: 0 18px 45px -30px rgba(89,108,200,.38);
+}
+html[data-theme="dark"] #page-product .zoomwrap .mainimg {
+  display: block; width: 100%; object-fit: contain;
+  background: #edf1fa !important; cursor: zoom-in;
+}
+html[data-theme="dark"] #page-product .gallery-guide {
+  margin: 12px 2px 0; color: #c6d1f0;
+  font-size: .77rem; line-height: 1.45; letter-spacing: .015em;
+}
+html[data-theme="dark"] #page-product .ths img {
+  border: 2px solid transparent; opacity: .74; transition: opacity .2s ease,border-color .2s ease;
+}
+html[data-theme="dark"] #page-product .ths img.on,
+html[data-theme="dark"] #page-product .ths img:focus-visible {
+  opacity: 1; border-color: #72dafa; box-shadow: none;
+  outline: 2px solid #72dafa; outline-offset: 2px;
+}
+html[data-theme="dark"] #pkLb2 { z-index: 13000; background: rgba(6,9,28,.94); }
+html[data-theme="dark"] #pkLb2.on { backdrop-filter: blur(12px); }
+html[data-theme="dark"] #pkLb2 img { object-fit: contain; box-shadow: 0 25px 65px rgba(0,0,0,.42); }
+html[data-theme="dark"] #pkLb2 button:focus-visible,
+html[data-theme="dark"] #page-product #mainImg:focus-visible {
+  outline: 3px solid #72dafa; outline-offset: 3px;
+}
+@media (max-width: 520px) {
+  html[data-theme="dark"] #page-product .zoomwrap::after { top: 7px; left: 7px; font-size: .47rem; }
+  html[data-theme="dark"] #page-product .gallery-guide { font-size: .7rem; }
+  html[data-theme="dark"] #pkLb2 img { max-width: 94vw; max-height: 70dvh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="dark"] #page-product .zoomwrap,
+  html[data-theme="dark"] #page-product .ths img,
+  html[data-theme="dark"] #pkLb2 img { transition: none !important; animation: none !important; }
+}
+
+/* Replace fabricated social-proof blocks with a small, useful browse cue. */
+html[data-theme="dark"] #page-home .browse-status {
+  margin: 6px 0 14px; padding: 10px 0 8px;
+  border-bottom: 1px solid rgba(153,171,222,.24);
+  color: #c8d3f2; font-size: .82rem; letter-spacing: .01em;
+}
+html[data-theme="dark"] #page-home .filter-btn[aria-pressed="true"] {
+  outline: 1px solid rgba(114,218,250,.64); outline-offset: 1px;
+}
+@media (max-width: 520px) {
+  html[data-theme="dark"] #page-home .browse-status { font-size: .7rem; margin: 3px 0 8px; padding: 5px 0; }
+}
+html[data-theme="dark"] #page-home .filter-btn:disabled {
+  opacity: .48; cursor: not-allowed; box-shadow: none;
+}
