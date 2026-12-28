@@ -892,7 +892,7 @@ html[data-theme="dark"] #galaxyFilm {
   position: absolute; inset: 0 0 auto; z-index: 0;
   height: var(--masthead-film-height, 200px);
   overflow: hidden; pointer-events: none;
-  background: #0a0d20 url('assets/galaxy-motion-poster.jpg') center / cover no-repeat;
+  background: #0a0d20 url('assets/galaxy-motion-poster.jpg?v=2') center / cover no-repeat;
 }
 html[data-theme="dark"] #galaxyFilm video {
   width: 100%; height: 100%; object-fit: cover; display: block;
