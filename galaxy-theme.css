@@ -453,7 +453,7 @@ html[data-theme="dark"] #main.route-switching::before {
   content: ''; position: absolute; z-index: 3; pointer-events: none;
   top: 0; left: 0; right: 0; height: min(780px,100dvh);
   background:
-    radial-gradient(ellipse 68% 65% at 52% 22%,rgba(151,113,231,.22),transparent 75%),
+    radial-gradient(ellipse 68% 65% at 52% 22%,var(--route-veil,rgba(151,113,231,.22)),transparent 75%),
     linear-gradient(110deg,rgba(14,28,73,.18),rgba(74,48,125,.2),rgba(21,76,110,.17));
   -webkit-backdrop-filter: blur(12px) saturate(1.16);
   backdrop-filter: blur(12px) saturate(1.16);
@@ -461,6 +461,13 @@ html[data-theme="dark"] #main.route-switching::before {
   mask-image: linear-gradient(180deg,#000 0%,#000 68%,transparent 100%);
   animation: routeVeil .62s cubic-bezier(.22,1,.36,1) both;
 }
+/* Destination-specific pacing: familiar movement for browsing, a tighter
+   focus for details, and a quieter settle for checkout and account views. */
+html[data-theme="dark"] #main[data-route-style="home"] { --route-veil: rgba(169,121,245,.26); }
+html[data-theme="dark"] #main[data-route-style="catalog"] { --route-veil: rgba(93,192,236,.25); }
+html[data-theme="dark"] #main[data-route-style="detail"] { --route-veil: rgba(203,123,227,.27); }
+html[data-theme="dark"] #main[data-route-style="feature"] { --route-veil: rgba(248,153,179,.24); }
+html[data-theme="dark"] #main[data-route-style="utility"] { --route-veil: rgba(155,171,229,.18); }
 html[data-theme="dark"] #main .page-view.route-leaving {
   display: block !important;
   position: absolute; inset: 0 0 auto;
@@ -471,12 +478,47 @@ html[data-theme="dark"] #main .page-view.route-leaving {
 html[data-theme="dark"] #main .page-view.active.route-entering {
   animation: routeIn .56s cubic-bezier(.16,1,.3,1) both !important;
 }
+html[data-theme="dark"] #main[data-route-style="home"] .page-view.active.route-entering {
+  animation-name: routeHomeIn !important;
+}
+html[data-theme="dark"] #main[data-route-style="catalog"] .page-view.active.route-entering {
+  animation-name: routeCatalogIn !important;
+}
+html[data-theme="dark"] #main[data-route-style="detail"] .page-view.active.route-entering {
+  animation-name: routeDetailIn !important;
+}
+html[data-theme="dark"] #main[data-route-style="feature"] .page-view.active.route-entering {
+  animation-name: routeFeatureIn !important;
+}
+html[data-theme="dark"] #main[data-route-style="utility"] .page-view.active.route-entering {
+  animation-name: routeUtilityIn !important;
+}
 @keyframes routeOut {
   from { opacity: 1; transform: translate3d(0,0,0); }
   to { opacity: 0; transform: translate3d(0,-9px,0); }
 }
 @keyframes routeIn {
   from { opacity: .22; transform: translate3d(0,14px,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@keyframes routeHomeIn {
+  from { opacity: .18; transform: translate3d(0,-8px,0) scale(1.008); }
+  to { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+}
+@keyframes routeCatalogIn {
+  from { opacity: .18; transform: translate3d(18px,0,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@keyframes routeDetailIn {
+  from { opacity: .2; transform: translate3d(0,12px,0) scale(.987); }
+  to { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+}
+@keyframes routeFeatureIn {
+  from { opacity: .2; transform: translate3d(0,18px,0) scale(1.006); }
+  to { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+}
+@keyframes routeUtilityIn {
+  from { opacity: .24; transform: translate3d(0,10px,0); }
   to { opacity: 1; transform: translate3d(0,0,0); }
 }
 @keyframes routeVeil {
@@ -490,6 +532,7 @@ html[data-theme="dark"] #main .page-view.active.route-entering {
     -webkit-backdrop-filter: blur(7px) saturate(1.12);
     backdrop-filter: blur(7px) saturate(1.12);
   }
+  html[data-theme="dark"] #main .page-view.active.route-entering { animation-duration: .48s !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-theme="dark"] #main.route-switching::before { display: none !important; animation: none !important; }

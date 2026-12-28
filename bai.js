@@ -1349,6 +1349,11 @@ function navigate(r) {
   clearTimeout(routeTransitionTimer);
   const stage = document.getElementById('main');
   stage.classList.remove('route-switching');
+  const page = destination.id.slice(5);
+  stage.dataset.routeStyle = page === 'home' ? 'home' :
+    page === 'product' || page === 'brand-detail' ? 'detail' :
+    page === 'promotions' ? 'feature' :
+    ['checkout','account','track','stores','support','adtools'].includes(page) ? 'utility' : 'catalog';
   document.querySelectorAll('.page-view.route-leaving,.page-view.route-entering').forEach(p => {
     p.classList.remove('route-leaving', 'route-entering');
     p.removeAttribute('inert');
@@ -1977,12 +1982,6 @@ document.addEventListener('mousemove', e => {
 });
 document.addEventListener('mouseout', e => { const t = e.target.closest('.hero-card:not(.hero-video-card),.tcard'); if (t && !t.contains(e.relatedTarget)) t.style.transform = ''; });
 window.addEventListener('scroll', () => { const d = document.querySelector('.hero-deco'); if (d) d.style.backgroundPosition = `${scrollY * .15}px ${scrollY * .25}px`; }, { passive: true });
-
-document.addEventListener('mousedown', e => {
-  const b = e.target.closest('.add-cart,.btn,.au-btn,.hero-btn,.place-order-btn,.cart-add,#loadMoreBtn,.cat-chips button,.filter-btn'); if (!b) return;
-  const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2, sp = document.createElement('span'); sp.className = 'ripple';
-  sp.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`; b.appendChild(sp); setTimeout(() => sp.remove(), 650);
-});
 
 function flyToCart(from) {
   const img = from && from.querySelector('img'), cb = document.getElementById('openCart'); if (!img || !cb) return;
@@ -2669,9 +2668,7 @@ function scan(){document.querySelectorAll(SEL).forEach(function(el){if(el._fx)re
 var pend=0,mo=new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;scan()})});var mn=$('#main');mo.observe(mn||document.body,{childList:true,subtree:true});setTimeout(scan,500);
 /* 2. Header thu gọn + nền aurora parallax */
 var hd=$('.main-header'),au=$('#aur'),tk=0;addEventListener('scroll',function(){if(tk)return;tk=1;requestAnimationFrame(function(){tk=0;hd&&hd.classList.toggle('sm',scrollY>90);au&&(au.style.transform='translateY('+(-scrollY*.07)+'px)')})},{passive:true});
-/* 3. Ripple + nam châm cho nút */
-document.addEventListener('click',function(e){var b=e.target.closest('.hero-btn,.add-cart,.place-order-btn,.filter-btn,.lv-b,.search-bar button');if(b){b.classList.add('rp');var r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,p=document.createElement('span');p.className='rip';p.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';b.appendChild(p);setTimeout(function(){p.remove()},700)}
-});
+/* 3. Chuyển động hover nhẹ cho nút */
 if(hv){var mg=null;document.addEventListener('pointermove',function(e){var t=e.target.closest&&e.target.closest('.hero-btn,.place-order-btn,.add-cart');if(mg&&mg!==t)mg.style.translate='0 0';mg=t;if(t){var r=t.getBoundingClientRect();t.style.translate=(e.clientX-r.left-r.width/2)*.18+'px '+(e.clientY-r.top-r.height/2)*.3+'px'}},{passive:true});
 }
 /* 5. Huy hiệu giỏ/yêu thích nảy lên */
