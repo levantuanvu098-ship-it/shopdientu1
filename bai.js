@@ -1339,12 +1339,39 @@ $('page-product').addEventListener('click', e => {
 // ============================================================
 // 8. ROUTER ĐIỀU HƯỚNG & CÁC SỰ KIỆN KHÁC
 // ============================================================
+let routeTransitionTimer;
 function navigate(r) {
-  if (!document.getElementById('page-' + r)) r = 'home';
-  document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
-  $('page-' + r).classList.add('active');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  if (r === 'promotions') countdown();
+  const destination = document.getElementById('page-' + r) || $('page-home');
+  const current = document.querySelector('.page-view.active');
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const animate = current && current !== destination && !reduceMotion;
+
+  clearTimeout(routeTransitionTimer);
+  document.querySelectorAll('.page-view.route-leaving,.page-view.route-entering').forEach(p => {
+    p.classList.remove('route-leaving', 'route-entering');
+    p.removeAttribute('inert');
+    p.removeAttribute('aria-hidden');
+  });
+  if (current) current.classList.remove('active');
+  if (animate) {
+    current.classList.add('route-leaving');
+    current.setAttribute('inert', '');
+    current.setAttribute('aria-hidden', 'true');
+  }
+  destination.classList.add('active');
+  destination.removeAttribute('inert');
+  destination.removeAttribute('aria-hidden');
+  if (animate) {
+    destination.classList.add('route-entering');
+    routeTransitionTimer = setTimeout(() => {
+      current.classList.remove('route-leaving');
+      current.removeAttribute('inert');
+      current.removeAttribute('aria-hidden');
+      destination.classList.remove('route-entering');
+    }, 420);
+  }
+  window.scrollTo({ top: 0, behavior: current === destination && !reduceMotion ? 'smooth' : 'instant' });
+  if (destination.id === 'page-promotions') countdown();
 }
 
 document.addEventListener('click', e => {
@@ -2681,8 +2708,6 @@ if(kn&&!rm)(function L(){var v=scrollY-py;py=scrollY;sk+=(Math.max(-7,Math.min(7
 /* 5. Nghiêng 3D cho banner & danh mục */
 if(hv&&!rm){addEventListener('pointermove',function(e){var t=e.target.closest&&e.target.closest('.tb,.cc');if(!t)return;var r=t.getBoundingClientRect();t.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*12+'deg');t.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*10+'deg')},{passive:true});
 document.addEventListener('mouseout',function(e){var t=e.target.closest&&e.target.closest('.tb,.cc');if(t&&!t.contains(e.relatedTarget)){t.style.setProperty('--rx','0deg');t.style.setProperty('--ry','0deg')}})}
-/* 6. Chuyển trang mượt bằng View Transitions */
-var _n=window.navigate;if(_n&&document.startViewTransition&&!rm)window.navigate=function(){var a=arguments,t=this;try{document.startViewTransition(function(){_n.apply(t,a)})}catch(e){_n.apply(t,a)}}
 })();
 
 
