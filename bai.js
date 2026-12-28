@@ -971,9 +971,6 @@ updateCart();
 const tbMsgs = ['🚚 Miễn phí vận chuyển đơn từ 500k', '🔥 Flash Sale mỗi ngày – giảm đến 40%', '🎁 Đăng ký email nhận voucher 100K', '🛡️ Bảo hành chính hãng – đổi trả 30 ngày'];
 let tbI = 0; setInterval(() => { const t = document.getElementById('tbMsg'); t.style.opacity = 0; setTimeout(() => { t.textContent = tbMsgs[++tbI % tbMsgs.length]; t.style.opacity = 1; }, 300); }, 4000);
 document.getElementById('tbMsg').style.transition = 'opacity .3s';
-const toTop = document.getElementById('toTop');
-window.addEventListener('scroll', () => toTop.classList.toggle('show', scrollY > 600));
-toTop.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
 document.getElementById('brandMarquee').innerHTML = (() => {
   const it = Object.keys(BRAND_DEFS).filter(b => products.some(p => p.brand === b)).map(b => `<span class="mq-i" data-brand="${b}"><img src="${brandLogo(b)}" alt="" onerror="this.style.display='none'">${b}</span>`).join('');
   return it + it;
@@ -2486,10 +2483,9 @@ aria();
 // Script block 9
 (function(){
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
-/* 1. Tiến trình cuộn + nút lên đầu */
-var pg=$('#luxProg'),tp=$('#luxTop'),rg=$('#luxRing');
-addEventListener('scroll',function(){var h=document.documentElement,m=h.scrollHeight-innerHeight,r=m>0?scrollY/m:0;pg.style.width=r*100+'%';rg.style.strokeDashoffset=132*(1-r);tp.classList.toggle('on',scrollY>600)},{passive:true});
-tp.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+/* 1. Tiến trình cuộn ngang */
+var pg=$('#luxProg');
+addEventListener('scroll',function(){var h=document.documentElement,m=h.scrollHeight-innerHeight,r=m>0?scrollY/m:0;pg.style.width=r*100+'%'},{passive:true});
 /* 2. Phím tắt tìm kiếm: "/" hoặc Ctrl+K */
 var si=$('#si');
 if(si){var sb=$('.search-bar');var k=document.createElement('kbd');k.textContent='/';sb.insertBefore(k,sb.querySelector('button'));
@@ -2548,10 +2544,6 @@ if(M.on&&d<190){c.strokeStyle='rgba(255,255,255,'+.5*(1-d/190)+')';c.lineWidth=1
 RP=RP.filter(function(q){q.r+=5;c.strokeStyle='rgba(244,63,94,'+Math.max(0,.6-q.r/260)+')';c.lineWidth=2;c.beginPath();c.arc(q.x,q.y,q.r,0,6.3);c.stroke();return q.r<260});c.globalCompositeOperation='source-over'})()}}
 /* 2. Ánh sáng theo chuột trên thẻ */
 document.addEventListener('mousemove',function(e){var t=e.target.closest&&e.target.closest('.product-card,.cc,.tcard');if(t){var r=t.getBoundingClientRect();t.style.setProperty('--mx',e.clientX-r.left+'px');t.style.setProperty('--my',e.clientY-r.top+'px')}},{passive:true});
-/* 4. Về đầu trang + vòng tiến độ cuộn */
-var tb=document.createElement('button');tb.id='topB';tb.setAttribute('aria-label','Về đầu trang');tb.innerHTML='<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" stroke="var(--line)"/><circle id="topC" cx="24" cy="24" r="21" stroke="var(--p)" stroke-dasharray="132" stroke-dashoffset="132" stroke-linecap="round"/></svg>↑';
-document.body.appendChild(tb);tb.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
-addEventListener('scroll',function(){var h=document.documentElement,p=scrollY/Math.max(1,h.scrollHeight-innerHeight);$('#topC').style.strokeDashoffset=132*(1-p);tb.classList.toggle('show',scrollY>500)},{passive:true});
 /* 5. TechMart Live – kiểu Shopee Live / TikTok Shop */
 function live(){var fs=$('section.flash');if(!fs||$('.live')||!(typeof products!=='undefined'?products:null)||!products.length)return;
 var pick=products.filter(function(p){return p.hot}),i=0,v=1200+Math.floor(Math.random()*900),el=document.createElement('section');el.className='live';

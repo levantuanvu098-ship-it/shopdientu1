@@ -1865,17 +1865,13 @@ img[data-failed]{visibility:hidden}
 ::selection{background:var(--p);color:#fff}
 html{scrollbar-color:var(--line) transparent;scrollbar-width:thin}
 
-/* Ẩn thanh cuộn dọc: vẫn giữ chức năng cuộn */
-html,
-body,
+/* Ẩn thanh cuộn trong các ngăn phụ, giữ thanh cuộn trang chính. */
 #cartDrawer,
 #cartItems,
 #aiChatBox,
 .ai-messages {
   scrollbar-width: none;
 }
-html::-webkit-scrollbar,
-body::-webkit-scrollbar,
 #cartDrawer::-webkit-scrollbar,
 #cartItems::-webkit-scrollbar,
 #aiChatBox::-webkit-scrollbar,
