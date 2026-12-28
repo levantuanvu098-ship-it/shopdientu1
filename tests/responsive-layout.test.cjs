@@ -191,7 +191,7 @@ test('galaxy palette loads after the existing responsive layout', () => {
   assert.match(html, /<html lang="vi" data-theme="dark">/);
   assert.match(html, /name="color-scheme" content="dark"/);
   assert.match(html, /name="theme-color" content="#090b25"/);
-  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=4"/);
+  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=5"/);
   assert.match(js, /document\.documentElement\.dataset\.theme='dark'/);
   assert.match(palette, /--bg: #090b25; --card: #151934/);
   assert.match(palette, /--p: #72dafa; --pd: #5535ab;[\s\S]*?--acc: #ffb35f; --burnt: #ff6fae/);
@@ -233,4 +233,21 @@ test('galaxy backdrop uses three independent depth planes with reduced-motion fa
     assert.match(theme, new RegExp(`@keyframes ${key} \{`));
   }
   assert.match(theme, /prefers-reduced-motion: reduce\) \{\n  html\[data-theme="dark"\] #bgfx i \{ animation: none !important/);
+});
+
+
+test('editorial font system uses locally hosted Vietnamese-capable faces', () => {
+  const theme = fs.readFileSync(path.join(root, 'galaxy-theme.css'), 'utf8');
+  assert.doesNotMatch(html, /fonts\.googleapis\.com/);
+  assert.match(theme, /--fb: "Be Vietnam Pro"/);
+  assert.match(theme, /--fe: "Fraunces"/);
+  assert.match(theme, /font-family: var\(--fe\) !important/);
+  for (const family of ['be-vietnam-pro', 'fraunces']) {
+    assert.ok(fs.statSync(path.join(root, `assets/fonts/${family}-OFL.txt`)).size > 1000);
+    for (const subset of ['latin', 'vietnamese']) {
+      const name = `${family}-${subset}-${family === 'fraunces' ? 600 : 400}-normal.woff2`;
+      assert.ok(fs.statSync(path.join(root, 'assets/fonts', name)).size > 5000);
+      assert.match(theme, new RegExp(name));
+    }
+  }
 });
