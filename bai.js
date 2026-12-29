@@ -181,8 +181,17 @@ if (showWelcomeLogin) {
 }
 
 window.handleLogin = function(platform) {
-  isLoggedIn = true; ov.classList.remove('active'); openL.querySelector('.login-label').textContent = 'Tài khoản';
+  isLoggedIn = true; showWelcomeLogin = false; ov.classList.remove('active'); openL.querySelector('.login-label').textContent = 'Tài khoản';
 };
+// Capture clicks before the storefront's delegated route/cart handlers run.
+// Closing the dialog is allowed, but the next page click returns to login.
+document.addEventListener('click', e => {
+  if (isLoggedIn || !showWelcomeLogin || ov.contains(e.target)) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  ov.classList.add('active');
+  auGo('pLogin');
+}, true);
 openL.onclick = () => { if (!isLoggedIn) ov.classList.add('active'); };
 closeM.onclick = () => { if (isLoggedIn) ov.classList.remove('active'); };
 ov.onclick = e => { if (e.target === ov && isLoggedIn) ov.classList.remove('active'); };
@@ -1904,7 +1913,7 @@ AU.ov.addEventListener('click', e => {
   if (t) auGo(t.dataset.t === 'reg' ? 'pReg' : 'pLogin'); if (g) auGo(g.dataset.go);
   if (eye) { const i = $a(eye.dataset.eye); i.type = i.type === 'password' ? 'text' : 'password'; eye.textContent = i.type === 'password' ? '👁' : '🙈'; }
 });
-closeM.onclick = () => ov.classList.remove('active'); ov.onclick = e => { if (e.target === ov) ov.classList.remove('active'); };
+closeM.onclick = () => ov.classList.remove('active'); ov.onclick = e => { if (e.target === ov && !isLoggedIn) auGo('pLogin'); else if (e.target === ov) ov.classList.remove('active'); };
 if (utm.ref) $a('rRef').value = utm.ref;
 
 function strength(pw) { let n = 0; if (pw.length >= 8) n++; if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) n++; if (/\d/.test(pw)) n++; if (/[^A-Za-z0-9]/.test(pw)) n++; return pw ? Math.max(1, n) : 0; }
@@ -1924,7 +1933,7 @@ function doLogin(u, via, remember, isNew) {
 $a('okGo').onclick = () => ov.classList.remove('active');
 function socialLogin(v, b) { btnLoad(b, true); setTimeout(() => { btnLoad(b, false); doLogin({ name: 'Khách ' + v, id: v.toLowerCase() }, v, true, false); }, 900); }
 function guestLogin() { doLogin({ name: 'Khách', id: 'guest' }, 'Khách', false, false); }
-function logout() { isLoggedIn = false; window.__user = null; try { localStorage.removeItem('tm_user'); } catch (e) {} openL.querySelector('.login-label').textContent = 'Đăng nhập'; navigate('home'); toast('👋 Bạn đã đăng xuất'); auGo('pLogin'); ov.classList.add('active'); }
+function logout() { isLoggedIn = false; showWelcomeLogin = true; window.__user = null; try { localStorage.removeItem('tm_user'); } catch (e) {} openL.querySelector('.login-label').textContent = 'Đăng nhập'; navigate('home'); toast('👋 Bạn đã đăng xuất'); auGo('pLogin'); ov.classList.add('active'); }
 
 $a('fLogin').addEventListener('submit', e => {
   e.preventDefault(); const id = $a('lId').value, pw = $a('lPw').value, b = e.target.querySelector('.au-btn'); let bad = 0;
