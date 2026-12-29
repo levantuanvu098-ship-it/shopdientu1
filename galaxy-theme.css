@@ -142,22 +142,16 @@ html[data-theme="dark"] .adc-cta { background:var(--acc) !important;color:#090b2
 html[data-theme="dark"] .adc-dots button.on { background:var(--acc); }
 html[data-theme="dark"] .adc-n { background:rgba(9,11,37,.86);color:var(--p);border:1px solid rgba(114,218,250,.55); }
 
-/* Outside the masthead, use soft drifting nebulae rather than oversized
-   ribbon silhouettes. The artwork inside the hero card remains independent. */
+/* Kinetic ribbons inspired by the supplied abstract wallpapers. This is a
+   decorative SVG, never an interactive surface or a substitute for product art. */
 html[data-theme="dark"] body { isolation: isolate; }
 html[data-theme="dark"] body::before {
   content: ''; display: block !important; position: fixed; z-index: -1;
-  inset: -18%; pointer-events: none;
-  background:
-    radial-gradient(ellipse 35% 38% at 19% 37%,rgba(110,72,223,.42),transparent 76%),
-    radial-gradient(ellipse 30% 33% at 82% 56%,rgba(49,125,216,.33),transparent 77%),
-    radial-gradient(ellipse 25% 25% at 54% 89%,rgba(197,79,177,.22),transparent 80%);
-  opacity: .7;
-  animation: galaxyMist 38s ease-in-out infinite alternate;
-}
-@keyframes galaxyMist {
-  from { transform: translate3d(-3%,1%,0) scale(1); }
-  to { transform: translate3d(3%,-2%,0) scale(1.12); }
+  inset: -10% -5%; pointer-events: none;
+  background: url('assets/flow-ribbons.svg') 78% 47% / min(1100px,95vw) auto no-repeat;
+  opacity: .23;
+  transform: translate3d(-2%,1%,0) scale(1.05);
+  animation: flowRibbons 34s ease-in-out infinite alternate;
 }
 html[data-theme="dark"] .hero-main::before {
   content: ''; display: block !important; position: absolute; z-index: 0;
@@ -178,16 +172,16 @@ html[data-theme="dark"] .cc { transition: transform .3s ease, border-color .3s e
 html[data-theme="dark"] .product-card:hover,
 html[data-theme="dark"] .cc:hover { box-shadow: 0 18px 40px -26px rgba(114,218,250,.4); }
 @media (max-width: 520px) {
-  html[data-theme="dark"] body::before { opacity: .38; }
+  html[data-theme="dark"] body::before { background-size: 850px auto; background-position: 62% 48%; opacity: .16; }
   html[data-theme="dark"] .hero-main::before { opacity: .3; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html[data-theme="dark"] body::before { animation: none !important; transform: none !important; }
+  html[data-theme="dark"] body::before,
   html[data-theme="dark"] .hero-main::before { animation: none !important; transform: none !important; filter: none !important; }
 }
 
-/* Soft galaxy: the navy canvas keeps text legible while diffuse violet,
-   blue, pink and amber nebulae drift and gently shift color. */
+/* Full-spectrum galaxy: the navy canvas keeps text legible while a diffuse
+   aurora continuously cycles through violet, pink, amber, green and blue. */
 html[data-theme="dark"] body {
   background-image:
     radial-gradient(circle,rgba(240,237,255,.22) .7px,transparent 1.5px),
@@ -203,16 +197,26 @@ html[data-theme="dark"] body::after {
     radial-gradient(ellipse 46% 40% at 12% 16%,rgba(126,64,239,.78),transparent 77%),
     radial-gradient(ellipse 45% 42% at 91% 14%,rgba(255,72,160,.68),transparent 77%),
     radial-gradient(ellipse 42% 43% at 60% 53%,rgba(39,138,255,.78),transparent 77%),
-    radial-gradient(ellipse 37% 35% at 13% 88%,rgba(92,154,215,.46),transparent 77%),
+    radial-gradient(ellipse 37% 35% at 13% 88%,rgba(36,229,177,.7),transparent 77%),
     radial-gradient(ellipse 44% 37% at 91% 87%,rgba(255,174,65,.66),transparent 77%),
-    linear-gradient(125deg,#15112f,#1b2855 30%,#172f59 52%,#352254 75%,#311c44);
-  filter: saturate(1.3); opacity: .68;
+    linear-gradient(125deg,#392470,#1d407f 30%,#166b70 52%,#764477 75%,#804250);
+  filter: saturate(1.45); opacity: .72;
   animation: galaxyAurora 32s ease-in-out infinite;
 }
 @keyframes galaxyAurora {
-  0% { transform: translate3d(-2%,2%,0) scale(1); filter: hue-rotate(0deg) saturate(1.3); }
-  50% { transform: translate3d(3%,-3%,0) scale(1.12); filter: hue-rotate(55deg) saturate(1.3); }
-  100% { transform: translate3d(-2%,2%,0) scale(1); filter: hue-rotate(0deg) saturate(1.3); }
+  0% { transform: translate3d(-2%,2%,0) scale(1); filter: hue-rotate(0deg) saturate(1.45); }
+  50% { transform: translate3d(3%,-3%,0) scale(1.12); filter: hue-rotate(180deg) saturate(1.45); }
+  100% { transform: translate3d(-2%,2%,0) scale(1); filter: hue-rotate(360deg) saturate(1.45); }
+}
+/* Two oversized ribbon passes reach both sides of the viewport, including
+   the catalog below the hero, instead of stopping at a single right-hand patch. */
+html[data-theme="dark"] body::before {
+  z-index: -1; inset: -8%;
+  background-image: url('assets/flow-ribbons.svg'), url('assets/flow-ribbons.svg');
+  background-position: 3% 18%, 97% 84%;
+  background-size: max(860px,76vw) auto, max(860px,76vw) auto;
+  background-repeat: no-repeat;
+  opacity: .26;
 }
 html[data-theme="dark"] .hero-main {
   background:
@@ -232,6 +236,11 @@ html[data-theme="dark"] .adc-color {
 }
 @media (max-width: 520px) {
   html[data-theme="dark"] body::after { inset: -12%; filter: saturate(1.3); opacity: .58; }
+  html[data-theme="dark"] body::before {
+    background-size: 690px auto, 690px auto;
+    background-position: 8% 12%, 92% 88%;
+    opacity: .18;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-theme="dark"] body::after { animation: none !important; transform: none !important; filter: saturate(1.2) !important; }
