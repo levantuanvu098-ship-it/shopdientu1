@@ -9,7 +9,7 @@ const js = fs.readFileSync(path.join(root, 'bai.js'), 'utf8');
 
 test('responsive stylesheet loads after the legacy rules with a mobile viewport', () => {
   assert.match(html, /name="viewport" content="width=device-width, initial-scale=1/);
-  assert.match(html, /bai\.css\?v=14"[\s\S]*responsive\.css\?v=24"/);
+  assert.match(html, /bai\.css\?v=15"[\s\S]*responsive\.css\?v=24"/);
   assert.match(css, /html \{ overflow-x: clip; \}/);
   for (const width of [1100, 950, 768, 520, 360]) assert.match(css, new RegExp(`max-width: ${width}px`));
 });
@@ -558,4 +558,18 @@ test('conservative lite mode spares weak devices without disabling shopping or m
   assert.match(html, /id="heroAdVideo" controls muted loop playsinline preload="none"/);
   assert.match(html, /id="adcBgVideo" muted loop playsinline preload="none"/);
   assert.doesNotMatch(html, /preload="metadata"|muted autoplay loop playsinline/);
+});
+
+
+test('referral and newsletter cards share the same centered footprint', () => {
+  const legacy = fs.readFileSync(path.join(root, 'bai.css'), 'utf8');
+  const secondary = fs.readFileSync(path.join(root, 'bai.html'), 'utf8');
+  for (const page of [html, secondary]) {
+    assert.match(page, /<section class="container ref">/);
+    assert.match(page, /<section class="container news">/);
+    assert.match(page, /bai\.css\?v=15/);
+  }
+  assert.match(legacy, /\.ref\.container,\.news\.container \{ min-height: 116px; padding-inline: 22px; \}/);
+  assert.match(legacy, /@media \(max-width: 768px\) \{\n  \.ref\.container,\.news\.container \{ min-height: 192px; padding-inline: 17px; \}/);
+  assert.match(legacy, /@media \(max-width: 520px\) \{\n  \.ref\.container,\.news\.container \{ min-height: 232px/);
 });
