@@ -2115,7 +2115,7 @@ addEventListener('keydown',e=>{const t=e.target.tagName,ty=/INPUT|TEXTAREA|SELEC
   if((e.key==='/'&&!ty)||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();$('#si').focus();$('#si').select()}
   if(LB.classList.contains('on')){if(e.key==='Escape'){e.preventDefault();closeGallery()}if(e.key==='ArrowRight'){e.preventDefault();setMain(G.i+1)}if(e.key==='ArrowLeft'){e.preventDefault();setMain(G.i-1)}
     if(e.key==='Tab'){const focusables=[...LB.querySelectorAll('button')].filter(b=>b.getClientRects().length);const i=focusables.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();focusables.at(-1).focus()}else if(!e.shiftKey&&i===focusables.length-1){e.preventDefault();focusables[0].focus()}}}});
-$('#si').placeholder='Tìm sản phẩm, thương hiệu...  (nhấn / để tìm nhanh)';
+$('#si').placeholder='Tìm sản phẩm, thương hiệu...';
 scan();
 })();
 
@@ -2505,7 +2505,7 @@ var pg=$('#luxProg');
 addEventListener('scroll',function(){var h=document.documentElement,m=h.scrollHeight-innerHeight,r=m>0?scrollY/m:0;pg.style.width=r*100+'%'},{passive:true});
 /* 2. Phím tắt tìm kiếm: "/" hoặc Ctrl+K */
 var si=$('#si');
-if(si){var sb=$('.search-bar');var k=document.createElement('kbd');k.textContent='/';sb.insertBefore(k,sb.querySelector('button'));
+if(si){
 addEventListener('keydown',function(e){var t=e.target.tagName;if((e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(t))||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();si.focus()}})}
 /* 3. Bỏ emoji ở tiêu đề để giao diện sang hơn */
 var EM=/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{FE0F}]\s*/gu;
