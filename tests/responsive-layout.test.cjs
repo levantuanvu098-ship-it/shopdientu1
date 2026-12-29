@@ -193,24 +193,26 @@ test('galaxy palette loads after the existing responsive layout', () => {
   assert.match(html, /<html lang="vi" data-theme="dark">/);
   assert.match(html, /name="color-scheme" content="dark"/);
   assert.match(html, /name="theme-color" content="#090b25"/);
-  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=25"/);
+  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=26"/);
   assert.match(js, /document\.documentElement\.dataset\.theme='dark'/);
   assert.match(palette, /--bg: #090b25; --card: #151934/);
   assert.match(palette, /--p: #72dafa; --pd: #5535ab;[\s\S]*?--acc: #ffb35f; --burnt: #ff6fae/);
   assert.match(palette, /#homeCats \.cc:nth-child\(4\)/);
-  assert.match(palette, /@keyframes galaxyAurora[\s\S]*hue-rotate\(360deg\)/);
+  assert.match(palette, /@keyframes galaxyAurora[\s\S]*hue-rotate\(55deg\)/);
   assert.match(palette, /body::after \{[\s\S]*?galaxyAurora 32s/);
-  assert.match(palette, /background-image: url\('assets\/flow-ribbons\.svg'\), url\('assets\/flow-ribbons\.svg'\)/);
-  assert.match(palette, /linear-gradient\(125deg,#392470,#1d407f 30%,#166b70 52%,#764477 75%,#804250\)/);
+  assert.doesNotMatch(palette, /background-image: url\('assets\/flow-ribbons\.svg'\), url\('assets\/flow-ribbons\.svg'\)/);
+  assert.match(palette, /linear-gradient\(125deg,#15112f,#1b2855 30%,#172f59 52%,#352254 75%,#311c44\)/);
   assert.match(palette, /prefers-reduced-motion: reduce[\s\S]*body::after \{ animation: none !important/);
 });
 
 
-test('abstract ribbons animate behind content but hold still for reduced motion', () => {
+test('galaxy mist animates behind content while card artwork stays independent', () => {
   const theme = fs.readFileSync(path.join(root, 'galaxy-theme.css'), 'utf8');
   const ribbons = fs.readFileSync(path.join(root, 'assets/flow-ribbons.svg'), 'utf8');
-  assert.match(theme, /body::before \{[\s\S]*?flow-ribbons\.svg/);
+  assert.match(theme, /body::before \{[\s\S]*?animation: galaxyMist 38s/);
+  assert.doesNotMatch(theme, /body::before \{[^}]*flow-ribbons\.svg/);
   assert.match(theme, /\.hero-main::before \{[\s\S]*?flow-ribbons\.svg/);
+  assert.match(theme, /@keyframes galaxyMist/);
   assert.match(theme, /@keyframes flowRibbons/);
   assert.match(theme, /prefers-reduced-motion: reduce/);
   assert.match(ribbons, /<svg[\s\S]*<linearGradient[\s\S]*<path/);
