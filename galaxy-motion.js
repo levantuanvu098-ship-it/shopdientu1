@@ -14,12 +14,17 @@
   window.addEventListener('resize', fitMasthead, { passive: true });
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const data = window.matchMedia('(prefers-reduced-data: reduce)');
+  let visible = false;
   const update = () => {
-    const still = motion.matches || data.matches || !!navigator.connection?.saveData;
+    const still = motion.matches || data.matches || document.documentElement.classList.contains('lite-mode');
     video.hidden = still;
-    if (still || document.hidden) video.pause();
-    else video.play().catch(() => { video.hidden = true; });
+    if (still || document.hidden || !visible) video.pause();
+    else if (video.paused) video.play().catch(() => { video.hidden = true; });
   };
+  new IntersectionObserver(entries => {
+    visible = entries[0].isIntersecting;
+    update();
+  }, { threshold: .01 }).observe(film);
   motion.addEventListener('change', update);
   data.addEventListener('change', update);
   document.addEventListener('visibilitychange', update);

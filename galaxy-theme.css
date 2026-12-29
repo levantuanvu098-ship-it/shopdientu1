@@ -955,3 +955,29 @@ html[data-theme="dark"] #ov::after {
   html[data-theme="dark"] #ov::before,
   html[data-theme="dark"] #ov::after { animation: none; }
 }
+
+/* Low-end / data-saving devices retain the galaxy palette and shopping UI,
+   but composite only one gently moving plane and keep decorative media still. */
+html.lite-mode[data-theme="dark"] body::before { animation: none !important; }
+html.lite-mode[data-theme="dark"] body::after {
+  animation: galaxyLiteDrift 48s ease-in-out infinite alternate;
+  filter: none !important; opacity: .62;
+}
+@keyframes galaxyLiteDrift {
+  from { transform: translate3d(-2%,0,0) scale(1); }
+  to { transform: translate3d(2%,-1%,0) scale(1.07); }
+}
+html.lite-mode[data-theme="dark"] #bgfx { display: none !important; }
+html.lite-mode[data-theme="dark"] #galaxyFilm video,
+html.lite-mode[data-theme="dark"] .adc-bg-video,
+html.lite-mode[data-theme="dark"] #featuredEditVideo { display: none !important; }
+html.lite-mode[data-theme="dark"] .main-header,
+html.lite-mode[data-theme="dark"] .main-nav,
+html.lite-mode[data-theme="dark"] .top-bar,
+html.lite-mode[data-theme="dark"] #mega {
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  background: rgba(12,15,39,.94) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.lite-mode[data-theme="dark"] body::after { animation: none !important; transform: none !important; }
+}

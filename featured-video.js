@@ -6,7 +6,7 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false;
   function sync() {
-    if (visible && page.classList.contains('active') && !document.hidden && !motion.matches) {
+    if (visible && page.classList.contains('active') && !document.hidden && !motion.matches && !document.documentElement.classList.contains('lite-mode')) {
       video.play().catch(() => {}); // Autoplay may be blocked; the poster remains visible.
     } else video.pause();
   }
