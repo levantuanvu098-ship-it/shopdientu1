@@ -877,43 +877,8 @@ html:has(#ov.active) {
   html:has(#ov.active) { scrollbar-gutter: auto; }
 }
 
-/* The cinematic film belongs only to the masthead (top bar, search and nav).
-   The rest of the site keeps its original full-depth galaxy canvas. */
-html[data-theme="dark"] #galaxyFilm {
-  position: absolute; inset: 0 0 auto; z-index: 0;
-  height: var(--masthead-film-height, 200px);
-  overflow: hidden; pointer-events: none;
-  background: #0a0d20 url('assets/galaxy-motion-poster.jpg?v=2') center / cover no-repeat;
-}
-html[data-theme="dark"] #galaxyFilm video {
-  width: 100%; height: 100%; object-fit: cover; display: block;
-  opacity: .94; filter: saturate(1.36) contrast(1.12);
-}
-html[data-theme="dark"] .top-bar {
-  background: rgba(8,10,29,.57) !important;
-  -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
-}
-html[data-theme="dark"] .main-header {
-  background: rgba(11,14,38,.53) !important;
-  -webkit-backdrop-filter: blur(7px) saturate(1.18);
-  backdrop-filter: blur(7px) saturate(1.18);
-}
-html[data-theme="dark"] .main-nav {
-  background: rgba(14,17,44,.58) !important;
-  -webkit-backdrop-filter: blur(6px) saturate(1.16);
-  backdrop-filter: blur(6px) saturate(1.16);
-}
-@media (max-width: 520px) {
-  html[data-theme="dark"] #galaxyFilm video { opacity: .86; }
-  html[data-theme="dark"] .main-header,
-  html[data-theme="dark"] .main-nav { background: rgba(11,14,38,.64) !important; }
-}
-@media (prefers-reduced-motion: reduce), (prefers-reduced-data: reduce) {
-  html[data-theme="dark"] #galaxyFilm video { display: none; }
-}
-@media print { html[data-theme="dark"] #galaxyFilm { display: none !important; } }
-html[data-theme="dark"] #galaxyFilm video[hidden] { display: none !important; }
-
+/* Restore the original solid galaxy masthead. The moving galaxy canvas
+   remains behind the page; no decorative film is downloaded in the header. */
 /* A whisper of the supplied abstract wallpaper outside the welcome dialog.
    Mask both edge planes toward the form; its inputs stay on a quiet solid card. */
 html[data-theme="dark"] #ov {
@@ -968,12 +933,8 @@ html.lite-mode[data-theme="dark"] body::after {
   to { transform: translate3d(2%,-1%,0) scale(1.07); }
 }
 html.lite-mode[data-theme="dark"] #bgfx { display: none !important; }
-html.lite-mode[data-theme="dark"] #galaxyFilm video,
 html.lite-mode[data-theme="dark"] .adc-bg-video,
 html.lite-mode[data-theme="dark"] #featuredEditVideo { display: none !important; }
-html.lite-mode[data-theme="dark"] .main-header,
-html.lite-mode[data-theme="dark"] .main-nav,
-html.lite-mode[data-theme="dark"] .top-bar,
 html.lite-mode[data-theme="dark"] #mega {
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
   background: rgba(12,15,39,.94) !important;

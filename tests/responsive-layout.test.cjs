@@ -193,7 +193,7 @@ test('galaxy palette loads after the existing responsive layout', () => {
   assert.match(html, /<html lang="vi" data-theme="dark">/);
   assert.match(html, /name="color-scheme" content="dark"/);
   assert.match(html, /name="theme-color" content="#090b25"/);
-  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=27"/);
+  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=28"/);
   assert.match(js, /document\.documentElement\.dataset\.theme='dark'/);
   assert.match(palette, /--bg: #090b25; --card: #151934/);
   assert.match(palette, /--p: #72dafa; --pd: #5535ab;[\s\S]*?--acc: #ffb35f; --burnt: #ff6fae/);
@@ -454,28 +454,15 @@ test('active login modal hides only the outer page scrollbar', () => {
 });
 
 
-test('cinematic galaxy wallpaper runs behind glass navigation with a still fallback', () => {
+test('header uses the original galaxy palette rather than playing a film', () => {
   const theme = fs.readFileSync(path.join(root, 'galaxy-theme.css'), 'utf8');
-  const motion = fs.readFileSync(path.join(root, 'galaxy-motion.js'), 'utf8');
-  const builder = fs.readFileSync(path.join(root, 'scripts/build-galaxy-motion.py'), 'utf8');
-  assert.match(html, /id="galaxyFilm" aria-hidden="true"/);
-  assert.match(html, /id="galaxyMotionVideo" muted loop playsinline preload="none"/);
-  assert.match(html, /assets\/galaxy-motion\.mp4/);
-  assert.match(html, /galaxy-motion\.js\?v=3/);
-  assert.ok(fs.statSync(path.join(root, 'assets/galaxy-motion.mp4')).size > 100_000);
-  assert.ok(fs.existsSync(path.join(root, 'assets/galaxy-motion-poster.jpg')));
-  assert.match(builder, /W, H, FPS, HOLD, TRANSITION = 960, 540, 15, 3\.0, 1\.0/);
-  assert.match(builder, /SCENE = round\(FPS \* \(HOLD \+ TRANSITION\)\)/);
-  for (const file of ['painted-glyphs.jpg','lavender-fold.jpg','lime-sculpture.jpg','midnight-blue-arc.jpg','rose-coil.jpg','violet-loop.jpg','aqua-coil.jpg','cyan-wave.jpg','chromatic-coil.jpg']) assert.ok(fs.existsSync(path.join(root, 'assets/galaxy-source', file)));
-  assert.match(theme, /#galaxyFilm video \{/);
-  assert.match(theme, /\.main-header \{\n  background: rgba\(11,14,38,\.53\) !important/);
-  assert.match(motion, /prefers-reduced-motion: reduce/);
-  assert.match(theme, /#galaxyFilm video\[hidden\] \{ display: none !important/);
-  assert.match(builder, /outgoing = frame\(index, local, sources\)/);
-  assert.match(builder, /incoming = frame\(\(index\+1\) % len\(sources\), local-duration, sources\)/);
-  assert.match(motion, /document\.addEventListener\('visibilitychange', update\)/);
+  assert.doesNotMatch(html, /galaxyFilm|galaxyMotionVideo|galaxy-motion\.js|galaxy-motion\.mp4/);
+  assert.doesNotMatch(theme, /#galaxyFilm/);
+  assert.match(theme, /\.top-bar \{ background: #090b25 !important/);
+  assert.match(theme, /\.main-header \{ background: var\(--hdr\) !important/);
+  assert.match(theme, /\.main-nav \{ background: #121630 !important/);
+  assert.match(theme, /body::after \{\n  content: ''; position: fixed; z-index: -2;/);
 });
-
 
 test('first guest visit opens login before the storefront without trapping shoppers', () => {
   assert.match(js, /let showWelcomeLogin = true/);
@@ -484,41 +471,6 @@ test('first guest visit opens login before the storefront without trapping shopp
   assert.match(js, /function guestLogin\(\) \{ doLogin/);
   assert.match(js, /closeM\.onclick = \(\) => ov\.classList\.remove\('active'\)/);
   assert.doesNotMatch(js, /else if \(!cart\.length && !utm\.src && !utm\.ref\) setTimeout/);
-});
-
-
-test('abstract film is confined to the masthead and restores the galaxy below', () => {
-  const theme = fs.readFileSync(path.join(root, 'galaxy-theme.css'), 'utf8');
-  const motion = fs.readFileSync(path.join(root, 'galaxy-motion.js'), 'utf8');
-  assert.match(theme, /#galaxyFilm \{\n  position: absolute; inset: 0 0 auto; z-index: 0;/);
-  assert.match(theme, /height: var\(--masthead-film-height, 200px\)/);
-  assert.match(motion, /nav\.getBoundingClientRect\(\)\.bottom \+ window\.scrollY/);
-  assert.match(motion, /window\.addEventListener\('resize', fitMasthead/);
-  assert.doesNotMatch(theme, /body::after \{ z-index: -3; opacity: \.25; \}/);
-  assert.doesNotMatch(theme, /#bgfx \{ opacity: \.35; \}/);
-});
-
-
-test('masthead film keeps its saturated detail visible without changing page wallpaper', () => {
-  const theme = fs.readFileSync(path.join(root, 'galaxy-theme.css'), 'utf8');
-  assert.match(theme, /#galaxyFilm video \{[\s\S]*?opacity: \.94; filter: saturate\(1\.36\) contrast\(1\.12\)/);
-  assert.match(theme, /\.main-header \{\n  background: rgba\(11,14,38,\.53\) !important;\n  -webkit-backdrop-filter: blur\(7px\)/);
-  assert.match(theme, /\.main-nav \{\n  background: rgba\(14,17,44,\.58\) !important/);
-  assert.match(theme, /@media \(max-width: 520px\) \{\n  html\[data-theme="dark"\] #galaxyFilm video \{ opacity: \.86;/);
-  assert.match(theme, /body::after \{\n  content: ''; position: fixed; z-index: -2;/);
-});
-
-
-test('masthead motion holds each of nine unique images for three seconds with slower camera travel', () => {
-  const builder = fs.readFileSync(path.join(root, 'scripts/build-galaxy-motion.py'), 'utf8');
-  const theme = fs.readFileSync(path.join(root, 'galaxy-theme.css'), 'utf8');
-  assert.match(builder, /HOLD, TRANSITION = 960, 540, 15, 3\.0, 1\.0/);
-  assert.match(builder, /transition = TRANSITION/);
-  assert.match(builder, /\.035 \* math\.sin\(phase \* math\.pi \* \.9/);
-  assert.match(builder, /RANGES = \[\(\.43,\.50\),\(\.31,\.39\)/);
-  assert.match(html, /galaxy-motion\.mp4\?v=2/);
-  assert.match(html, /galaxy-motion-poster\.jpg\?v=2/);
-  assert.match(theme, /galaxy-motion-poster\.jpg\?v=2/);
 });
 
 
@@ -543,16 +495,13 @@ test('unauthenticated page clicks open login before storefront handlers run', ()
 
 test('conservative lite mode spares weak devices without disabling shopping or motion on capable devices', () => {
   const theme = fs.readFileSync(path.join(root, 'galaxy-theme.css'), 'utf8');
-  const film = fs.readFileSync(path.join(root, 'galaxy-motion.js'), 'utf8');
   const featured = fs.readFileSync(path.join(root, 'featured-video.js'), 'utf8');
   assert.match(html, /n\.deviceMemory,h=n\.hardwareConcurrency/);
   assert.match(html, /m&&h&&m<=4&&h<=4/);
   assert.match(html, /c&&c\.saveData/);
   assert.match(html, /classList\.add\('lite-mode'\)/);
   assert.match(theme, /\.lite-mode\[data-theme="dark"\] body::after \{[\s\S]*?galaxyLiteDrift 48s/);
-  assert.match(theme, /\.lite-mode\[data-theme="dark"\] #galaxyFilm video,[\s\S]*?#featuredEditVideo \{ display: none !important/);
-  assert.match(film, /new IntersectionObserver\(entries =>/);
-  assert.match(film, /still \|\| document\.hidden \|\| !visible/);
+  assert.match(theme, /\.lite-mode\[data-theme="dark"\] \.adc-bg-video,[\s\S]*?#featuredEditVideo \{ display: none !important/);
   assert.match(featured, /!document\.documentElement\.classList\.contains\('lite-mode'\)/);
   assert.match(js, /document\.documentElement\.classList\.contains\('lite-mode'\) \|\| document\.hidden/);
   assert.match(html, /id="heroAdVideo" controls muted loop playsinline preload="none"/);
