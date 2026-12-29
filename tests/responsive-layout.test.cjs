@@ -195,7 +195,7 @@ test('light theme is the default while the optional dark palette remains availab
   assert.match(html, /name="theme-color" content="#ffffff"/);
   assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=29"/);
   assert.match(js, /document\.documentElement\.dataset\.theme='light'/);
-  assert.match(html, /galaxy-theme\.css\?v=29"[\s\S]*light-theme\.css\?v=1"/);
+  assert.match(html, /galaxy-theme\.css\?v=29"[\s\S]*light-theme\.css\?v=2"/);
   const light = fs.readFileSync(path.join(root, 'light-theme.css'), 'utf8');
   assert.match(light, /:root\[data-theme="light"\] \{/);
   assert.match(light, /--bg: #ffffff; --card: #ffffff/);
@@ -526,4 +526,15 @@ test('referral and newsletter cards share the same centered footprint', () => {
   assert.match(legacy, /\.ref\.container,\.news\.container \{ min-height: 116px; padding-inline: 22px; \}/);
   assert.match(legacy, /@media \(max-width: 768px\) \{\n  \.ref\.container,\.news\.container \{ min-height: 192px; padding-inline: 17px; \}/);
   assert.match(legacy, /@media \(max-width: 520px\) \{\n  \.ref\.container,\.news\.container \{ min-height: 232px/);
+});
+
+
+test('light category title and promo use separate grid cells without overlap', () => {
+  const light = fs.readFileSync(path.join(root, 'light-theme.css'), 'utf8');
+  assert.match(light, /\.v24-cat\.v24-promo-page \{\n  display: grid; grid-template-columns: 235px minmax\(0,1fr\)/);
+  assert.match(light, /> \.page-title \{\n  grid-column: 1; grid-row: 2;/);
+  assert.match(light, /> \.v24-promo \{\n  grid-column: 2; grid-row: 2; position: relative/);
+  assert.match(light, /width: 100%; min-width: 0; height: 185px; margin: 0/);
+  assert.match(light, /> \.v24-shell \{\n  grid-column: 1 \/ -1; margin-top: 20px/);
+  assert.match(light, /@media \(max-width: 950px\) \{\n  html\[data-theme="light"\] \.v24-cat\.v24-promo-page \{ display: block; \}/);
 });
