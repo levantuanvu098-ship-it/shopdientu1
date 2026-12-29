@@ -160,7 +160,7 @@ function picsumUrl(p, w = 600, h = 600) {
   return `https://picsum.photos/seed/${seed}/${w}/${h}`;
 }
 // Script block 1
-(function(){document.documentElement.dataset.theme='dark';var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#090b25'})()
+(function(){document.documentElement.dataset.theme='light';var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#ffffff'})()
 
 
 // Script block 2

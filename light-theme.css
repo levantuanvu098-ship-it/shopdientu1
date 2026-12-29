@@ -1,0 +1,60 @@
+/* Default white / light storefront. Dark-only galaxy rules remain opt-in. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff; --card: #ffffff; --soft: #f4f6fc;
+  --ink: #18223c; --mut: #53617b; --line: #dce3ef;
+  --p: #5546c6; --pd: #4034a9; --p-dark: #4034a9;
+  --acc: #df6b42; --sun: #ffcc80; --pl: rgba(85,70,198,.1);
+  --pine: #252052; --grad: linear-gradient(135deg,#6655dc,#4236a7);
+  --hdr: #ffffff; --top-bg: #f6f8fd; --top-ink: #303d5b;
+  --foot-bg: #f6f8fd; --foot-ink: #4e5c77; --foot-h: #18223c;
+  --foot-line: #dce3ef; --foot-chip: #e9eef9;
+  --sh: 0 12px 30px -22px rgba(31,41,87,.24);
+  --sh-hover: 0 18px 42px -20px rgba(55,48,127,.24);
+}
+html[data-theme="light"],
+html[data-theme="light"] body { background: #fff !important; color: var(--ink); }
+/* Disable the legacy dark-mode decor; preserve all shopping layout geometry. */
+html[data-theme="light"] body::before,
+html[data-theme="light"] body::after { content: none !important; display: none !important; }
+html[data-theme="light"] #bgfx { display: none !important; }
+html[data-theme="light"] .top-bar { background: #f6f8fd !important; color: #303d5b !important; border-color: var(--line); }
+html[data-theme="light"] .top-links a:hover { color: #4034a9; }
+html[data-theme="light"] .main-header,
+html[data-theme="light"] .main-nav { background: #fff !important; border-color: var(--line); }
+html[data-theme="light"] #mbNav { background: #fff !important; border-color: var(--line); }
+html[data-theme="light"] .search-bar { background: #f4f6fc; border: 1px solid #dce3ef; }
+html[data-theme="light"] .search-bar .search-symbol { color: #5143b3; }
+html[data-theme="light"] .search-bar input { color: #18223c; }
+html[data-theme="light"] .search-bar input::placeholder { color: #66738d; }
+html[data-theme="light"] .nav-links a,
+html[data-theme="light"] .main-header .header-actions .cart-btn,
+html[data-theme="light"] .main-header .header-actions .login-btn { color: #303d5b; }
+html[data-theme="light"] .nav-all { color: #fff !important; background: #5546c6 !important; }
+html[data-theme="light"] .search-bar button { color: #fff !important; background: #5546c6 !important; }
+html[data-theme="light"] .main-header .logo-icon { background: linear-gradient(145deg,#6655dc,#4236a7) !important; color: #fff !important; }
+html[data-theme="light"] .product-card,
+html[data-theme="light"] .cc,
+html[data-theme="light"] .perk,
+html[data-theme="light"] .box,
+html[data-theme="light"] .ref,
+html[data-theme="light"] .news { background: #fff !important; border-color: var(--line) !important; }
+html[data-theme="light"] .ref p,
+html[data-theme="light"] .news p { color: var(--mut); }
+html[data-theme="light"] .news { color: var(--ink); }
+html[data-theme="light"] .news input { border: 1px solid var(--line); color: var(--ink); background: #fff; }
+html[data-theme="light"] .news button { background: #5546c6; color: #fff; }
+/* Keep the first-visit account dialog bright and legible as well. */
+html[data-theme="light"] #ov { background: #f7f8fe; }
+html[data-theme="light"] #ov::before,
+html[data-theme="light"] #ov::after { opacity: .08; }
+html[data-theme="light"] .modal.auth { border-color: var(--line); }
+html[data-theme="light"] .modal.auth .au-r { background: #fff; color: var(--ink); }
+html[data-theme="light"] .modal.auth .inp { background: #f7f8fd; border-color: #dce3ef; }
+html[data-theme="light"] .modal.auth .inp input { color: var(--ink); }
+html[data-theme="light"] .modal.auth .au-tabs button.on { color: #fff; }
+html[data-theme="light"] .modal.auth .au-btn { color: #fff; background: #5546c6; }
+html[data-theme="light"] .modal.auth .au-ghost { color: #4034a9; }
+html[data-theme="light"] .modal.auth .lnk,
+html[data-theme="light"] .modal.auth .sw a { color: #4034a9; }
+html[data-theme="light"] ::selection { color: #fff; background: #5546c6; }
