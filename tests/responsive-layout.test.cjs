@@ -22,7 +22,7 @@ test('small screens keep search, browsing, checkout and purchase controls usable
   assert.match(css, /\.product-grid,\.v24-res \.product-grid \{ grid-template-columns: minmax\(0,1fr\) !important/);
   assert.match(css, /\.lux-stick:not\(\.on\),#v24Buy:not\(\.show\),#stk:not\(\.show\) \{ visibility: hidden/);
   assert.match(css, /#page-track \.ship-header \.page-title \{ color: #fff !important/);
-  assert.doesNotMatch(js, /BẮT BUỘC ĐĂNG NHẬP: chưa đăng nhập thì bấm vào bất cứ đâu/);
+  assert.match(js, /document\.addEventListener\('click', e => \{/);
   assert.match(html, /onclick="guestLogin\(\)"/);
   assert.match(js, /typeof TI !== 'undefined' && TI\[p\.cat\]/);
 });
@@ -85,7 +85,7 @@ test('phone home skips the hero and video while header controls retain visible i
 
 test('search bar omits microphone controls and Ctrl K badge while retaining search', () => {
   assert.match(html, /<input id="si"[^>]*><button>Tìm<\/button>/);
-  assert.match(html, /bai\.js\?v=47/);
+  assert.match(html, /bai\.js\?v=48/);
   assert.doesNotMatch(js, /className:'pk-mic'|m\.id='micB'|k\.textContent='Ctrl K'/);
   assert.match(js, /si\.focus\(\)/);
 });
@@ -119,7 +119,7 @@ test('home category cards use ad-inspired tones and reliable vector icons withou
 
 test('home category mini-stages show catalog cutouts on larger screens without breaking phone density', () => {
   assert.match(html, /responsive\.css\?v=24/);
-  assert.match(html, /bai\.js\?v=47/);
+  assert.match(html, /bai\.js\?v=48/);
   assert.match(js, /class="cat-stage"/);
   assert.match(css, /#homeCats \.cat-stage \{ position: absolute/);
   assert.match(css, /#homeCats \.cc \{\s*height: 342px; min-height: 342px/);
@@ -132,7 +132,7 @@ test('home category mini-stages show catalog cutouts on larger screens without b
 
 test('home category detail chips and stage grid stay off the four-column phone cards', () => {
   assert.match(html, /responsive\.css\?v=24/);
-  assert.match(html, /bai\.js\?v=47/);
+  assert.match(html, /bai\.js\?v=48/);
   assert.match(js, /var categoryDetails=\{phone:\['Smartphone','Tablet'\]/);
   assert.match(js, /c\.querySelector\('p'\)\.after\(detail\)/);
   assert.match(css, /#homeCats \.cat-stage::before \{ content: ''; position: absolute/);
@@ -146,7 +146,7 @@ test('category advertisement uses all supplied scenes in the title-side slot', (
   assert.match(html, /category-promo\.js\?v=4" defer/);
   assert.match(promo, /\['monitor',0\],\['phone',8\],\['laptop',5\],\['component',4\],\['audio',7\]/);
   assert.match(promo, /page\.classList\.add\('v24-promo-page'\)/);
-  assert.match(html, /bai\.js\?v=47/);
+  assert.match(html, /bai\.js\?v=48/);
   assert.match(fs.readFileSync(path.join(root, 'bai.js'), 'utf8'), /k === 'phone' \? 'Điện thoại' : k === 'audio' \? 'Âm thanh' : cats\[k\]\[1\]/);
   assert.match(promo, /title\.insertAdjacentElement\('afterend', banner\)/);
   assert.match(promo, /setInterval\(advance, 6000\)/);
@@ -525,4 +525,13 @@ test('welcome backdrop gains masked abstract edge details without obscuring the 
   assert.match(theme, /mask-image: radial-gradient\(ellipse 78% 80% at 14% 49%/);
   assert.match(theme, /@media \(prefers-reduced-motion: reduce\) \{\n  html\[data-theme="dark"\] #ov::before/);
   assert.match(theme, /#ov::after \{ opacity: \.12; width: 55vw;/);
+});
+
+
+test('unauthenticated page clicks open login before storefront handlers run', () => {
+  assert.match(js, /document\.addEventListener\('click', e => \{\r?\n  if \(isLoggedIn \|\| !showWelcomeLogin \|\| ov\.contains\(e\.target\)\) return;/);
+  assert.match(js, /e\.preventDefault\(\);\r?\n  e\.stopImmediatePropagation\(\);\r?\n  ov\.classList\.add\('active'\);\r?\n  auGo\('pLogin'\);\r?\n\}, true\)/);
+  assert.match(js, /showWelcomeLogin = false; ov\.classList\.remove\('active'\)/);
+  assert.match(js, /function logout\(\) \{ isLoggedIn = false; showWelcomeLogin = true;/);
+  assert.match(js, /if \(e\.target === ov && !isLoggedIn\) auGo\('pLogin'\)/);
 });
