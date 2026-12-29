@@ -58,3 +58,62 @@ html[data-theme="light"] .modal.auth .au-ghost { color: #4034a9; }
 html[data-theme="light"] .modal.auth .lnk,
 html[data-theme="light"] .modal.auth .sw a { color: #4034a9; }
 html[data-theme="light"] ::selection { color: #fff; background: #5546c6; }
+
+/* Category header: reserve separate grid cells for the title and the supplied
+   advertisement. The dark-theme-only title sizing must not be required for it. */
+html[data-theme="light"] .v24-cat.v24-promo-page {
+  display: grid; grid-template-columns: 235px minmax(0,1fr);
+  column-gap: 20px; align-items: stretch;
+}
+html[data-theme="light"] .v24-cat.v24-promo-page > .v24-bc {
+  grid-column: 1 / -1; margin: 0 0 14px;
+}
+html[data-theme="light"] .v24-cat.v24-promo-page > .page-title {
+  grid-column: 1; grid-row: 2; display: flex; flex-direction: column;
+  justify-content: center; align-items: flex-start; gap: 10px;
+  width: 100%; min-width: 0; min-height: 185px; margin: 0 !important;
+  padding: 16px; border: 1px solid #dce3ef; border-radius: 18px;
+  background: #f6f8fd; color: #18223c;
+  font-size: clamp(1.2rem,1.7vw,1.48rem); line-height: 1.2;
+  -webkit-text-fill-color: currentColor; background-clip: border-box;
+}
+html[data-theme="light"] .v24-cat.v24-promo-page > .page-title::before,
+html[data-theme="light"] .v24-cat.v24-promo-page > .page-title::after { display: none !important; }
+html[data-theme="light"] .v24-cat.v24-promo-page > .page-title .category-heading {
+  max-width: 100%; flex-wrap: wrap;
+}
+html[data-theme="light"] .v24-cat.v24-promo-page > .page-title .category-facts {
+  display: block; color: #53617b;
+  font: 600 .68rem/1.4 'Be Vietnam Pro',system-ui,sans-serif;
+  -webkit-text-fill-color: currentColor;
+}
+html[data-theme="light"] .v24-cat.v24-promo-page > .v24-promo {
+  grid-column: 2; grid-row: 2; position: relative; inset: auto;
+  width: 100%; min-width: 0; height: 185px; margin: 0;
+}
+html[data-theme="light"] .v24-cat.v24-promo-page > .v24-shell {
+  grid-column: 1 / -1; margin-top: 20px;
+}
+@media (max-width: 950px) {
+  html[data-theme="light"] .v24-cat.v24-promo-page { display: block; }
+  html[data-theme="light"] .v24-cat.v24-promo-page > .v24-bc { margin: 8px 0 12px; }
+  html[data-theme="light"] .v24-cat.v24-promo-page > .page-title {
+    flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    min-height: 0; padding: 12px 16px; font-size: 1.3rem;
+  }
+  html[data-theme="light"] .v24-cat.v24-promo-page > .page-title .category-heading { flex-wrap: nowrap; }
+  html[data-theme="light"] .v24-cat.v24-promo-page > .v24-promo {
+    height: 165px; margin: 12px 0 14px;
+  }
+  html[data-theme="light"] .v24-cat.v24-promo-page > .v24-shell { margin-top: 0; }
+}
+@media (max-width: 520px) {
+  html[data-theme="light"] .v24-cat.v24-promo-page > .v24-bc { margin: 8px 0 6px; }
+  html[data-theme="light"] .v24-cat.v24-promo-page > .page-title {
+    padding: 8px 10px; font-size: 1.16rem; border-radius: 11px;
+  }
+  html[data-theme="light"] .v24-cat.v24-promo-page > .page-title .category-facts { font-size: .62rem; }
+  html[data-theme="light"] .v24-cat.v24-promo-page > .v24-promo {
+    height: 138px; margin: 8px 0 12px;
+  }
+}
