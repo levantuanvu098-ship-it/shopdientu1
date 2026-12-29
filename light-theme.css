@@ -61,7 +61,7 @@ html[data-theme="light"] ::selection { color: #fff; background: #5546c6; }
 
 /* Category header: reserve separate grid cells for the title and the supplied
    advertisement. The dark-theme-only title sizing must not be required for it. */
-html[data-theme="light"] .v24-cat.v24-promo-page {
+html[data-theme="light"] .v24-cat.v24-promo-page.active {
   display: grid; grid-template-columns: 235px minmax(0,1fr);
   column-gap: 20px; align-items: stretch;
 }
@@ -95,7 +95,7 @@ html[data-theme="light"] .v24-cat.v24-promo-page > .v24-shell {
   grid-column: 1 / -1; margin-top: 20px;
 }
 @media (max-width: 950px) {
-  html[data-theme="light"] .v24-cat.v24-promo-page { display: block; }
+  html[data-theme="light"] .v24-cat.v24-promo-page.active { display: block; }
   html[data-theme="light"] .v24-cat.v24-promo-page > .v24-bc { margin: 8px 0 12px; }
   html[data-theme="light"] .v24-cat.v24-promo-page > .page-title {
     flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center;
