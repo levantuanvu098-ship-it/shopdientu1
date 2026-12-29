@@ -85,7 +85,7 @@ test('phone home skips the hero and video while header controls retain visible i
 
 test('search bar omits microphone controls and Ctrl K badge while retaining search', () => {
   assert.match(html, /<input id="si"[^>]*><button>Tìm<\/button>/);
-  assert.match(html, /bai\.js\?v=49/);
+  assert.match(html, /bai\.js\?v=50/);
   assert.doesNotMatch(js, /className:'pk-mic'|m\.id='micB'|k\.textContent='Ctrl K'/);
   assert.match(js, /si\.focus\(\)/);
   assert.match(js, /\$\('#si'\)\.placeholder='Tìm sản phẩm, thương hiệu\.\.\.'/);
@@ -121,7 +121,7 @@ test('home category cards use ad-inspired tones and reliable vector icons withou
 
 test('home category mini-stages show catalog cutouts on larger screens without breaking phone density', () => {
   assert.match(html, /responsive\.css\?v=24/);
-  assert.match(html, /bai\.js\?v=49/);
+  assert.match(html, /bai\.js\?v=50/);
   assert.match(js, /class="cat-stage"/);
   assert.match(css, /#homeCats \.cat-stage \{ position: absolute/);
   assert.match(css, /#homeCats \.cc \{\s*height: 342px; min-height: 342px/);
@@ -134,7 +134,7 @@ test('home category mini-stages show catalog cutouts on larger screens without b
 
 test('home category detail chips and stage grid stay off the four-column phone cards', () => {
   assert.match(html, /responsive\.css\?v=24/);
-  assert.match(html, /bai\.js\?v=49/);
+  assert.match(html, /bai\.js\?v=50/);
   assert.match(js, /var categoryDetails=\{phone:\['Smartphone','Tablet'\]/);
   assert.match(js, /c\.querySelector\('p'\)\.after\(detail\)/);
   assert.match(css, /#homeCats \.cat-stage::before \{ content: ''; position: absolute/);
@@ -148,7 +148,7 @@ test('category advertisement uses all supplied scenes in the title-side slot', (
   assert.match(html, /category-promo\.js\?v=4" defer/);
   assert.match(promo, /\['monitor',0\],\['phone',8\],\['laptop',5\],\['component',4\],\['audio',7\]/);
   assert.match(promo, /page\.classList\.add\('v24-promo-page'\)/);
-  assert.match(html, /bai\.js\?v=49/);
+  assert.match(html, /bai\.js\?v=50/);
   assert.match(fs.readFileSync(path.join(root, 'bai.js'), 'utf8'), /k === 'phone' \? 'Điện thoại' : k === 'audio' \? 'Âm thanh' : cats\[k\]\[1\]/);
   assert.match(promo, /title\.insertAdjacentElement\('afterend', banner\)/);
   assert.match(promo, /setInterval\(advance, 6000\)/);
@@ -173,7 +173,7 @@ test('category showcase auto-rotates without numeric count, progress meter or pa
 test('featured product hero plays the supplied-image edit without hiding its heading', () => {
   assert.match(html, /id="featuredEditVideo"[^>]*poster="assets\/featured-edit-poster\.jpg\?v=2"/);
   assert.match(html, /src="assets\/featured-edit\.mp4\?v=2" type="video\/mp4"/);
-  assert.match(html, /featured-video\.js\?v=1/);
+  assert.match(html, /featured-video\.js\?v=2/);
   assert.match(css, /#page-promotions \.featured-video-frame/);
   assert.match(css, /prefers-reduced-motion: reduce/);
   const player = fs.readFileSync(path.join(root, 'featured-video.js'), 'utf8');
@@ -193,7 +193,7 @@ test('galaxy palette loads after the existing responsive layout', () => {
   assert.match(html, /<html lang="vi" data-theme="dark">/);
   assert.match(html, /name="color-scheme" content="dark"/);
   assert.match(html, /name="theme-color" content="#090b25"/);
-  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=26"/);
+  assert.match(html, /responsive\.css\?v=24"[\s\S]*galaxy-theme\.css\?v=27"/);
   assert.match(js, /document\.documentElement\.dataset\.theme='dark'/);
   assert.match(palette, /--bg: #090b25; --card: #151934/);
   assert.match(palette, /--p: #72dafa; --pd: #5535ab;[\s\S]*?--acc: #ffb35f; --burnt: #ff6fae/);
@@ -459,9 +459,9 @@ test('cinematic galaxy wallpaper runs behind glass navigation with a still fallb
   const motion = fs.readFileSync(path.join(root, 'galaxy-motion.js'), 'utf8');
   const builder = fs.readFileSync(path.join(root, 'scripts/build-galaxy-motion.py'), 'utf8');
   assert.match(html, /id="galaxyFilm" aria-hidden="true"/);
-  assert.match(html, /id="galaxyMotionVideo" muted autoplay loop playsinline preload="metadata"/);
+  assert.match(html, /id="galaxyMotionVideo" muted loop playsinline preload="none"/);
   assert.match(html, /assets\/galaxy-motion\.mp4/);
-  assert.match(html, /galaxy-motion\.js\?v=2/);
+  assert.match(html, /galaxy-motion\.js\?v=3/);
   assert.ok(fs.statSync(path.join(root, 'assets/galaxy-motion.mp4')).size > 100_000);
   assert.ok(fs.existsSync(path.join(root, 'assets/galaxy-motion-poster.jpg')));
   assert.match(builder, /W, H, FPS, HOLD, TRANSITION = 960, 540, 15, 3\.0, 1\.0/);
@@ -538,4 +538,24 @@ test('unauthenticated page clicks open login before storefront handlers run', ()
   assert.match(js, /showWelcomeLogin = false; ov\.classList\.remove\('active'\)/);
   assert.match(js, /function logout\(\) \{ isLoggedIn = false; showWelcomeLogin = true;/);
   assert.match(js, /if \(e\.target === ov && !isLoggedIn\) auGo\('pLogin'\)/);
+});
+
+
+test('conservative lite mode spares weak devices without disabling shopping or motion on capable devices', () => {
+  const theme = fs.readFileSync(path.join(root, 'galaxy-theme.css'), 'utf8');
+  const film = fs.readFileSync(path.join(root, 'galaxy-motion.js'), 'utf8');
+  const featured = fs.readFileSync(path.join(root, 'featured-video.js'), 'utf8');
+  assert.match(html, /n\.deviceMemory,h=n\.hardwareConcurrency/);
+  assert.match(html, /m&&h&&m<=4&&h<=4/);
+  assert.match(html, /c&&c\.saveData/);
+  assert.match(html, /classList\.add\('lite-mode'\)/);
+  assert.match(theme, /\.lite-mode\[data-theme="dark"\] body::after \{[\s\S]*?galaxyLiteDrift 48s/);
+  assert.match(theme, /\.lite-mode\[data-theme="dark"\] #galaxyFilm video,[\s\S]*?#featuredEditVideo \{ display: none !important/);
+  assert.match(film, /new IntersectionObserver\(entries =>/);
+  assert.match(film, /still \|\| document\.hidden \|\| !visible/);
+  assert.match(featured, /!document\.documentElement\.classList\.contains\('lite-mode'\)/);
+  assert.match(js, /document\.documentElement\.classList\.contains\('lite-mode'\) \|\| document\.hidden/);
+  assert.match(html, /id="heroAdVideo" controls muted loop playsinline preload="none"/);
+  assert.match(html, /id="adcBgVideo" muted loop playsinline preload="none"/);
+  assert.doesNotMatch(html, /preload="metadata"|muted autoplay loop playsinline/);
 });

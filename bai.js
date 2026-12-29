@@ -1662,7 +1662,7 @@ const adVideo = document.getElementById('adcBgVideo');
 let adCarouselVisible = false;
 function syncAdVideo() {
   if (!adVideo) return;
-  if (adCarouselVisible && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (adCarouselVisible && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('lite-mode')) {
     adVideo.play().catch(error => {
       if (error.name !== 'AbortError') console.error('Không thể tự phát video banner:', error);
     });
@@ -1858,6 +1858,7 @@ if (heroAdVideo) {
         resetHeroAdVideo();
         return;
       }
+      if (document.documentElement.classList.contains('lite-mode') || document.hidden) return;
       if (heroAdVideo.readyState > 0) heroAdVideo.currentTime = 0;
       heroAdVideo.play().catch(error => {
         if (error.name !== 'AbortError') console.error('Không thể tự phát video quảng cáo:', error);
@@ -2541,7 +2542,7 @@ var $=function(s){return document.querySelector(s)},rm=matchMedia('(prefers-redu
 /* 1. Hero: hạt phát sáng tương tác chuột, sao băng, gợn sóng, parallax */
 var hm=$('.hero-main');
 if(hm){var sp=document.createElement('div');sp.className='hero-spot';hm.prepend(sp);
-if(!rm){var cv=document.createElement('canvas');cv.id='heroCv';hm.prepend(cv);var c=cv.getContext('2d'),W,H,D=Math.min(devicePixelRatio||1,2),P=[],ST=[],RP=[],vis=true,M={x:-999,y:-999,on:0},HUE=[238,330,160,45],SPR=HUE.map(function(h){var o=document.createElement('canvas');o.width=o.height=48;var g=o.getContext('2d'),r=g.createRadialGradient(24,24,0,24,24,24);r.addColorStop(0,'hsla('+h+',95%,70%,1)');r.addColorStop(.25,'hsla('+h+',95%,62%,.55)');r.addColorStop(1,'hsla('+h+',95%,60%,0)');g.fillStyle=r;g.fillRect(0,0,48,48);return o});
+if(!rm && !document.documentElement.classList.contains('lite-mode') && innerWidth>520){var cv=document.createElement('canvas');cv.id='heroCv';hm.prepend(cv);var c=cv.getContext('2d'),W,H,D=Math.min(devicePixelRatio||1,2),P=[],ST=[],RP=[],vis=true,M={x:-999,y:-999,on:0},HUE=[238,330,160,45],SPR=HUE.map(function(h){var o=document.createElement('canvas');o.width=o.height=48;var g=o.getContext('2d'),r=g.createRadialGradient(24,24,0,24,24,24);r.addColorStop(0,'hsla('+h+',95%,70%,1)');r.addColorStop(.25,'hsla('+h+',95%,62%,.55)');r.addColorStop(1,'hsla('+h+',95%,60%,0)');g.fillStyle=r;g.fillRect(0,0,48,48);return o});
 function mk(){return{x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6,r:1+Math.random()*2.2,h:Math.random()*4|0,t:Math.random()*6.3}}
 function rs(){W=hm.offsetWidth;H=hm.offsetHeight;cv.width=W*D;cv.height=H*D;c.setTransform(D,0,0,D,0,0);var n=Math.min(70,W*H/9000|0);while(P.length<n)P.push(mk());P.length=n}rs();addEventListener('resize',rs);
 new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(hm);
