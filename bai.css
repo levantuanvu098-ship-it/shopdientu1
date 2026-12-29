@@ -5371,3 +5371,13 @@ body::before,
 @media(max-width:900px){.neo-float img{height:290px}}
 @media(max-width:600px){.neo-float img{height:230px}}
 @media(prefers-reduced-motion:reduce){.neo .neo-left.reveal.in,.neo .neo-right.reveal.in,.neo .neo-spec-head,.neo .neo-specs{transition:none!important}}
+
+/* Referral and newsletter share the same card footprint. Container handles
+   equal outer width; restore inner padding at responsive widths. */
+.ref.container,.news.container { min-height: 116px; padding-inline: 22px; }
+@media (max-width: 768px) {
+  .ref.container,.news.container { min-height: 192px; padding-inline: 17px; }
+}
+@media (max-width: 520px) {
+  .ref.container,.news.container { min-height: 232px; }
+}
